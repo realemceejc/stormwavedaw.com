@@ -1,0 +1,1062 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STORMWAVE — make the song in your head</title>
+<meta name="description" content="STORMWAVE is a music studio for your Mac that writes with you: chords, 808s and melodies for your genre, 100+ Moves, two mixers and FORGE plug-ins. Make the song in your head.">
+<link rel="canonical" href="https://stormwavedaw.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STORMWAVE">
+<meta property="og:title" content="STORMWAVE — make the song in your head">
+<meta property="og:description" content="STORMWAVE is a music studio for your Mac that writes with you: chords, 808s and melodies for your genre, 100+ Moves, two mixers and FORGE plug-ins. Make the song in your head.">
+<meta property="og:url" content="https://stormwavedaw.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#080706">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#080706}a{color:#FFB54A;text-decoration:none}a:hover{color:#FFD08A}
+.sw-grain{position:fixed;inset:0;pointer-events:none;z-index:60;background:url(/assets/3fcba387461db940c56b496fa5ef666e.png);opacity:.5;mix-blend-mode:overlay}
+.sw-field{position:absolute;inset:0;background:url(/assets/2d5feaf611bf722551986fde2129acd7.jpg) center 60%/cover no-repeat;animation:sw-drift 22s ease-in-out infinite alternate;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 70%,transparent 100%)}
+@keyframes sw-drift{from{transform:scale(1.05) translateX(-1.5%)}to{transform:scale(1.15) translateX(1.5%)}}
+@keyframes sw-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}@keyframes sw-marquee-r{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes sw-pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,181,74,.7)}60%{box-shadow:0 0 0 9px rgba(255,181,74,0)}}@keyframes sw-bar{0%,100%{transform:scaleY(.18)}50%{transform:scaleY(1)}}
+@keyframes sw-spin{to{transform:rotate(360deg)}}@keyframes sw-draw{from{stroke-dashoffset:900}to{stroke-dashoffset:0}}@keyframes sw-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}@keyframes sw-fade{from{opacity:0}to{opacity:1}}
+.sw-t1{animation:sw-marquee 42s linear infinite}.sw-t2{animation:sw-marquee-r 48s linear infinite}.sw-dot{animation:sw-pulse 2s infinite}.sw-bar{transform-origin:bottom;animation:sw-bar 1.1s ease-in-out infinite}
+.sw-draw{stroke-dasharray:900;animation:sw-draw 3.6s ease-out infinite alternate}.sw-spin{animation:sw-spin 6s linear infinite}.sw-in{animation:sw-in .9s cubic-bezier(.2,.7,.2,1) both}.sw-page{animation:sw-fade .5s ease both}
+.sw-cta:hover{filter:brightness(1.12);transform:translateY(-2px)}.sw-ghost:hover{background:rgba(243,234,219,.08)}.sw-tile:hover img{transform:scale(1.06)}.sw-tile:hover{border-color:rgba(255,181,74,.6)}
+.sw-thumb:hover{transform:translateY(-6px);border-color:rgba(255,181,74,.6)}.sw-nav:hover{color:#F3EADB}.sw-prog:hover{border-color:rgba(255,181,74,.55)}
+.sw-fan{position:relative;transform-style:preserve-3d;animation:sw-float 10s ease-in-out infinite}@keyframes sw-float{0%,100%{transform:rotateX(9deg) rotateY(-5deg) translateY(0)}50%{transform:rotateX(5deg) rotateY(5deg) translateY(-14px)}}
+.sw-side{position:absolute;top:10%;width:44%;border-radius:16px;overflow:hidden;border:1px solid rgba(255,200,120,.35);box-shadow:0 40px 100px rgba(0,0,0,.8),0 0 60px rgba(255,140,30,.15)}.sw-side-l{left:-17%;transform:translateZ(-320px) rotateY(38deg)}.sw-side-r{right:-17%;transform:translateZ(-320px) rotateY(-38deg)}
+.sw-tilt3d{transition:transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .7s;transform:perspective(1600px) rotateX(7deg) rotateY(-9deg)}.sw-tilt3d-r{transition:transform .7s cubic-bezier(.2,.7,.2,1);transform:perspective(1600px) rotateX(7deg) rotateY(9deg)}.sw-tilt3d:hover,.sw-tilt3d-r:hover{transform:perspective(1600px) rotateX(0) rotateY(0) scale(1.01)}
+.sw-tile{transition:transform .6s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .6s}.sw-tile:hover{transform:perspective(1200px) rotateX(5deg) rotateY(-5deg) translateY(-8px);box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 50px rgba(255,140,30,.18)}
+.sw-flow{transform:perspective(1300px) rotateY(-24deg) scale(.94);transition:transform .6s cubic-bezier(.2,.7,.2,1)}.sw-flow:hover{transform:perspective(1300px) rotateY(0) scale(1.03)}
+.sw-shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,236,200,.14) 50%,transparent 65%);background-size:250% 100%;animation:sw-shine 7s ease-in-out infinite}@keyframes sw-shine{0%{background-position:120% 0}60%,100%{background-position:-120% 0}}
+@media(max-width:900px){[data-sw-two]{grid-template-columns:1fr !important}.sw-ladder{grid-template-columns:1fr !important}.sw-ladder-arrow{transform:rotate(90deg)}.sw-side{display:none}.sw-tilt3d,.sw-tilt3d-r,.sw-flow{transform:none}}
+@supports (animation-timeline: view()){.sw-rv{animation:sw-fade linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}
+@media(max-width:900px){[data-sw-two]{grid-template-columns:1fr !important}.sw-hide-md{display:none!important}}@media(max-width:760px){.sw-wide{grid-column:auto!important}}
+@media(max-width:900px){.sw-navbar{padding:6px 12px 8px !important;gap:6px 10px !important;flex-wrap:wrap !important}.sw-tabs{order:3;width:100%;flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.sw-tabs::-webkit-scrollbar{display:none}.sw-tabs .sw-nav{flex:none;padding:6px 12px !important;min-height:34px !important;font-size:13.5px !important}.sw-navbar .sw-cta{padding:8px 16px !important;min-height:38px !important;font-size:14px !important}.sw-logo{min-height:38px !important;padding:0 !important}.sw-logo span{font-size:13px !important;letter-spacing:.22em !important}.sw-logo svg{width:22px;height:22px}}.sw-strip{scrollbar-width:none}.sw-strip::-webkit-scrollbar{display:none}@media(max-width:700px){.sw-chiprow{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-left:-28px;margin-right:-28px;padding:4px 28px 8px;width:auto !important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22px,#000 88%,transparent)}.sw-chiprow::-webkit-scrollbar{display:none}.sw-chiprow>*{flex:none}.sw-themegrid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important}.sw-themegrid .sw-thumb span{font-size:12.5px !important;padding:9px 10px !important}.sw-tile{height:300px !important}.sw-page>section:not([aria-label]){padding-top:56px !important;padding-bottom:56px !important}.sw-thumb.sw-flow{width:82vw !important}}</style>
+</head>
+<body>
+<div id="sw-root"><!--PRERENDER-->
+
+<div style="background: #080706; color: #F3EADB; font-family: 'Inter Tight', system-ui, sans-serif; min-height: 100vh; overflow-x: clip; position: relative">
+<div class="sw-grain" aria-hidden="true"></div>
+
+
+<header style="position: sticky; top: 0; z-index: 40; background: rgba(8,7,6,.72); backdrop-filter: blur(18px) saturate(1.4); border-bottom: 1px solid rgba(255,181,74,.1)">
+<nav class="sw-navbar" aria-label="Main" style="max-width: 1400px; margin: 0 auto; padding: 14px 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; justify-content: space-between">
+<button class="sw-logo" aria-label="STORMWAVE home" style="display: flex; align-items: center; gap: 12px; color: #F3EADB; background: none; border: 0; cursor: pointer; padding: 6px 0; min-height: 44px">
+<svg width="34" height="30" viewBox="176 208 672 608" aria-hidden="true"><defs><linearGradient id="swmark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7B5"></stop><stop offset=".45" stop-color="#FFB84D"></stop><stop offset="1" stop-color="#D96A12"></stop></linearGradient></defs><path d="M 196 512 Q 246 438 296 512 T 396 512 M 628 512 Q 678 586 728 512 T 828 512" fill="none" stroke="#FFB54A" stroke-width="40" stroke-linecap="round"></path><path d="M 588 228 L 408 566 L 502 566 L 446 796 L 636 446 L 538 446 L 606 228 Z" fill="url(#swmark)"></path></svg>
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 800; letter-spacing: .3em; font-size: 15px">STORMWAVE</span>
+</button>
+<div class="sw-tabs" style="display: flex; flex-wrap: wrap; gap: 4px" role="tablist" aria-label="Pages">
+
+<a class="sw-nav" href="/" aria-current="true" style="font-family: 'Inter Tight', sans-serif; font-size: 14.5px; font-weight: 600; padding: 10px 14px; min-height: 44px; border-radius: 999px; cursor: pointer; border: 0; transition: all .2s; background: rgba(255,181,74,.14); color: #FFD08A; display: inline-flex; align-items: center; text-decoration: none">Home</a>
+
+<a class="sw-nav" href="/create/" aria-current="false" style="font-family: 'Inter Tight', sans-serif; font-size: 14.5px; font-weight: 600; padding: 10px 14px; min-height: 44px; border-radius: 999px; cursor: pointer; border: 0; transition: all .2s; background: transparent; color: #BFB3A0; display: inline-flex; align-items: center; text-decoration: none">Create</a>
+
+<a class="sw-nav" href="/automation/" aria-current="false" style="font-family: 'Inter Tight', sans-serif; font-size: 14.5px; font-weight: 600; padding: 10px 14px; min-height: 44px; border-radius: 999px; cursor: pointer; border: 0; transition: all .2s; background: transparent; color: #BFB3A0; display: inline-flex; align-items: center; text-decoration: none">Automation</a>
+
+<a class="sw-nav" href="/mixer/" aria-current="false" style="font-family: 'Inter Tight', sans-serif; font-size: 14.5px; font-weight: 600; padding: 10px 14px; min-height: 44px; border-radius: 999px; cursor: pointer; border: 0; transition: all .2s; background: transparent; color: #BFB3A0; display: inline-flex; align-items: center; text-decoration: none">Mixer &amp; FX</a>
+
+<a class="sw-nav" href="/work-like-your-daw/" aria-current="false" style="font-family: 'Inter Tight', sans-serif; font-size: 14.5px; font-weight: 600; padding: 10px 14px; min-height: 44px; border-radius: 999px; cursor: pointer; border: 0; transition: all .2s; background: transparent; color: #BFB3A0; display: inline-flex; align-items: center; text-decoration: none">Work like your DAW</a>
+
+<a class="sw-nav" href="/themes/" aria-current="false" style="font-family: 'Inter Tight', sans-serif; font-size: 14.5px; font-weight: 600; padding: 10px 14px; min-height: 44px; border-radius: 999px; cursor: pointer; border: 0; transition: all .2s; background: transparent; color: #BFB3A0; display: inline-flex; align-items: center; text-decoration: none">Themes</a>
+
+<a class="sw-nav" href="/pricing/" aria-current="false" style="font-family: 'Inter Tight', sans-serif; font-size: 14.5px; font-weight: 600; padding: 10px 14px; min-height: 44px; border-radius: 999px; cursor: pointer; border: 0; transition: all .2s; background: transparent; color: #BFB3A0; display: inline-flex; align-items: center; text-decoration: none">Pricing</a>
+
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<span class="sw-hide-md" style="display: flex; align-items: center; gap: 9px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #FFD08A; border: 1px solid rgba(255,181,74,.3); padding: 8px 12px; border-radius: 999px"><span class="sw-dot" style="width: 7px; height: 7px; border-radius: 50%; background: #FFB54A"></span>20 FOUNDERS SEATS</span>
+<button class="sw-cta" style="background: linear-gradient(180deg,#FFC66A,#FF8F1F); color: #1A1006; font-family: inherit; font-weight: 800; font-size: 15px; padding: 12px 22px; min-height: 44px; border-radius: 999px; border: 0; cursor: pointer; transition: all .25s">Get it · A$99</button>
+</div>
+</nav>
+</header>
+
+
+
+<div class="sw-page">
+<section style="position: relative; padding: 96px 28px 0">
+<div class="sw-field" aria-hidden="true"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 30%, rgba(8,7,6,.15), rgba(8,7,6,.85))"></div>
+<div style="position: relative; max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px">
+<div class="sw-in" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .34em; color: #FFB54A">STORM FORGE STUDIOS PRESENTS</div>
+<h1 class="sw-in" style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(40px, 7.4vw, 122px); line-height: .86; letter-spacing: -.035em">Make the song<br><span style="background: linear-gradient(180deg,#FFE2B0 0%,#FFB54A 45%,#FF7A1A 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 40px rgba(255,140,30,.45))">in your head.</span></h1>
+<p class="sw-in" style="margin: 0; font-size: clamp(18px, 1.55vw, 22px); line-height: 1.5; color: #D6CAB6; max-width: 760px">The DAW that writes with you. Chords, 808s and melodies made for your genre, 100+ one-drag Moves, a full rack of stock FX plus your own VST3 and AU plug-ins, and a studio that answers in 19 milliseconds.</p>
+<div class="sw-in" style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center">
+<button class="sw-cta" style="background: linear-gradient(180deg,#FFC66A,#FF8F1F); color: #1A1006; font-family: inherit; font-weight: 800; font-size: 17px; padding: 18px 34px; min-height: 44px; border: 0; cursor: pointer; border-radius: 999px; box-shadow: 0 14px 50px rgba(255,140,30,.45), inset 0 1px 0 rgba(255,255,255,.5); transition: all .25s">Get it for A$99</button>
+<button class="sw-ghost" style="color: #F3EADB; font-family: inherit; font-weight: 600; font-size: 17px; padding: 17px 30px; min-height: 44px; cursor: pointer; border-radius: 999px; background: transparent; border: 1px solid rgba(243,234,219,.28); transition: all .25s">Hear it write chords</button>
+</div>
+<div class="sw-in" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; font-size: clamp(14px, 1.1vw, 16px); font-weight: 600; letter-spacing: .01em; text-shadow: 0 1px 8px rgba(0,0,0,.6)"><span style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: rgba(255,181,74,.16); border: 1px solid rgba(255,181,74,.6); color: #FFD9A0; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px)">★&nbsp; First 20 get free updates for life</span><span style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: rgba(12,10,8,.72); border: 1px solid rgba(243,234,219,.22); color: #F3EADB; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px)">✓&nbsp; 7 days to love it or all your money back</span><span style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: rgba(12,10,8,.72); border: 1px solid rgba(243,234,219,.22); color: #F3EADB; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px)">Mac · Apple silicon</span></div>
+</div>
+<div style="position: relative; max-width: 1340px; margin: 64px auto 0">
+<div aria-hidden="true" style="position: absolute; left: 6%; right: 6%; top: -30px; height: 140px; background: radial-gradient(closest-side, rgba(255,160,50,.5), transparent); filter: blur(20px)"></div>
+<div style="perspective: 2600px">
+<div class="sw-fan">
+<div class="sw-side sw-side-l" aria-hidden="true"><img src="/assets/783b23efb02a882ce2dba5009404cbf9.jpg" alt="" style="display: block; width: 100%; height: auto"></div>
+<div class="sw-side sw-side-r" aria-hidden="true"><img src="/assets/bc5f8fd411196137e1e401ca3b7dd594.png" alt="" style="display: block; width: 100%; height: auto"></div>
+<div style="position: relative; border-radius: 20px; padding: 1px; background: linear-gradient(180deg, rgba(255,200,120,.7), rgba(255,140,30,.15) 40%, rgba(255,255,255,.04)); box-shadow: 0 50px 140px rgba(0,0,0,.8), 0 0 120px rgba(255,140,30,.18)">
+<div class="sw-shine" aria-hidden="true" style="border-radius: 20px; z-index: 2"></div>
+<video src="/assets/98c1af5263b14996ce51de5793cdbfc0.mp4" poster="/assets/44deb99fe218f1b37ab7ace1553bd54d.jpg" autoplay="" muted="" loop="" playsinline="" aria-label="STORMWAVE playing a song through all 14 themes, one after another" style="display: block; width: 100%; height: auto; border-radius: 19px; background: #0B0907"></video>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-label="Genres" style="padding: 46px 0 26px; overflow: hidden; display: flex; flex-direction: column; gap: 6px">
+<div class="sw-t1" style="display: flex; width: max-content; gap: 48px; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(34px, 4.6vw, 64px); letter-spacing: -.02em; white-space: nowrap"><span>TRAP</span><span style="color: #FFB54A">✦</span><span>DRILL</span><span style="color: #FFB54A">✦</span><span>R&amp;B</span><span style="color: #FFB54A">✦</span><span>AFROBEATS</span><span style="color: #FFB54A">✦</span><span>PHONK</span><span style="color: #FFB54A">✦</span><span>HOUSE</span><span style="color: #FFB54A">✦</span><span>REGGAETON</span><span style="color: #FFB54A">✦</span><span>LO-FI</span><span style="color: #FFB54A">✦</span><span>TRAP</span><span style="color: #FFB54A">✦</span><span>DRILL</span><span style="color: #FFB54A">✦</span><span>R&amp;B</span><span style="color: #FFB54A">✦</span><span>AFROBEATS</span><span style="color: #FFB54A">✦</span><span>PHONK</span><span style="color: #FFB54A">✦</span><span>HOUSE</span><span style="color: #FFB54A">✦</span><span>REGGAETON</span><span style="color: #FFB54A">✦</span><span>LO-FI</span><span style="color: #FFB54A">✦</span></div>
+<div class="sw-t2" style="display: flex; width: max-content; gap: 48px; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(34px, 4.6vw, 64px); letter-spacing: -.02em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.2px rgba(255,181,74,.55)"><span>POP</span><span>✦</span><span>BOOM BAP</span><span>✦</span><span>GOSPEL</span><span>✦</span><span>SOUL</span><span>✦</span><span>EDM</span><span>✦</span><span>SYNTHWAVE</span><span>✦</span><span>DRUM &amp; BASS</span><span>✦</span><span>CINEMATIC</span><span>✦</span><span>POP</span><span>✦</span><span>BOOM BAP</span><span>✦</span><span>GOSPEL</span><span>✦</span><span>SOUL</span><span>✦</span><span>EDM</span><span>✦</span><span>SYNTHWAVE</span><span>✦</span><span>DRUM &amp; BASS</span><span>✦</span><span>CINEMATIC</span><span>✦</span></div>
+</section>
+
+<section style="max-width: 1400px; margin: 0 auto; padding: 110px 28px 60px">
+<div class="sw-rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px; margin-bottom: 44px">
+<h2 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(40px, 5.4vw, 88px); line-height: .9; letter-spacing: -.03em">Six reasons<br>to switch.</h2>
+<p style="margin: 0; max-width: 420px; font-size: 18px; line-height: 1.55; color: #BFB3A0">Everything a beginner needs to finish a song, and everything a pro needs to finish it fast. Tap one to go deeper.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 18px">
+
+<button class="sw-tile sw-rv" style="position: relative; overflow: hidden; text-align: left; height: 440px; border-radius: 26px; border: 1px solid rgba(243,234,219,.1); background: #110E0B; padding: 0; cursor: pointer; color: #F3EADB; font-family: inherit; transition: border-color .3s">
+<img src="/assets/783b23efb02a882ce2dba5009404cbf9.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform .8s cubic-bezier(.2,.7,.2,1)">
+<span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,7,6,.1) 0%, rgba(8,7,6,.55) 45%, rgba(8,7,6,.96) 100%)"></span>
+<span style="position: absolute; left: 28px; right: 28px; bottom: 28px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: 44px; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px rgba(255,181,74,.8)">01</span>
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: 30px; letter-spacing: -.01em; line-height: 1">Generate</span>
+<span style="font-size: 16px; line-height: 1.5; color: #D6CAB6">Chords, 808s and melodies written for your genre and mood, straight into your song. Four ideas at a time.</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .16em; color: #FFB54A">SEE HOW IT WORKS →</span>
+</span>
+</button>
+
+<button class="sw-tile sw-rv" style="position: relative; overflow: hidden; text-align: left; height: 440px; border-radius: 26px; border: 1px solid rgba(243,234,219,.1); background: #110E0B; padding: 0; cursor: pointer; color: #F3EADB; font-family: inherit; transition: border-color .3s">
+<img src="/assets/ecf41d6ab6f32f8655a63b4ec1012d7c.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 35%; transition: transform .8s cubic-bezier(.2,.7,.2,1)">
+<span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,7,6,.1) 0%, rgba(8,7,6,.55) 45%, rgba(8,7,6,.96) 100%)"></span>
+<span style="position: absolute; left: 28px; right: 28px; bottom: 28px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: 44px; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px rgba(255,181,74,.8)">02</span>
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: 30px; letter-spacing: -.01em; line-height: 1">Moves</span>
+<span style="font-size: 16px; line-height: 1.5; color: #D6CAB6">100+ build-ups, drops, vocal throws and tape stops. Drag one onto a track and the song lifts.</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .16em; color: #FFB54A">SEE HOW IT WORKS →</span>
+</span>
+</button>
+
+<button class="sw-tile sw-rv" style="position: relative; overflow: hidden; text-align: left; height: 440px; border-radius: 26px; border: 1px solid rgba(243,234,219,.1); background: #110E0B; padding: 0; cursor: pointer; color: #F3EADB; font-family: inherit; transition: border-color .3s">
+<img src="/assets/6aacb8be4dde283c4419273f7f58ac21.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%; transition: transform .8s cubic-bezier(.2,.7,.2,1)">
+<span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,7,6,.1) 0%, rgba(8,7,6,.55) 45%, rgba(8,7,6,.96) 100%)"></span>
+<span style="position: absolute; left: 28px; right: 28px; bottom: 28px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: 44px; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px rgba(255,181,74,.8)">03</span>
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: 30px; letter-spacing: -.01em; line-height: 1">Forge Bass</span>
+<span style="font-size: 16px; line-height: 1.5; color: #D6CAB6">808s that follow your kick and slide like the real thing. Sub, high bass and Pair it.</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .16em; color: #FFB54A">SEE HOW IT WORKS →</span>
+</span>
+</button>
+
+<button class="sw-tile sw-rv" style="position: relative; overflow: hidden; text-align: left; height: 440px; border-radius: 26px; border: 1px solid rgba(243,234,219,.1); background: #110E0B; padding: 0; cursor: pointer; color: #F3EADB; font-family: inherit; transition: border-color .3s">
+<img src="/assets/bc5f8fd411196137e1e401ca3b7dd594.png" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transition: transform .8s cubic-bezier(.2,.7,.2,1)">
+<span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,7,6,.1) 0%, rgba(8,7,6,.55) 45%, rgba(8,7,6,.96) 100%)"></span>
+<span style="position: absolute; left: 28px; right: 28px; bottom: 28px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: 44px; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px rgba(255,181,74,.8)">04</span>
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: 30px; letter-spacing: -.01em; line-height: 1">Two mixers + FX</span>
+<span style="font-size: 16px; line-height: 1.5; color: #D6CAB6">A docked mixer and a full console, stock FX, FORGE MASTER, FORGE VOX and your VST3 and AU plug-ins.</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .16em; color: #FFB54A">SEE HOW IT WORKS →</span>
+</span>
+</button>
+
+<button class="sw-tile sw-rv" style="position: relative; overflow: hidden; text-align: left; height: 440px; border-radius: 26px; border: 1px solid rgba(243,234,219,.1); background: #110E0B; padding: 0; cursor: pointer; color: #F3EADB; font-family: inherit; transition: border-color .3s">
+<img src="/assets/46436a60f66da89d0154742977d253f5.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; transition: transform .8s cubic-bezier(.2,.7,.2,1)">
+<span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,7,6,.1) 0%, rgba(8,7,6,.55) 45%, rgba(8,7,6,.96) 100%)"></span>
+<span style="position: absolute; left: 28px; right: 28px; bottom: 28px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: 44px; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px rgba(255,181,74,.8)">05</span>
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: 30px; letter-spacing: -.01em; line-height: 1">Instant</span>
+<span style="font-size: 16px; line-height: 1.5; color: #D6CAB6">A 32-sample buffer, 19 ms from key to sound, a latency counter always on screen, built for 120 fps.</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .16em; color: #FFB54A">SEE HOW IT WORKS →</span>
+</span>
+</button>
+
+<button class="sw-tile sw-rv" style="position: relative; overflow: hidden; text-align: left; height: 440px; border-radius: 26px; border: 1px solid rgba(243,234,219,.1); background: #110E0B; padding: 0; cursor: pointer; color: #F3EADB; font-family: inherit; transition: border-color .3s">
+<img src="/assets/dbee933deb06402ed7bf1b9612bcb081.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; transition: transform .8s cubic-bezier(.2,.7,.2,1)">
+<span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,7,6,.1) 0%, rgba(8,7,6,.55) 45%, rgba(8,7,6,.96) 100%)"></span>
+<span style="position: absolute; left: 28px; right: 28px; bottom: 28px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: 44px; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px rgba(255,181,74,.8)">06</span>
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: 30px; letter-spacing: -.01em; line-height: 1">Work like your DAW</span>
+<span style="font-size: 16px; line-height: 1.5; color: #D6CAB6">FL, Ableton, Logic or Pro Tools: your keys, your mouse, your layout and your mixer.</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .16em; color: #FFB54A">SEE HOW IT WORKS →</span>
+</span>
+</button>
+
+</div>
+</section>
+
+<section style="max-width: 1400px; margin: 0 auto; padding: 70px 28px 40px">
+<div class="sw-in" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .3em; color: #FFB54A">ONLY IN STORMWAVE</div>
+<h2 class="sw-in" style="margin: 14px 0 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(36px, 4.8vw, 76px); line-height: .92; letter-spacing: -.03em">It does the engineer's job.<br><span style="color: #FFB54A">Before you ask.</span></h2>
+<div class="sw-rv" style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 28px; align-items: center; padding: 34px; border-radius: 28px; background: radial-gradient(120% 140% at 0% 0%, rgba(255,160,50,.16), rgba(17,14,11,.96) 55%); border: 1px solid rgba(255,181,74,.35); box-shadow: 0 0 80px rgba(255,140,30,.10)">
+<div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .22em; color: #FFB54A">DROP IN A MASTERED BEAT</div>
+<div style="margin-top: 12px; font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 900; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.05; text-transform: uppercase">Drag the beat in.<br>Start rapping.</div>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: #E2D6C1">A beat off YouTube or from a producer is mastered: as loud as it goes, peaks at 0 dB, so your first take on top clips. Drop it in and STORMWAVE hears that, asks what it's for, and sets the whole session up for you. Then it shows you every change and why, so you learn while you record, and any of them can be put back on its own.</p>
+</div>
+<div style="display: grid; gap: 10px">
+
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: rgba(8,7,6,.55); border: 1px solid rgba(243,234,219,.08)">
+<span style="flex: none; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #1A1006; background: linear-gradient(180deg,#FFC66A,#FF8F1F); box-shadow: 0 0 16px rgba(255,140,30,.45)">✓</span>
+<div><div style="font-size: 16px; font-weight: 800">Turned down for your voice</div><div style="margin-top: 3px; font-size: 14.5px; line-height: 1.5; color: #CFC2AC">The beat comes down so its peaks sit at -6 dB, and it tells you by how much. Room on top: your vocal never clips.</div></div>
+</div>
+
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: rgba(8,7,6,.55); border: 1px solid rgba(243,234,219,.08)">
+<span style="flex: none; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #1A1006; background: linear-gradient(180deg,#FFC66A,#FF8F1F); box-shadow: 0 0 16px rgba(255,140,30,.45)">✓</span>
+<div><div style="font-size: 16px; font-weight: 800">Tempo, key and bars</div><div style="margin-top: 3px; font-size: 14.5px; line-height: 1.5; color: #CFC2AC">The song takes the beat's tempo and key, and its bars line up with the grid. The beat is never stretched.</div></div>
+</div>
+
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: rgba(8,7,6,.55); border: 1px solid rgba(243,234,219,.08)">
+<span style="flex: none; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #1A1006; background: linear-gradient(180deg,#FFC66A,#FF8F1F); box-shadow: 0 0 16px rgba(255,140,30,.45)">✓</span>
+<div><div style="font-size: 16px; font-weight: 800">Vocal tracks, armed</div><div style="margin-top: 3px; font-size: 14.5px; line-height: 1.5; color: #CFC2AC">A Lead Vocal and an Ad-libs track are made, each with its vocal chain, the lead armed with Low Latency on. Press record.</div></div>
+</div>
+
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: rgba(8,7,6,.55); border: 1px solid rgba(243,234,219,.08)">
+<span style="flex: none; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #1A1006; background: linear-gradient(180deg,#FFC66A,#FF8F1F); box-shadow: 0 0 16px rgba(255,140,30,.45)">✓</span>
+<div><div style="font-size: 16px; font-weight: 800">The beat makes room</div><div style="margin-top: 3px; font-size: 14.5px; line-height: 1.5; color: #CFC2AC">It dips a little where a voice lives, only while you sing, so every word cuts through.</div></div>
+</div>
+
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: rgba(8,7,6,.55); border: 1px solid rgba(243,234,219,.08)">
+<span style="flex: none; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #1A1006; background: linear-gradient(180deg,#FFC66A,#FF8F1F); box-shadow: 0 0 16px rgba(255,140,30,.45)">✓</span>
+<div><div style="font-size: 16px; font-weight: 800">A safety net on the master</div><div style="margin-top: 3px; font-size: 14.5px; line-height: 1.5; color: #CFC2AC">A limiter goes on the master, so nothing you add can clip the song.</div></div>
+</div>
+
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: rgba(8,7,6,.55); border: 1px solid rgba(243,234,219,.08)">
+<span style="flex: none; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #1A1006; background: linear-gradient(180deg,#FFC66A,#FF8F1F); box-shadow: 0 0 16px rgba(255,140,30,.45)">✓</span>
+<div><div style="font-size: 16px; font-weight: 800">It hears problems too</div><div style="margin-top: 3px; font-size: 14.5px; line-height: 1.5; color: #CFC2AC">A clipped rip, too much bass or a low-quality copy: it tells you in plain words, with a Fix it button.</div></div>
+</div>
+
+</div>
+</div>
+<div style="margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px">
+
+<div class="sw-rv" style="position: relative; padding: 26px 24px 24px; border-radius: 22px; background: linear-gradient(180deg, rgba(255,181,74,.08), rgba(17,14,11,.95) 60%); border: 1px solid rgba(255,181,74,.22)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .22em; color: #FFB54A">AUTOMATION AS CLIPS</div>
+<div style="margin-top: 12px; font-size: 21px; font-weight: 800; line-height: 1.2">Seven lanes, one drag</div>
+<div style="margin-top: 10px; font-size: 15.5px; line-height: 1.6; color: #E2D6C1">Build-ups, drops and throws that drive up to eight lanes at once, as one clip you drag, stretch and copy. Make your own from your own lanes.</div></div>
+
+<div class="sw-rv" style="position: relative; padding: 26px 24px 24px; border-radius: 22px; background: linear-gradient(180deg, rgba(255,181,74,.08), rgba(17,14,11,.95) 60%); border: 1px solid rgba(255,181,74,.22)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .22em; color: #FFB54A">LIVE AUTOMATION</div>
+<div style="margin-top: 12px; font-size: 21px; font-weight: 800; line-height: 1.2">Click a knob, it's armed</div>
+<div style="margin-top: 10px; font-size: 15.5px; line-height: 1.6; color: #E2D6C1">Click any knob, fader or plug-in control and its lane opens, glowing, before you move it. Hold it while the song plays to write it.</div></div>
+
+<div class="sw-rv" style="position: relative; padding: 26px 24px 24px; border-radius: 22px; background: linear-gradient(180deg, rgba(255,181,74,.08), rgba(17,14,11,.95) 60%); border: 1px solid rgba(255,181,74,.22)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .22em; color: #FFB54A">ASK STORMWAVE</div>
+<div style="margin-top: 12px; font-size: 21px; font-weight: 800; line-height: 1.2">Say it, it's done</div>
+<div style="margin-top: 10px; font-size: 15.5px; line-height: 1.6; color: #E2D6C1">"Put reverb on the vocals", "turn the drums up and mute the 808", "how do I sidechain?". It runs on your Mac: no subscription, nothing you type leaves it.</div></div>
+
+<div class="sw-rv" style="position: relative; padding: 26px 24px 24px; border-radius: 22px; background: linear-gradient(180deg, rgba(255,181,74,.08), rgba(17,14,11,.95) 60%); border: 1px solid rgba(255,181,74,.22)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .22em; color: #FFB54A">GAIN STAGING</div>
+<div style="margin-top: 12px; font-size: 21px; font-weight: 800; line-height: 1.2">Levels like an engineer</div>
+<div style="margin-top: 10px; font-size: 15.5px; line-height: 1.6; color: #E2D6C1">Every track set to hit its effects at the right level, and every fader at a starting point for your genre, with room left for mastering.</div></div>
+
+<div class="sw-rv" style="position: relative; padding: 26px 24px 24px; border-radius: 22px; background: linear-gradient(180deg, rgba(255,181,74,.08), rgba(17,14,11,.95) 60%); border: 1px solid rgba(255,181,74,.22)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .22em; color: #FFB54A">HOOK FINDER</div>
+<div style="margin-top: 12px; font-size: 21px; font-weight: 800; line-height: 1.2">Finds your catchiest bars</div>
+<div style="margin-top: 10px; font-size: 15.5px; line-height: 1.6; color: #E2D6C1">It listens to the whole song, lights up the hook, and tells you if it comes back too late or not enough, with a button that fixes it.</div></div>
+
+<div class="sw-rv" style="position: relative; padding: 26px 24px 24px; border-radius: 22px; background: linear-gradient(180deg, rgba(255,181,74,.08), rgba(17,14,11,.95) 60%); border: 1px solid rgba(255,181,74,.22)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .22em; color: #FFB54A">ONE-TAP SOUNDS</div>
+<div style="margin-top: 12px; font-size: 21px; font-weight: 800; line-height: 1.2">Sound pro in a tap</div>
+<div style="margin-top: 10px; font-size: 15.5px; line-height: 1.6; color: #E2D6C1">Vocals: Sound pro, Up front, Big hook, Radio. Drums: Punchy, Hard, Dusty. 808: Deep, Gritty, Warm. A whole chain in one tap, for your genre.</div></div>
+
+<div class="sw-rv" style="position: relative; padding: 26px 24px 24px; border-radius: 22px; background: linear-gradient(180deg, rgba(255,181,74,.08), rgba(17,14,11,.95) 60%); border: 1px solid rgba(255,181,74,.22)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .22em; color: #FFB54A">TAKES &amp; COMPING</div>
+<div style="margin-top: 12px; font-size: 21px; font-weight: 800; line-height: 1.2">Keep every take</div>
+<div style="margin-top: 10px; font-size: 15.5px; line-height: 1.6; color: #E2D6C1">Record round a loop and every pass is a take. Swipe the best words from each into one perfect comp. Nothing is ever lost.</div></div>
+
+<div class="sw-rv" style="position: relative; padding: 26px 24px 24px; border-radius: 22px; background: linear-gradient(180deg, rgba(255,181,74,.08), rgba(17,14,11,.95) 60%); border: 1px solid rgba(255,181,74,.22)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .22em; color: #FFB54A">WORK LIKE YOUR DAW</div>
+<div style="margin-top: 12px; font-size: 21px; font-weight: 800; line-height: 1.2">Your keys, day one</div>
+<div style="margin-top: 10px; font-size: 15.5px; line-height: 1.6; color: #E2D6C1">FL Studio, Ableton Live, Logic Pro or Pro Tools: their keys, mouse, names, layout and mixer. Nothing new to learn.</div></div>
+
+</div>
+</section>
+
+<section style="padding: 60px 0 40px">
+<div style="max-width: 1400px; margin: 0 auto; padding: 0 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 32px">
+<h2 class="sw-rv" style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(36px, 4.6vw, 72px); line-height: .9; letter-spacing: -.03em">Fourteen ways<br>to glow.</h2>
+<button class="sw-ghost" style="color: #F3EADB; font-family: inherit; font-weight: 600; font-size: 16px; padding: 14px 26px; min-height: 44px; cursor: pointer; border-radius: 999px; background: transparent; border: 1px solid rgba(243,234,219,.28); transition: all .25s">See every theme →</button>
+</div>
+<div class="sw-strip" style="display: flex; gap: 18px; overflow-x: auto; padding: 10px 28px 24px; scroll-snap-type: x mandatory">
+
+<button class="sw-thumb sw-flow" style="flex: none; width: min(78vw, 520px); scroll-snap-align: start; padding: 0; border-radius: 18px; overflow: hidden; border: 1px solid rgba(243,234,219,.12); background: #110E0B; cursor: pointer; text-align: left; color: #F3EADB; font-family: inherit; transition: all .35s">
+<img src="/assets/44deb99fe218f1b37ab7ace1553bd54d.jpg" alt="Song view in the Forge Gold theme" style="display: block; width: 100%; aspect-ratio: 1.68; object-fit: cover">
+<span style="display: flex; align-items: center; gap: 10px; padding: 14px 18px; font-weight: 700; font-size: 16px"><span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #FFAC3A; box-shadow: 0 0 12px #FFAC3A"></span>Forge Gold</span>
+</button>
+
+<button class="sw-thumb sw-flow" style="flex: none; width: min(78vw, 520px); scroll-snap-align: start; padding: 0; border-radius: 18px; overflow: hidden; border: 1px solid rgba(243,234,219,.12); background: #110E0B; cursor: pointer; text-align: left; color: #F3EADB; font-family: inherit; transition: all .35s">
+<img src="/assets/6c54bfaeb5a847aab8de1a2b50c9229e.jpg" alt="Song view in the Obsidian &amp; Platinum theme" style="display: block; width: 100%; aspect-ratio: 1.68; object-fit: cover">
+<span style="display: flex; align-items: center; gap: 10px; padding: 14px 18px; font-weight: 700; font-size: 16px"><span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #E6E9EE; box-shadow: 0 0 12px #E6E9EE"></span>Obsidian &amp; Platinum</span>
+</button>
+
+<button class="sw-thumb sw-flow" style="flex: none; width: min(78vw, 520px); scroll-snap-align: start; padding: 0; border-radius: 18px; overflow: hidden; border: 1px solid rgba(243,234,219,.12); background: #110E0B; cursor: pointer; text-align: left; color: #F3EADB; font-family: inherit; transition: all .35s">
+<img src="/assets/32ea04493b93cfe5d94b830f00ff9ee9.jpg" alt="Song view in the Midnight Sapphire theme" style="display: block; width: 100%; aspect-ratio: 1.68; object-fit: cover">
+<span style="display: flex; align-items: center; gap: 10px; padding: 14px 18px; font-weight: 700; font-size: 16px"><span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #4F8DFF; box-shadow: 0 0 12px #4F8DFF"></span>Midnight Sapphire</span>
+</button>
+
+<button class="sw-thumb sw-flow" style="flex: none; width: min(78vw, 520px); scroll-snap-align: start; padding: 0; border-radius: 18px; overflow: hidden; border: 1px solid rgba(243,234,219,.12); background: #110E0B; cursor: pointer; text-align: left; color: #F3EADB; font-family: inherit; transition: all .35s">
+<img src="/assets/2f094376361f5b024115db42d4ade742.jpg" alt="Song view in the Emerald Reserve theme" style="display: block; width: 100%; aspect-ratio: 1.68; object-fit: cover">
+<span style="display: flex; align-items: center; gap: 10px; padding: 14px 18px; font-weight: 700; font-size: 16px"><span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #35D49A; box-shadow: 0 0 12px #35D49A"></span>Emerald Reserve</span>
+</button>
+
+<button class="sw-thumb sw-flow" style="flex: none; width: min(78vw, 520px); scroll-snap-align: start; padding: 0; border-radius: 18px; overflow: hidden; border: 1px solid rgba(243,234,219,.12); background: #110E0B; cursor: pointer; text-align: left; color: #F3EADB; font-family: inherit; transition: all .35s">
+<img src="/assets/0d9a2c526018ab56cf4c1cb1eee9fd31.jpg" alt="Song view in the Rosé Champagne theme" style="display: block; width: 100%; aspect-ratio: 1.68; object-fit: cover">
+<span style="display: flex; align-items: center; gap: 10px; padding: 14px 18px; font-weight: 700; font-size: 16px"><span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #F4B8A4; box-shadow: 0 0 12px #F4B8A4"></span>Rosé Champagne</span>
+</button>
+
+<button class="sw-thumb sw-flow" style="flex: none; width: min(78vw, 520px); scroll-snap-align: start; padding: 0; border-radius: 18px; overflow: hidden; border: 1px solid rgba(243,234,219,.12); background: #110E0B; cursor: pointer; text-align: left; color: #F3EADB; font-family: inherit; transition: all .35s">
+<img src="/assets/654d7d1562ba72ba7f63d0191b8196b4.jpg" alt="Song view in the Burgundy Velvet theme" style="display: block; width: 100%; aspect-ratio: 1.68; object-fit: cover">
+<span style="display: flex; align-items: center; gap: 10px; padding: 14px 18px; font-weight: 700; font-size: 16px"><span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #E0475F; box-shadow: 0 0 12px #E0475F"></span>Burgundy Velvet</span>
+</button>
+
+<button class="sw-thumb sw-flow" style="flex: none; width: min(78vw, 520px); scroll-snap-align: start; padding: 0; border-radius: 18px; overflow: hidden; border: 1px solid rgba(243,234,219,.12); background: #110E0B; cursor: pointer; text-align: left; color: #F3EADB; font-family: inherit; transition: all .35s">
+<img src="/assets/418d1f0876d004d1cf5f21ccd0d07725.jpg" alt="Song view in the Imperial Amethyst theme" style="display: block; width: 100%; aspect-ratio: 1.68; object-fit: cover">
+<span style="display: flex; align-items: center; gap: 10px; padding: 14px 18px; font-weight: 700; font-size: 16px"><span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #A884FF; box-shadow: 0 0 12px #A884FF"></span>Imperial Amethyst</span>
+</button>
+
+<button class="sw-thumb sw-flow" style="flex: none; width: min(78vw, 520px); scroll-snap-align: start; padding: 0; border-radius: 18px; overflow: hidden; border: 1px solid rgba(243,234,219,.12); background: #110E0B; cursor: pointer; text-align: left; color: #F3EADB; font-family: inherit; transition: all .35s">
+<img src="/assets/522e3e48b49b9338dd11c5d250d306c1.jpg" alt="Song view in the Carbon &amp; Copper theme" style="display: block; width: 100%; aspect-ratio: 1.68; object-fit: cover">
+<span style="display: flex; align-items: center; gap: 10px; padding: 14px 18px; font-weight: 700; font-size: 16px"><span style="width: 12px; height: 12px; border-radius: 50%; flex: none; background: #E08A52; box-shadow: 0 0 12px #E08A52"></span>Carbon &amp; Copper</span>
+</button>
+
+</div>
+</section>
+
+<section style="position: relative; padding: 80px 28px 40px; text-align: center; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; left: 50%; bottom: -120px; width: 1400px; height: 520px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(255,140,30,.35), transparent)"></div>
+<p style="position: relative; margin: 0 0 28px; font-size: 20px; color: #D6CAB6">The song in your head is waiting.</p>
+<button class="sw-cta" style="position: relative; background: linear-gradient(180deg,#FFC66A,#FF8F1F); color: #1A1006; font-family: inherit; font-weight: 800; font-size: 18px; padding: 20px 40px; min-height: 44px; border: 0; cursor: pointer; border-radius: 999px; box-shadow: 0 14px 60px rgba(255,140,30,.5); transition: all .25s">Claim a Founders seat · A$99</button>
+<p style="position: relative; margin: 22px 0 0; font-size: 15px; color: #B9AE9C">Already have your key? <a href="https://updates.stormforgeentertainment.com/stormwave/download/STORMWAVE-Hub.pkg" style="color: #FFB54A; font-weight: 700; text-decoration: underline; text-underline-offset: 3px">Download the STORMWAVE Hub (free)</a>. It installs STORMWAVE and keeps it up to date.</p>
+<div aria-hidden="true" style="position: relative; margin-top: 70px; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(44px, 10.6vw, 172px); line-height: .8; letter-spacing: -.04em; background: linear-gradient(180deg, #FFD9A0 0%, #FF9A2E 50%, rgba(255,120,30,.05) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; white-space: nowrap">STORMWAVE</div>
+</section>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer style="border-top: 1px solid rgba(255,181,74,.12)">
+<div style="max-width: 1400px; margin: 0 auto; padding: 32px 28px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; font-size: 14px; color: #C4B79F">
+<span>Made by Storm Forge Studios, part of Storm Forge Entertainment · Perth, Western Australia</span>
+<div style="display: flex; flex-wrap: wrap; gap: 22px"><button style="background: none; border: 0; padding: 10px 0; min-height: 44px; font: inherit; color: #C4B79F; cursor: pointer">Help</button><button style="background: none; border: 0; padding: 10px 0; min-height: 44px; font: inherit; color: #C4B79F; cursor: pointer">Refunds</button><button style="background: none; border: 0; padding: 10px 0; min-height: 44px; font: inherit; color: #C4B79F; cursor: pointer">Privacy</button><button style="background: none; border: 0; padding: 10px 0; min-height: 44px; font: inherit; color: #C4B79F; cursor: pointer">Terms</button></div>
+</div>
+</footer>
+</div>
+</div>
+<template id="sw-template">
+
+<div style="background: #080706; color: #F3EADB; font-family: 'Inter Tight', system-ui, sans-serif; min-height: 100vh; overflow-x: clip; position: relative">
+<div class="sw-grain" aria-hidden="true"></div>
+
+<!-- NAV -->
+<header style="position: sticky; top: 0; z-index: 40; background: rgba(8,7,6,.72); backdrop-filter: blur(18px) saturate(1.4); border-bottom: 1px solid rgba(255,181,74,.1)">
+<nav class="sw-navbar" aria-label="Main" style="max-width: 1400px; margin: 0 auto; padding: 14px 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; justify-content: space-between">
+<button class="sw-logo" onClick="{{goHome}}" aria-label="STORMWAVE home" style="display: flex; align-items: center; gap: 12px; color: #F3EADB; background: none; border: 0; cursor: pointer; padding: 6px 0; min-height: 44px">
+<svg width="34" height="30" viewBox="176 208 672 608" aria-hidden="true"><defs><linearGradient id="swmark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE7B5"/><stop offset=".45" stop-color="#FFB84D"/><stop offset="1" stop-color="#D96A12"/></linearGradient></defs><path d="M 196 512 Q 246 438 296 512 T 396 512 M 628 512 Q 678 586 728 512 T 828 512" fill="none" stroke="#FFB54A" stroke-width="40" stroke-linecap="round"/><path d="M 588 228 L 408 566 L 502 566 L 446 796 L 636 446 L 538 446 L 606 228 Z" fill="url(#swmark)"/></svg>
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 800; letter-spacing: .3em; font-size: 15px">STORMWAVE</span>
+</button>
+<div class="sw-tabs" style="display: flex; flex-wrap: wrap; gap: 4px" role="tablist" aria-label="Pages">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+<a class="sw-nav" href="{{n.href}}" aria-current="{{n.on}}" onClick="{{n.go}}" style="{{n.style}}; display: inline-flex; align-items: center; text-decoration: none">{{n.label}}</a>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<span class="sw-hide-md" style="display: flex; align-items: center; gap: 9px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .12em; color: #FFD08A; border: 1px solid rgba(255,181,74,.3); padding: 8px 12px; border-radius: 999px"><span class="sw-dot" style="width: 7px; height: 7px; border-radius: 50%; background: #FFB54A"></span>20 FOUNDERS SEATS</span>
+<button class="sw-cta" onClick="{{goPricing}}" style="background: linear-gradient(180deg,#FFC66A,#FF8F1F); color: #1A1006; font-family: inherit; font-weight: 800; font-size: 15px; padding: 12px 22px; min-height: 44px; border-radius: 999px; border: 0; cursor: pointer; transition: all .25s">Get it · A$99</button>
+</div>
+</nav>
+</header>
+
+<!-- ============ HOME ============ -->
+<sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+<div class="sw-page">
+<section style="position: relative; padding: 96px 28px 0">
+<div class="sw-field" aria-hidden="true"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(60% 50% at 50% 30%, rgba(8,7,6,.15), rgba(8,7,6,.85))"></div>
+<div style="position: relative; max-width: 1360px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px">
+<div class="sw-in" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .34em; color: #FFB54A">STORM FORGE STUDIOS PRESENTS</div>
+<h1 class="sw-in" style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(40px, 7.4vw, 122px); line-height: .86; letter-spacing: -.035em">Make the song<br><span style="background: linear-gradient(180deg,#FFE2B0 0%,#FFB54A 45%,#FF7A1A 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 40px rgba(255,140,30,.45))">in your head.</span></h1>
+<p class="sw-in" style="margin: 0; font-size: clamp(18px, 1.55vw, 22px); line-height: 1.5; color: #D6CAB6; max-width: 760px">The DAW that writes with you. Chords, 808s and melodies made for your genre, 100+ one-drag Moves, a full rack of stock FX plus your own VST3 and AU plug-ins, and a studio that answers in 19 milliseconds.</p>
+<div class="sw-in" style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center">
+<button class="sw-cta" onClick="{{goPricing}}" style="background: linear-gradient(180deg,#FFC66A,#FF8F1F); color: #1A1006; font-family: inherit; font-weight: 800; font-size: 17px; padding: 18px 34px; min-height: 44px; border: 0; cursor: pointer; border-radius: 999px; box-shadow: 0 14px 50px rgba(255,140,30,.45), inset 0 1px 0 rgba(255,255,255,.5); transition: all .25s">Get it for A$99</button>
+<button class="sw-ghost" onClick="{{goCreate}}" style="color: #F3EADB; font-family: inherit; font-weight: 600; font-size: 17px; padding: 17px 30px; min-height: 44px; cursor: pointer; border-radius: 999px; background: transparent; border: 1px solid rgba(243,234,219,.28); transition: all .25s">Hear it write chords</button>
+</div>
+<div class="sw-in" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; font-size: clamp(14px, 1.1vw, 16px); font-weight: 600; letter-spacing: .01em; text-shadow: 0 1px 8px rgba(0,0,0,.6)"><span style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: rgba(255,181,74,.16); border: 1px solid rgba(255,181,74,.6); color: #FFD9A0; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px)">&#9733;&nbsp; First 20 get free updates for life</span><span style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: rgba(12,10,8,.72); border: 1px solid rgba(243,234,219,.22); color: #F3EADB; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px)">&#10003;&nbsp; 7 days to love it or all your money back</span><span style="display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; background: rgba(12,10,8,.72); border: 1px solid rgba(243,234,219,.22); color: #F3EADB; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px)">Mac &middot; Apple silicon</span></div>
+</div>
+<div style="position: relative; max-width: 1340px; margin: 64px auto 0">
+<div aria-hidden="true" style="position: absolute; left: 6%; right: 6%; top: -30px; height: 140px; background: radial-gradient(closest-side, rgba(255,160,50,.5), transparent); filter: blur(20px)"></div>
+<div style="perspective: 2600px">
+<div class="sw-fan">
+<div class="sw-side sw-side-l" aria-hidden="true"><img src="/assets/783b23efb02a882ce2dba5009404cbf9.jpg" alt="" style="display: block; width: 100%; height: auto"></div>
+<div class="sw-side sw-side-r" aria-hidden="true"><img src="/assets/bc5f8fd411196137e1e401ca3b7dd594.png" alt="" style="display: block; width: 100%; height: auto"></div>
+<div style="position: relative; border-radius: 20px; padding: 1px; background: linear-gradient(180deg, rgba(255,200,120,.7), rgba(255,140,30,.15) 40%, rgba(255,255,255,.04)); box-shadow: 0 50px 140px rgba(0,0,0,.8), 0 0 120px rgba(255,140,30,.18)">
+<div class="sw-shine" aria-hidden="true" style="border-radius: 20px; z-index: 2"></div>
+<video src="/assets/98c1af5263b14996ce51de5793cdbfc0.mp4" poster="/assets/44deb99fe218f1b37ab7ace1553bd54d.jpg" autoplay muted loop playsinline aria-label="STORMWAVE playing a song through all 14 themes, one after another" style="display: block; width: 100%; height: auto; border-radius: 19px; background: #0B0907"></video>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-label="Genres" style="padding: 46px 0 26px; overflow: hidden; display: flex; flex-direction: column; gap: 6px">
+<div class="sw-t1" style="display: flex; width: max-content; gap: 48px; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(34px, 4.6vw, 64px); letter-spacing: -.02em; white-space: nowrap"><span>TRAP</span><span style="color: #FFB54A">✦</span><span>DRILL</span><span style="color: #FFB54A">✦</span><span>R&amp;B</span><span style="color: #FFB54A">✦</span><span>AFROBEATS</span><span style="color: #FFB54A">✦</span><span>PHONK</span><span style="color: #FFB54A">✦</span><span>HOUSE</span><span style="color: #FFB54A">✦</span><span>REGGAETON</span><span style="color: #FFB54A">✦</span><span>LO-FI</span><span style="color: #FFB54A">✦</span><span>TRAP</span><span style="color: #FFB54A">✦</span><span>DRILL</span><span style="color: #FFB54A">✦</span><span>R&amp;B</span><span style="color: #FFB54A">✦</span><span>AFROBEATS</span><span style="color: #FFB54A">✦</span><span>PHONK</span><span style="color: #FFB54A">✦</span><span>HOUSE</span><span style="color: #FFB54A">✦</span><span>REGGAETON</span><span style="color: #FFB54A">✦</span><span>LO-FI</span><span style="color: #FFB54A">✦</span></div>
+<div class="sw-t2" style="display: flex; width: max-content; gap: 48px; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(34px, 4.6vw, 64px); letter-spacing: -.02em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.2px rgba(255,181,74,.55)"><span>POP</span><span>✦</span><span>BOOM BAP</span><span>✦</span><span>GOSPEL</span><span>✦</span><span>SOUL</span><span>✦</span><span>EDM</span><span>✦</span><span>SYNTHWAVE</span><span>✦</span><span>DRUM &amp; BASS</span><span>✦</span><span>CINEMATIC</span><span>✦</span><span>POP</span><span>✦</span><span>BOOM BAP</span><span>✦</span><span>GOSPEL</span><span>✦</span><span>SOUL</span><span>✦</span><span>EDM</span><span>✦</span><span>SYNTHWAVE</span><span>✦</span><span>DRUM &amp; BASS</span><span>✦</span><span>CINEMATIC</span><span>✦</span></div>
+</section>
+
+<section style="max-width: 1400px; margin: 0 auto; padding: 110px 28px 60px">
+<div class="sw-rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px; margin-bottom: 44px">
+<h2 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(40px, 5.4vw, 88px); line-height: .9; letter-spacing: -.03em">Six reasons<br>to switch.</h2>
+<p style="margin: 0; max-width: 420px; font-size: 18px; line-height: 1.55; color: #BFB3A0">Everything a beginner needs to finish a song, and everything a pro needs to finish it fast. Tap one to go deeper.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 18px">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="6">
+<button class="sw-tile sw-rv" onClick="{{t.go}}" style="position: relative; overflow: hidden; text-align: left; height: 440px; border-radius: 26px; border: 1px solid rgba(243,234,219,.1); background: #110E0B; padding: 0; cursor: pointer; color: #F3EADB; font-family: inherit; transition: border-color .3s">
+<img src="{{t.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{t.pos}}; transition: transform .8s cubic-bezier(.2,.7,.2,1)">
+<span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,7,6,.1) 0%, rgba(8,7,6,.55) 45%, rgba(8,7,6,.96) 100%)"></span>
+<span style="position: absolute; left: 28px; right: 28px; bottom: 28px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: 44px; line-height: 1; color: transparent; -webkit-text-stroke: 1.2px rgba(255,181,74,.8)">{{t.n}}</span>
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: 30px; letter-spacing: -.01em; line-height: 1">{{t.title}}</span>
+<span style="font-size: 16px; line-height: 1.5; color: #D6CAB6">{{t.text}}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .16em; color: #FFB54A">SEE HOW IT WORKS →</span>
+</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section style="max-width: 1400px; margin: 0 auto; padding: 70px 28px 40px">
+<div class="sw-in" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .3em; color: #FFB54A">ONLY IN STORMWAVE</div>
+<h2 class="sw-in" style="margin: 14px 0 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(36px, 4.8vw, 76px); line-height: .92; letter-spacing: -.03em">It does the engineer's job.<br><span style="color: #FFB54A">Before you ask.</span></h2>
+<div class="sw-rv" style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 28px; align-items: center; padding: 34px; border-radius: 28px; background: radial-gradient(120% 140% at 0% 0%, rgba(255,160,50,.16), rgba(17,14,11,.96) 55%); border: 1px solid rgba(255,181,74,.35); box-shadow: 0 0 80px rgba(255,140,30,.10)">
+<div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .22em; color: #FFB54A">DROP IN A MASTERED BEAT</div>
+<div style="margin-top: 12px; font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 900; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.05; text-transform: uppercase">Drag the beat in.<br>Start rapping.</div>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.6; color: #E2D6C1">A beat off YouTube or from a producer is mastered: as loud as it goes, peaks at 0 dB, so your first take on top clips. Drop it in and STORMWAVE hears that, asks what it's for, and sets the whole session up for you. Then it shows you every change and why, so you learn while you record, and any of them can be put back on its own.</p>
+</div>
+<div style="display: grid; gap: 10px">
+<sc-for list="{{beatSteps}}" as="b" hint-placeholder-count="6">
+<div style="display: flex; gap: 14px; align-items: flex-start; padding: 14px 16px; border-radius: 14px; background: rgba(8,7,6,.55); border: 1px solid rgba(243,234,219,.08)">
+<span style="flex: none; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: #1A1006; background: linear-gradient(180deg,#FFC66A,#FF8F1F); box-shadow: 0 0 16px rgba(255,140,30,.45)">✓</span>
+<div><div style="font-size: 16px; font-weight: 800">{{b.t}}</div><div style="margin-top: 3px; font-size: 14.5px; line-height: 1.5; color: #CFC2AC">{{b.d}}</div></div>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px">
+<sc-for list="{{killers}}" as="k" hint-placeholder-count="8">
+<div class="sw-rv" style="position: relative; padding: 26px 24px 24px; border-radius: 22px; background: linear-gradient(180deg, rgba(255,181,74,.08), rgba(17,14,11,.95) 60%); border: 1px solid rgba(255,181,74,.22)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .22em; color: #FFB54A">{{k.k}}</div>
+<div style="margin-top: 12px; font-size: 21px; font-weight: 800; line-height: 1.2">{{k.t}}</div>
+<div style="margin-top: 10px; font-size: 15.5px; line-height: 1.6; color: #E2D6C1">{{k.d}}</div></div>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: 60px 0 40px">
+<div style="max-width: 1400px; margin: 0 auto; padding: 0 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: 32px">
+<h2 class="sw-rv" style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(36px, 4.6vw, 72px); line-height: .9; letter-spacing: -.03em">Fourteen ways<br>to glow.</h2>
+<button class="sw-ghost" onClick="{{goThemes}}" style="color: #F3EADB; font-family: inherit; font-weight: 600; font-size: 16px; padding: 14px 26px; min-height: 44px; cursor: pointer; border-radius: 999px; background: transparent; border: 1px solid rgba(243,234,219,.28); transition: all .25s">See every theme →</button>
+</div>
+<div class="sw-strip" style="display: flex; gap: 18px; overflow-x: auto; padding: 10px 28px 24px; scroll-snap-type: x mandatory">
+<sc-for list="{{themeStrip}}" as="th" hint-placeholder-count="6">
+<button class="sw-thumb sw-flow" onClick="{{th.pick}}" style="flex: none; width: min(78vw, 520px); scroll-snap-align: start; padding: 0; border-radius: 18px; overflow: hidden; border: 1px solid rgba(243,234,219,.12); background: #110E0B; cursor: pointer; text-align: left; color: #F3EADB; font-family: inherit; transition: all .35s">
+<img src="{{th.img}}" alt="{{th.alt}}" style="display: block; width: 100%; aspect-ratio: 1.68; object-fit: cover">
+<span style="display: flex; align-items: center; gap: 10px; padding: 14px 18px; font-weight: 700; font-size: 16px"><span style="{{th.dot}}"></span>{{th.name}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section style="position: relative; padding: 80px 28px 40px; text-align: center; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; left: 50%; bottom: -120px; width: 1400px; height: 520px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(255,140,30,.35), transparent)"></div>
+<p style="position: relative; margin: 0 0 28px; font-size: 20px; color: #D6CAB6">The song in your head is waiting.</p>
+<button class="sw-cta" onClick="{{goPricing}}" style="position: relative; background: linear-gradient(180deg,#FFC66A,#FF8F1F); color: #1A1006; font-family: inherit; font-weight: 800; font-size: 18px; padding: 20px 40px; min-height: 44px; border: 0; cursor: pointer; border-radius: 999px; box-shadow: 0 14px 60px rgba(255,140,30,.5); transition: all .25s">Claim a Founders seat · A$99</button>
+<p style="position: relative; margin: 22px 0 0; font-size: 15px; color: #B9AE9C">Already have your key? <a href="{{hubUrl}}" style="color: #FFB54A; font-weight: 700; text-decoration: underline; text-underline-offset: 3px">Download the STORMWAVE Hub (free)</a>. It installs STORMWAVE and keeps it up to date.</p>
+<div aria-hidden="true" style="position: relative; margin-top: 70px; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(44px, 10.6vw, 172px); line-height: .8; letter-spacing: -.04em; background: linear-gradient(180deg, #FFD9A0 0%, #FF9A2E 50%, rgba(255,120,30,.05) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; white-space: nowrap">STORMWAVE</div>
+</section>
+</div>
+</sc-if>
+
+<!-- ============ CREATE ============ -->
+<sc-if value="{{isCreate}}" hint-placeholder-val="{{ false }}">
+<div class="sw-page">
+<section style="position: relative; overflow: hidden; padding: 90px 28px 70px">
+<img src="/assets/783b23efb02a882ce2dba5009404cbf9.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .28; filter: saturate(1.2)">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, #080706 25%, rgba(8,7,6,.55) 70%, rgba(8,7,6,.85)), linear-gradient(0deg, #080706, transparent 40%)"></div>
+<div class="sw-in" style="position: relative; max-width: 1400px; margin: 0 auto">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .3em; color: #FFB54A">CREATE · GENERATE · MOVES · FORGE BASS</div>
+<h1 style="margin: 18px 0 20px; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(42px, 6.4vw, 108px); line-height: .88; letter-spacing: -.03em; max-width: 1100px">Perfect for your genre.<br><span style="color: #FFB54A">Every single time.</span></h1>
+<p style="margin: 0; max-width: 680px; font-size: 19px; line-height: 1.6; color: #D6CAB6">Researched genre by genre: drill's dark flat two, amapiano's minor ninths, gospel's passing chords. At least four progressions for every genre and mood, so <b style="color: #F3EADB">Another one</b> always brings something new. Press play below and hear them.</p>
+</div>
+</section>
+
+<section style="max-width: 1400px; margin: 0 auto; padding: 10px 28px 60px">
+<div class="sw-rv" style="background: linear-gradient(180deg, rgba(28,23,17,.92), rgba(14,12,9,.92)); border: 1px solid rgba(255,181,74,.18); border-radius: 28px; padding: 32px; box-shadow: 0 40px 120px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,220,170,.08)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 10px" role="tablist" aria-label="Pick a genre">
+<sc-for list="{{genres}}" as="g" hint-placeholder-count="6"><button role="tab" aria-selected="{{g.on}}" onClick="{{g.pick}}" style="{{g.style}}">{{g.name}}</button></sc-for>
+</div>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .12em; color: #D2C5AE">PRESS ▶ TO HEAR IT</span>
+</div>
+<div style="margin-top: 26px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 16px">
+<sc-for list="{{progs}}" as="p" hint-placeholder-count="4">
+<div class="sw-prog" style="{{p.boxStyle}}">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-size: 19px; font-weight: 700">{{p.name}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: .16em; color: #FFB54A">{{p.mood}}</span></div>
+<button onClick="{{p.play}}" aria-label="{{p.label}}" style="{{p.btnStyle}}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px"><sc-for list="{{p.cells}}" as="c" hint-placeholder-count="4"><div style="{{c.style}}">{{c.label}}</div></sc-for></div>
+</div>
+</sc-for>
+</div>
+<div style="margin-top: 18px; font-size: 14px; color: #C4B79F">Real progressions from STORMWAVE's library, in Roman numerals. This preview uses a simple synth; in STORMWAVE they play on your sounds, in your song's key, with the genre's own groove.</div>
+</div>
+</section>
+
+<section style="max-width: 1400px; margin: 0 auto; padding: 60px 28px">
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div class="sw-rv" style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 26px">
+<h2 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(32px, 3.6vw, 56px); line-height: .92; letter-spacing: -.02em">Four ideas.<br><span style="color: #FFB54A">Keep what you love.</span></h2>
+<div style="display: grid; gap: 20px; font-size: 17px; line-height: 1.55; color: #BFB3A0">
+<div><b style="color: #F3EADB">Four ideas side by side.</b> Click one to hear it in your song. Star it to keep it when you ask for more.</div>
+<div><b style="color: #F3EADB">Freeze.</b> Click the notes you like: they glow and stay. Another one rewrites everything around them.</div>
+<div><b style="color: #F3EADB">Your notes.</b> Light the keys you want and every idea uses only those.</div>
+<div><b style="color: #F3EADB">Chords, bass or melody</b>, in 19 genres and 8 moods, straight into your song and your key. One undo takes it back.</div>
+</div>
+</div>
+<div class="sw-rv sw-tilt3d" style="flex: 1 1 640px; min-width: 0; border-radius: 18px; padding: 1px; background: linear-gradient(160deg, rgba(255,200,120,.6), rgba(255,255,255,.04) 50%); box-shadow: 0 40px 110px rgba(0,0,0,.7)"><img src="/assets/783b23efb02a882ce2dba5009404cbf9.jpg" alt="Generate's Ideas page: four idea cards, frozen notes glowing, a keyboard with your notes lit" style="display: block; width: 100%; height: auto; border-radius: 17px"></div>
+</div>
+</section>
+
+<section style="max-width: 1400px; margin: 0 auto; padding: 40px 28px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px">
+<figure class="sw-rv sw-tilt3d" style="margin: 0; border-radius: 22px; overflow: hidden; border: 1px solid rgba(243,234,219,.1); background: #110E0B"><img src="/assets/c311ea1f28abe1fe19aa03a93b38bd97.png" alt="Generate's Chords page: Phonk's dark progressions, each chord a glowing cell" style="display: block; width: 100%; height: auto"><figcaption style="padding: 20px 24px; font-size: 16px; color: #BFB3A0"><b style="color: #F3EADB">Pick the chords.</b> The genre's best for the mood, each shown as glowing chord cells with its numerals.</figcaption></figure>
+<figure class="sw-rv sw-tilt3d-r" style="margin: 0; border-radius: 22px; overflow: hidden; border: 1px solid rgba(243,234,219,.1); background: #110E0B"><img src="/assets/5f7c91c7b3989c0a6e4a233e0f8cc124.png" alt="Generate's Tune and feel page: nine tune shapes drawn as their notes" style="display: block; width: 100%; height: auto"><figcaption style="padding: 20px 24px; font-size: 16px; color: #BFB3A0"><b style="color: #F3EADB">A shape for every style.</b> Hooks, bells, riffs, singer runs for R&amp;B, long held lines, and Pocket lines that leave room for a rapper.</figcaption></figure>
+</div>
+</section>
+
+<section style="max-width: 1400px; margin: 0 auto; padding: 60px 28px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 18px">
+<div class="sw-wide sw-rv" style="grid-column: span 2; position: relative; overflow: hidden; border: 1px solid rgba(255,181,74,.2); border-radius: 28px; min-height: 520px; display: flex; flex-direction: column; justify-content: flex-end">
+<img src="/assets/e0b68516449342749ec4c8af9c63d833.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 40%">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,7,6,.2), rgba(8,7,6,.7) 50%, #0B0907 85%)"></div>
+<div style="position: relative; padding: 40px; display: flex; flex-direction: column; gap: 20px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .3em; color: #FFB54A">MOVES</div>
+<h2 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(32px, 3.6vw, 56px); line-height: .92; letter-spacing: -.02em">Drag. Drop.<br>The song lifts.</h2>
+<svg viewBox="0 0 700 120" preserveAspectRatio="none" style="width: 100%; height: 90px" aria-hidden="true"><path class="sw-draw" d="M0 110 C 120 110 220 108 300 92 S 430 18 470 10 L 476 112 C 520 112 560 52 700 60" fill="none" stroke="#FFB54A" stroke-width="3"/></svg>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="border: 1px solid rgba(255,181,74,.45); background: rgba(255,181,74,.12); color: #FFD08A; border-radius: 999px; padding: 8px 15px; font-weight: 600">Build Up</span><span style="border: 1px solid rgba(255,181,74,.45); background: rgba(255,181,74,.12); color: #FFD08A; border-radius: 999px; padding: 8px 15px; font-weight: 600">Drop Slam</span><span style="border: 1px solid rgba(243,234,219,.25); background: rgba(8,7,6,.5); border-radius: 999px; padding: 8px 15px; font-weight: 600">Vocal Throw</span><span style="border: 1px solid rgba(243,234,219,.25); background: rgba(8,7,6,.5); border-radius: 999px; padding: 8px 15px; font-weight: 600">Tape Stop</span><span style="border: 1px solid rgba(243,234,219,.25); background: rgba(8,7,6,.5); border-radius: 999px; padding: 8px 15px; font-weight: 600">Filter Sweep</span><span style="border: 1px solid rgba(243,234,219,.25); background: rgba(8,7,6,.5); border-radius: 999px; padding: 8px 15px; font-weight: 600">Stutter</span><span style="border: 1px solid rgba(243,234,219,.25); background: rgba(8,7,6,.5); border-radius: 999px; padding: 8px 15px; font-weight: 600">Reverse Swell</span><span style="border: 1px dashed rgba(243,234,219,.3); border-radius: 999px; padding: 8px 15px; font-weight: 600; color: #BFB3A0">+ 95 more</span></div>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #D6CAB6; max-width: 640px">100+ build-ups, drops, vocal throws and tape stops, each tuned to sound good the moment it lands. They land as normal clips and automation you can open and change. One undo takes it back.</p>
+</div>
+</div>
+<div class="sw-rv" style="position: relative; overflow: hidden; border: 1px solid rgba(255,181,74,.35); border-radius: 28px; min-height: 520px; display: flex; flex-direction: column; justify-content: flex-end; background: #110E0B">
+<img src="/assets/6aacb8be4dde283c4419273f7f58ac21.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,7,6,.15), rgba(8,7,6,.75) 50%, #0B0907 85%)"></div>
+<div style="position: relative; padding: 36px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .3em; color: #FFB54A">FORGE BASS</div>
+<h3 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: 34px; line-height: .95">808s that slide</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #D6CAB6">Written on your kick, gliding into each chord. Pick 808, sub or high bass, then Pair it writes the partner line on its own track.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1400px; margin: 0 auto; padding: 40px 28px 100px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px">
+<figure class="sw-rv sw-tilt3d" style="margin: 0; border-radius: 22px; overflow: hidden; border: 1px solid rgba(243,234,219,.1); background: #110E0B"><img src="/assets/ffc4ffd7cf00bc4d841b0a80449d4d25.jpg" alt="The sound chooser showing only bass sounds for an 808 track" style="display: block; width: 100%; height: auto"><figcaption style="padding: 20px 24px; font-size: 16px; color: #BFB3A0"><b style="color: #F3EADB">The right sound, first try.</b> On an 808 track you only see basses; on drums, only kits. Every sound plays the moment you point at it.</figcaption></figure>
+<figure class="sw-rv sw-tilt3d-r" style="margin: 0; border-radius: 22px; overflow: hidden; border: 1px solid rgba(243,234,219,.1); background: #110E0B"><img src="/assets/a8ae19ed63e0f63ecacf2f51814cfbcb.png" alt="The KEY menu: a glowing keyboard and twelve scale cards" style="display: block; width: 100%; height: auto"><figcaption style="padding: 20px 24px; font-size: 16px; color: #BFB3A0"><b style="color: #F3EADB">Every key, every mode.</b> Pick the song's key and every note moves into it. Twelve scales, spelled right. Plus one-finger chords and Catch It, which brings back what you played without recording.</figcaption></figure>
+</div>
+</section>
+</div>
+</sc-if>
+
+<!-- ============ MIXER & FX ============ -->
+<sc-if value="{{isMixer}}" hint-placeholder-val="{{ false }}">
+<div class="sw-page">
+<section style="position: relative; overflow: hidden; padding: 90px 28px 80px">
+<img src="/assets/bc5f8fd411196137e1e401ca3b7dd594.png" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; opacity: .32">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, #080706 20%, rgba(8,7,6,.5) 70%, rgba(8,7,6,.8)), linear-gradient(0deg, #080706, transparent 45%)"></div>
+<div class="sw-in" style="position: relative; max-width: 1400px; margin: 0 auto">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .3em; color: #FFB54A">MIXER · FX · ROUTING</div>
+<h1 style="margin: 18px 0 20px; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(42px, 6.4vw, 108px); line-height: .88; letter-spacing: -.03em">Two mixers.<br><span style="color: #FFB54A">One sound.</span></h1>
+<p style="margin: 0; max-width: 680px; font-size: 19px; line-height: 1.6; color: #D6CAB6">A small mixer that lives under your song while you arrange, and a full console when you sit down to mix. Same faders, same effects, same levels, in the look you choose.</p>
+</div>
+</section>
+
+<section style="max-width: 1400px; margin: 0 auto; padding: 20px 28px 60px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 18px">
+<div class="sw-rv" style="border-radius: 26px; overflow: hidden; border: 1px solid rgba(243,234,219,.1); background: #110E0B">
+<div style="position: relative; height: 300px; overflow: hidden"><img src="/assets/e0b68516449342749ec4c8af9c63d833.jpg" alt="The docked mixer under the Song view: a strip per track and the Master's loudness ring" style="position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%"></div>
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .2em; color: #FFB54A">VERSION 1 · THE DOCKED MIXER</div>
+<div style="font-size: 26px; font-weight: 800">Under your song, always there</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #BFB3A0">Every track's fader, pan and meter sits right under the Song view while you arrange, with the Master's live loudness ring and FORGE MASTER one click away. Drop an effect on a strip and it's on that track.</p>
+</div>
+</div>
+<div class="sw-rv" style="border-radius: 26px; overflow: hidden; border: 1px solid rgba(243,234,219,.1); background: #110E0B">
+<div style="position: relative; height: 300px; overflow: hidden"><img src="/assets/bc5f8fd411196137e1e401ca3b7dd594.png" alt="The full Mixer: strips with effects by name, LED meters and the Master" style="position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%"></div>
+<div style="padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .2em; color: #FFB54A">VERSION 2 · THE FULL MIXER</div>
+<div style="font-size: 26px; font-weight: 800">A console when you sit down to mix</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #BFB3A0">Its own page, or pop it out onto a second screen. Each strip shows its effects by name, where it plays, its sends, mute and solo. Mix helpers sit beside it: Gain staging, Clash lights, Speaker check, Reference and Clean slate.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1400px; margin: 0 auto; padding: 60px 28px">
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div class="sw-rv" aria-hidden="true" style="flex: 1 1 380px; min-width: 0; display: flex; justify-content: center; gap: 26px; padding: 40px; border-radius: 28px; background: radial-gradient(80% 80% at 50% 30%, rgba(255,140,30,.14), #0D0B08); border: 1px solid rgba(255,181,74,.16)">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 12px">
+<div style="position: relative; display: flex; gap: 6px; height: 300px; align-items: flex-end">
+<div style="position: absolute; left: -14px; right: -14px; top: 33%; height: 17%; border-top: 2px solid #3DF5A0; border-bottom: 2px solid #3DF5A0; background: rgba(61,245,160,.07)"></div>
+<div style="width: 22px; height: 100%; display: flex; flex-direction: column-reverse; gap: 3px"><sc-for list="{{ledL}}" as="l" hint-placeholder-count="24"><div style="{{l}}"></div></sc-for></div>
+<div style="width: 22px; height: 100%; display: flex; flex-direction: column-reverse; gap: 3px"><sc-for list="{{ledR}}" as="l" hint-placeholder-count="24"><div style="{{l}}"></div></sc-for></div>
+</div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #F3EADB">-8.7 dB</div>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+<div style="width: 170px; height: 170px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle, #1A140E 58%, transparent 60%), conic-gradient(#FFB54A 0deg 250deg, rgba(255,181,74,.15) 250deg 360deg); box-shadow: 0 0 60px rgba(255,140,30,.35)"><span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: 34px">-14.2</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .2em; color: #BFB3A0">LUFS</span></div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .2em; color: #FFB54A">MASTER</div>
+</div>
+</div>
+<div class="sw-rv" style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .3em; color: #FFB54A">READING THE LEVELS</div>
+<h2 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(32px, 3.8vw, 60px); line-height: .92; letter-spacing: -.02em">Meters that tell<br>you what to do.</h2>
+<div style="display: grid; gap: 16px; font-size: 17px; line-height: 1.55; color: #BFB3A0">
+<div><b style="color: #F3EADB">Two LED columns in the track's colour.</b> The bright part is how loud it is on average; the soft part shows its peaks.</div>
+<div><b style="color: #3DF5A0">The green zone</b> marks the healthy range, -24 to -12 dB. Keep tracks in it and the mix has room to breathe.</div>
+<div><b style="color: #FF5C6A">CLIP</b> lights red if a track hits 0 dB. Click the meter to clear it.</div>
+<div><b style="color: #F3EADB">The level in dB</b> sits under every fader, and the Master's ring shows your song's live loudness in LUFS, the number streaming services go by.</div>
+<div><b style="color: #F3EADB">Gain staging</b> sets every track into the green zone in one click.</div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1400px; margin: 0 auto; padding: 60px 28px">
+<div class="sw-rv" style="border-radius: 28px; border: 1px solid rgba(255,181,74,.18); background: linear-gradient(180deg,#15110C,#0A0806); padding: 44px; display: flex; flex-direction: column; gap: 30px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: flex-end">
+<div><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .3em; color: #FFB54A">THE LATENCY COUNTER</div><h2 style="margin: 14px 0 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(30px, 3.6vw, 56px); line-height: .92; letter-spacing: -.02em">Always know<br>how fast you are.</h2></div>
+<p style="margin: 0; max-width: 520px; font-size: 17px; line-height: 1.6; color: #BFB3A0">Always on screen next to DAW LOAD in the top bar. No other DAW shows you this all the time.</p>
+</div>
+<img src="/assets/46436a60f66da89d0154742977d253f5.jpg" alt="The top bar: DAW LOAD, the latency counter split into STOCK and PLUG-INS, and the Master meter with its LUFS reading" style="display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid rgba(243,234,219,.1)">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 22px">
+<div style="border-top: 1px solid rgba(255,181,74,.4); padding-top: 16px"><div style="font-weight: 800; font-size: 18px">The total</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #BFB3A0">Your sound card's round trip (in, out and the buffer both ways) plus any delay your plug-ins add.</p></div>
+<div style="border-top: 1px solid rgba(255,181,74,.4); padding-top: 16px"><div style="font-weight: 800; font-size: 18px">Stock vs plug-ins</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #BFB3A0">Split in two, so you see what STORMWAVE's own effects add and what your third-party plug-ins add.</p></div>
+<div style="border-top: 1px solid rgba(255,181,74,.4); padding-top: 16px"><div style="font-weight: 800; font-size: 18px">Amber, then red</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #BFB3A0">It turns amber at 12 ms and red at 25 ms, when playing starts to feel late.</p></div>
+<div style="border-top: 1px solid rgba(255,181,74,.4); padding-top: 16px"><div style="font-weight: 800; font-size: 18px">Find the culprit</div><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.55; color: #BFB3A0">Hover to see the parts. Click to list the plug-ins adding the most.</p></div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1400px; margin: 0 auto; padding: 60px 28px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr)); gap: 18px">
+<div class="sw-rv" style="border-radius: 28px; overflow: hidden; border: 1px solid rgba(255,181,74,.22); background: #110E0B">
+<img src="/assets/064afd715f8459ee64391f8a30ce07a5.png" alt="FORGE MASTER open on the Master: the big dial, loudness target and tone controls" style="display: block; width: 100%; height: 340px; object-fit: cover; object-position: 50% 45%">
+<div style="padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: 34px; color: #FFB54A">FORGE MASTER</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #BFB3A0">The mastering chain on your Master. Auto Master listens to the whole song and sets it up; then aim for a loudness and shape the tone yourself. The ring shows where you land as it plays.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="border: 1px solid rgba(255,181,74,.4); color: #FFD08A; border-radius: 999px; padding: 7px 13px; font-size: 14px; font-weight: 600">Auto Master</span><span style="border: 1px solid rgba(243,234,219,.2); border-radius: 999px; padding: 7px 13px; font-size: 14px">Loud · Louder · Very loud</span><span style="border: 1px solid rgba(243,234,219,.2); border-radius: 999px; padding: 7px 13px; font-size: 14px">Lows · Highs · Air · Warmth</span><span style="border: 1px solid rgba(243,234,219,.2); border-radius: 999px; padding: 7px 13px; font-size: 14px">Mud cut</span><span style="border: 1px solid rgba(243,234,219,.2); border-radius: 999px; padding: 7px 13px; font-size: 14px">Glue · Punch</span><span style="border: 1px solid rgba(243,234,219,.2); border-radius: 999px; padding: 7px 13px; font-size: 14px">Mono bass</span><span style="border: 1px solid rgba(243,234,219,.2); border-radius: 999px; padding: 7px 13px; font-size: 14px">Limiter · true peak</span></div>
+</div>
+</div>
+<div class="sw-rv" style="border-radius: 28px; overflow: hidden; border: 1px solid rgba(255,181,74,.22); background: #110E0B">
+<img src="/assets/4efdb86cabf35ba70f60d22582a71dad.png" alt="FORGE VOX open on a vocal: ten modules along a line of light" style="display: block; width: 100%; height: 340px; object-fit: cover; object-position: 50% 45%">
+<div style="padding: 32px; display: flex; flex-direction: column; gap: 14px">
+<div style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: 34px; color: #FFB54A">FORGE VOX</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #BFB3A0">A whole vocal chain you can see working: ten modules on a line of light the voice flows along, each lit by what it's doing. Listen &amp; set it up hears your voice and sets the chain for it, then tells you what it changed and why. Simple view: a style and three big dials. Pro view: every control.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="border: 1px solid rgba(255,181,74,.4); color: #FFD08A; border-radius: 999px; padding: 7px 13px; font-size: 14px; font-weight: 600">Listen &amp; set it up</span><span style="border: 1px solid rgba(243,234,219,.2); border-radius: 999px; padding: 7px 13px; font-size: 14px">Clean · Rider · Tone · De-ess</span><span style="border: 1px solid rgba(243,234,219,.2); border-radius: 999px; padding: 7px 13px; font-size: 14px">Level · Peaks · Saturate</span><span style="border: 1px solid rgba(243,234,219,.2); border-radius: 999px; padding: 7px 13px; font-size: 14px">Double · Delay · Reverb</span><span style="border: 1px solid rgba(243,234,219,.2); border-radius: 999px; padding: 7px 13px; font-size: 14px">Rap · R&amp;B · Pop · Drill · Melodic</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1400px; margin: 0 auto; padding: 60px 28px">
+<div class="sw-rv" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 28px">
+<div><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .3em; color: #FFB54A">ROUTING</div><h2 style="margin: 14px 0 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(32px, 4.2vw, 68px); line-height: .9; letter-spacing: -.03em">Routed the way<br>you already think.</h2></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px" role="tablist" aria-label="Mixer style">
+<sc-for list="{{routeTabs}}" as="r" hint-placeholder-count="5"><button role="tab" aria-selected="{{r.on}}" onClick="{{r.pick}}" style="{{r.style}}">{{r.name}}</button></sc-for>
+</div>
+</div>
+<div class="sw-rv" style="display: flex; flex-wrap: wrap; gap: 36px; align-items: flex-start; border-radius: 28px; border: 1px solid rgba(255,181,74,.18); background: #0E0B08; padding: 28px">
+<img class="sw-tilt3d" src="{{route.img}}" alt="{{route.alt}}" style="flex: 1 1 620px; min-width: 0; width: 100%; height: auto; border-radius: 16px; border: 1px solid rgba(243,234,219,.1)">
+<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px; padding: 8px 4px">
+<div style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: 30px; color: #FFB54A">{{route.title}}</div>
+<sc-for list="{{route.points}}" as="pt" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; font-size: 16px; line-height: 1.55; color: #D6CAB6"><span style="color: #FFB54A">✦</span><span>{{pt}}</span></div></sc-for>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1400px; margin: 0 auto; padding: 60px 28px 110px">
+<div class="sw-rv" style="position: relative; overflow: hidden; border-radius: 28px; border: 1px solid rgba(255,181,74,.2); padding: 48px; background: radial-gradient(100% 120% at 100% 0%, rgba(255,140,30,.18), #0D0A08 60%)">
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .3em; color: #FFB54A">STOCK FX + YOUR PLUG-INS</div>
+<h2 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(32px, 4vw, 64px); line-height: .9; letter-spacing: -.03em">Sounds finished<br>out of the box.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #BFB3A0">A full rack of stock effects tuned by ear: Pro EQ, compressor, drive, width, plate and hall reverbs, echo, Vocal FX (stutters, scratches, throws) and FORGE RISER. Bring the plug-ins you already own, and drag a whole chain from one track to any other.</p>
+</div>
+<div style="display: flex; gap: 16px; flex-wrap: wrap">
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: 54px; padding: 22px 34px; border-radius: 20px; border: 2px solid #FFB54A; color: #FFB54A; box-shadow: 0 0 60px rgba(255,140,30,.25), inset 0 0 30px rgba(255,140,30,.1)">VST3</span>
+<span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: 54px; padding: 22px 34px; border-radius: 20px; border: 2px solid #FFB54A; color: #FFB54A; box-shadow: 0 0 60px rgba(255,140,30,.25), inset 0 0 30px rgba(255,140,30,.1)">AU</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+</sc-if>
+
+<!-- ============ WORK LIKE ============ -->
+<sc-if value="{{isWork}}" hint-placeholder-val="{{ false }}">
+<div class="sw-page">
+<section style="position: relative; overflow: hidden; padding: 90px 28px 80px">
+<img src="/assets/dbee933deb06402ed7bf1b9612bcb081.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .3">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, #080706 20%, rgba(8,7,6,.5) 70%, rgba(8,7,6,.8)), linear-gradient(0deg, #080706, transparent 45%)"></div>
+<div class="sw-in" style="position: relative; max-width: 1400px; margin: 0 auto">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .3em; color: #FFB54A">WORK LIKE YOUR DAW</div>
+<h1 style="margin: 18px 0 20px; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(42px, 6.4vw, 108px); line-height: .88; letter-spacing: -.03em">Switch over.<br><span style="color: #FFB54A">Keep your hands.</span></h1>
+<p style="margin: 0; max-width: 700px; font-size: 19px; line-height: 1.6; color: #D6CAB6">Pick the DAW you know and STORMWAVE takes on its names, its mouse, its keys, its window layout and its mixer, while keeping every STORMWAVE feature. Switch back any time. Pick one below to see exactly what changes.</p>
+</div>
+</section>
+
+<section style="max-width: 1400px; margin: 0 auto; padding: 10px 28px 60px">
+<div class="sw-rv" style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px" role="tablist" aria-label="Pick a DAW">
+<sc-for list="{{dawTabs}}" as="d" hint-placeholder-count="4"><button role="tab" aria-selected="{{d.on}}" onClick="{{d.pick}}" style="{{d.style}}">{{d.name}}</button></sc-for>
+</div>
+<div class="sw-rv" style="border-radius: 28px; border: 1px solid rgba(255,181,74,.18); background: #0E0B08; overflow: hidden">
+<div style="position: relative">
+<img src="{{daw.img}}" alt="{{daw.alt}}" style="display: block; width: 100%; height: auto; max-height: 640px; object-fit: cover; object-position: 50% 0%">
+<div aria-hidden="true" style="position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(0deg, #0E0B08, transparent)"></div>
+<div style="position: absolute; left: 32px; bottom: 26px; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(32px, 5vw, 76px); letter-spacing: -.02em; text-shadow: 0 4px 40px rgba(0,0,0,.8)">{{daw.name}}</div>
+</div>
+<div style="padding: 28px 32px 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 26px">
+<sc-for list="{{daw.groups}}" as="gr" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .22em; color: #FFB54A">{{gr.title}}</div>
+<sc-for list="{{gr.items}}" as="it" hint-placeholder-count="3"><div style="font-size: 15.5px; line-height: 1.5; color: #D6CAB6; padding-left: 14px; border-left: 2px solid rgba(255,181,74,.35)">{{it}}</div></sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1400px; margin: 0 auto; padding: 40px 28px 110px">
+<h2 class="sw-rv" style="margin: 0 0 30px; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(30px, 3.6vw, 56px); letter-spacing: -.02em">Your windows, your way.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 18px">
+<figure class="sw-rv sw-tilt3d" style="margin: 0; border-radius: 22px; overflow: hidden; border: 1px solid rgba(243,234,219,.1); background: #110E0B"><img src="/assets/ba07908886c6b29cceaa7b78a9278bdb.jpg" alt="The Layout menu: pictures of each DAW's layout and options for the browser, inspector and mixer" style="display: block; width: 100%; height: auto"><figcaption style="padding: 20px 24px; font-size: 16px; line-height: 1.55; color: #BFB3A0"><b style="color: #F3EADB">Layout.</b> Put the browser left, right, top or bottom; the Inspector left, right or off; the Mixer under the song or in its own window. Save it as your own preset, or import and export a layout file.</figcaption></figure>
+<figure class="sw-rv sw-tilt3d-r" style="margin: 0; border-radius: 22px; overflow: hidden; border: 1px solid rgba(243,234,219,.1); background: #110E0B"><img src="/assets/529908740e3a5096d835276a9da91c0d.jpg" alt="The Work like page showing FL Studio's mouse and wheel moves" style="display: block; width: 100%; height: auto"><figcaption style="padding: 20px 24px; font-size: 16px; line-height: 1.55; color: #BFB3A0"><b style="color: #F3EADB">What changes.</b> STORMWAVE's layout and your DAW's drawn side by side, with every difference lit, plus a sheet of what every mouse move and wheel turn does.</figcaption></figure>
+<figure class="sw-rv sw-tilt3d" style="margin: 0; border-radius: 22px; overflow: hidden; border: 1px solid rgba(243,234,219,.1); background: #110E0B"><img src="/assets/a20507d88bbc75572e0e6837beee75fc.jpg" alt="Every key sheet for Logic Pro keys" style="display: block; width: 100%; height: auto"><figcaption style="padding: 20px 24px; font-size: 16px; line-height: 1.55; color: #BFB3A0"><b style="color: #F3EADB">Every key.</b> A full sheet of every command and its key in your DAW's set, two columns, scrolls with the wheel.</figcaption></figure>
+<figure class="sw-rv sw-tilt3d-r" style="margin: 0; border-radius: 22px; overflow: hidden; border: 1px solid rgba(243,234,219,.1); background: #110E0B"><img src="/assets/bd4112c245a5f9d09e5be6f98a73fc66.jpg" alt="STORMWAVE working like Pro Tools: Edit, MIDI Editor and Mix, the panel on the right" style="display: block; width: 100%; height: auto"><figcaption style="padding: 20px 24px; font-size: 16px; line-height: 1.55; color: #BFB3A0"><b style="color: #F3EADB">Names you know.</b> Tabs and panels take your DAW's names and places: Edit, MIDI Editor and Mix for Pro Tools; Playlist and Channel rack for FL.</figcaption></figure>
+</div>
+</section>
+</div>
+</sc-if>
+
+<!-- ============ AUTOMATION ============ -->
+<sc-if value="{{isAutomation}}" hint-placeholder-val="{{ false }}">
+<div class="sw-page">
+<section style="position: relative; overflow: hidden; padding: 90px 28px 60px">
+<div class="sw-field" aria-hidden="true" style="opacity: .45"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 10%, rgba(8,7,6,.2), #080706 80%)"></div>
+<div style="position: relative; max-width: 1400px; margin: 0 auto">
+<div class="sw-in" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .3em; color: #FFB54A">AUTOMATION · MOVES</div>
+<h1 style="margin: 16px 0 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(42px, 6.4vw, 108px); line-height: .88; letter-spacing: -.03em">Drag. Drop.<br><span style="color: #FFB54A; text-shadow: 0 0 50px rgba(255,150,40,.5)">It moves.</span></h1></div>
+<p style="margin: 0; max-width: 520px; font-size: 18px; line-height: 1.6; color: #E2D6C1">Automation without the drawing. Pick a Move, drop it on a track, and STORMWAVE writes every lane for you: the filter, the volume, the reverb, the width. It sounds right the moment it lands.</p>
+</div>
+<div style="margin-top: 40px"><div class="sw-tilt3d" style="border-radius: 22px; padding: 1px; background: linear-gradient(160deg, rgba(255,200,120,.7), rgba(255,255,255,.04) 50%); box-shadow: 0 50px 140px rgba(0,0,0,.8), 0 0 80px rgba(255,140,30,.15)"><video src="/assets/ff85208dba28d6ed6470e095b71e6890.mp4" poster="/assets/ecf41d6ab6f32f8655a63b4ec1012d7c.jpg" autoplay muted loop playsinline aria-label="Dragging a Vocal Throw, a Tape Stop, a Build-Up and a Drop Slam onto four tracks while the song plays" style="display: block; width: 100%; height: auto; border-radius: 21px"></video></div></div>
+<div class="sw-in" style="margin-top: 14px; text-align: center; font-size: 14px; color: #D2C5AE">Real STORMWAVE, playing: a Vocal Throw onto the vocal, a Tape Stop onto the keys, a Build-Up onto the hats and a Drop Slam onto the kick.</div>
+</div>
+</section>
+
+<section style="max-width: 1400px; margin: 0 auto; padding: 50px 28px 40px">
+<div class="sw-in" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .3em; color: #FFB54A">HOW IT WORKS</div>
+<h2 class="sw-in" style="margin: 14px 0 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(34px, 4.4vw, 68px); line-height: .92; letter-spacing: -.03em">Four steps.<br><span style="color: #FFB54A">No lanes to draw.</span></h2>
+<div style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px">
+<div class="sw-rv" style="position: relative; padding: 26px 24px 24px; border-radius: 22px; background: linear-gradient(180deg, rgba(255,181,74,.08), rgba(17,14,11,.95) 60%); border: 1px solid rgba(255,181,74,.22)">
+<div style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: 46px; line-height: 1; color: #FFB54A; text-shadow: 0 0 30px rgba(255,150,40,.5)">1</div>
+<div style="margin-top: 14px; font-size: 20px; font-weight: 800">Pick a Move</div>
+<div style="margin-top: 8px; font-size: 15.5px; line-height: 1.55; color: #E2D6C1">103 of them down the left: transitions, build-ups, drops, vocal throws, tape stops. Point at one to read what it does.</div></div>
+<div class="sw-rv" style="position: relative; padding: 26px 24px 24px; border-radius: 22px; background: linear-gradient(180deg, rgba(255,181,74,.08), rgba(17,14,11,.95) 60%); border: 1px solid rgba(255,181,74,.22)">
+<div style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: 46px; line-height: 1; color: #FFB54A; text-shadow: 0 0 30px rgba(255,150,40,.5)">2</div>
+<div style="margin-top: 14px; font-size: 20px; font-weight: 800">Drag it onto a track</div>
+<div style="margin-top: 8px; font-size: 15.5px; line-height: 1.55; color: #E2D6C1">Drop it anywhere: it lands on the bar under the mouse. Onto a clip, a track, the vocal or the drums.</div></div>
+<div class="sw-rv" style="position: relative; padding: 26px 24px 24px; border-radius: 22px; background: linear-gradient(180deg, rgba(255,181,74,.08), rgba(17,14,11,.95) 60%); border: 1px solid rgba(255,181,74,.22)">
+<div style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: 46px; line-height: 1; color: #FFB54A; text-shadow: 0 0 30px rgba(255,150,40,.5)">3</div>
+<div style="margin-top: 14px; font-size: 20px; font-weight: 800">It writes the automation</div>
+<div style="margin-top: 8px; font-size: 15.5px; line-height: 1.55; color: #E2D6C1">Real lanes appear under the track: a Build-Up writes five of them at once. Every one is yours to open and change.</div></div>
+<div class="sw-rv" style="position: relative; padding: 26px 24px 24px; border-radius: 22px; background: linear-gradient(180deg, rgba(255,181,74,.08), rgba(17,14,11,.95) 60%); border: 1px solid rgba(255,181,74,.22)">
+<div style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: 46px; line-height: 1; color: #FFB54A; text-shadow: 0 0 30px rgba(255,150,40,.5)">4</div>
+<div style="margin-top: 14px; font-size: 20px; font-weight: 800">Shape it or take it back</div>
+<div style="margin-top: 8px; font-size: 15.5px; line-height: 1.55; color: #E2D6C1">Drag the block to move it, pull an edge to make it longer, the × removes it. One undo takes the whole Move back.</div></div>
+</div>
+</section>
+
+<section style="max-width: 1400px; margin: 0 auto; padding: 40px 28px 40px">
+<div style="display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 40px; align-items: center" data-sw-two>
+<div class="sw-tilt3d" style="border-radius: 22px; padding: 1px; background: linear-gradient(160deg, rgba(255,200,120,.7), rgba(255,255,255,.04) 50%); box-shadow: 0 50px 140px rgba(0,0,0,.8), 0 0 80px rgba(255,140,30,.15)"><img src="/assets/ecf41d6ab6f32f8655a63b4ec1012d7c.jpg" alt="Four Moves on the song: a Drop Slam on the kick, a Build-Up on the hats, a Tape Stop on the keys and an Echo throw on the vocal, each with its own row of lanes" loading="lazy" style="display: block; width: 100%; height: auto; border-radius: 21px"></div>
+<div class="sw-in">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .3em; color: #FFB54A">WHAT YOU GET</div>
+<h2 style="margin: 14px 0 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(34px, 4.4vw, 68px); line-height: .92; letter-spacing: -.03em; font-size: clamp(30px, 3.4vw, 52px)">A row for every Move.</h2>
+<p style="margin: 18px 0 0; font-size: 17px; line-height: 1.65; color: #E2D6C1">Each Move gets its own row under the track, with its name and how many lanes it wrote. You see exactly where it starts and stops, and the lanes move with the music while it plays.</p>
+<div style="margin-top: 22px; display: grid; gap: 12px; font-size: 16px; color: #F3EADB">
+<div>✓&nbsp; Lands on the bar, in time, every time</div>
+<div>✓&nbsp; Drag to move, pull an edge to stretch</div>
+<div>✓&nbsp; The × takes the Move and its lanes away</div>
+<div>✓&nbsp; One undo for the whole thing</div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="max-width: 1400px; margin: 0 auto; padding: 60px 28px 40px">
+<div class="sw-in" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .3em; color: #FFB54A">HOW AUTOMATION WORKS · IN DEPTH</div>
+<h2 class="sw-in" style="margin: 14px 0 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(34px, 4.4vw, 68px); line-height: .92; letter-spacing: -.03em">Every move is a clip.<br><span style="color: #FFB54A">Seven lanes, one drag.</span></h2>
+<p class="sw-in" style="max-width: 860px; margin: 22px 0 0; font-size: 18px; line-height: 1.6; color: #E2D6C1">In most DAWs a build-up means opening seven lanes and drawing seven lines, then redrawing all seven when the drop moves. In STORMWAVE the whole move is one clip. The Build-Up (8 bars) drives the DJ filter, its resonance, a noise riser, a beat-roll, the stereo width, the reverb and a cut before the drop, and it sits on the track as a single block you can pick up and put anywhere.</p>
+<div style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px">
+<sc-for list="{{autoDeep}}" as="a" hint-placeholder-count="6">
+<div class="sw-rv" style="position: relative; padding: 26px 24px 24px; border-radius: 22px; background: linear-gradient(180deg, rgba(255,181,74,.08), rgba(17,14,11,.95) 60%); border: 1px solid rgba(255,181,74,.22)">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .22em; color: #FFB54A">{{a.k}}</div>
+<div style="margin-top: 12px; font-size: 21px; font-weight: 800; line-height: 1.2">{{a.t}}</div>
+<div style="margin-top: 10px; font-size: 15.5px; line-height: 1.6; color: #E2D6C1">{{a.d}}</div></div>
+</sc-for>
+</div>
+<div class="sw-in" style="margin-top: 44px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .3em; color: #FFB54A">RECORDING · THE MODES</div>
+<div style="margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px">
+<sc-for list="{{autoModes}}" as="m" hint-placeholder-count="5">
+<div class="sw-rv" style="padding: 20px 20px 18px; border-radius: 18px; background: rgba(243,234,219,.03); border: 1px solid rgba(243,234,219,.12)">
+<div style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: 22px; text-transform: uppercase; color: #FFD08A">{{m.n}}</div>
+<div style="margin-top: 8px; font-size: 15px; line-height: 1.55; color: #E2D6C1">{{m.d}}</div></div>
+</sc-for>
+</div>
+</section>
+
+<section style="max-width: 1400px; margin: 0 auto; padding: 40px 28px 40px">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 40px; align-items: center" data-sw-two>
+<div class="sw-in">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .3em; color: #FFB54A">DRAW IT YOURSELF TOO</div>
+<h2 style="margin: 14px 0 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(34px, 4.4vw, 68px); line-height: .92; letter-spacing: -.03em; font-size: clamp(30px, 3.4vw, 52px)">Patterns and wobbles.</h2>
+<p style="margin: 18px 0 0; font-size: 17px; line-height: 1.65; color: #E2D6C1">Want your own? Open Automation patterns: fades, swells and wobbles you drag onto any track, or onto a knob to make it move. Draw points by hand when you want full control. Press A to show or hide every lane.</p>
+</div>
+<div class="sw-tilt3d-r" style="border-radius: 22px; padding: 1px; background: linear-gradient(160deg, rgba(255,200,120,.7), rgba(255,255,255,.04) 50%); box-shadow: 0 50px 140px rgba(0,0,0,.8), 0 0 80px rgba(255,140,30,.15)"><img src="/assets/44deb99fe218f1b37ab7ace1553bd54d.jpg" alt="Automation patterns down the left and the song playing with its automation lanes" loading="lazy" style="display: block; width: 100%; height: auto; border-radius: 21px"></div>
+</div>
+</section>
+
+<section style="max-width: 1400px; margin: 0 auto; padding: 50px 28px 110px">
+<div class="sw-in" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .3em; color: #FFB54A">SOUNDS GOOD STRAIGHT AWAY</div>
+<h2 class="sw-in" style="margin: 14px 0 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(34px, 4.4vw, 68px); line-height: .92; letter-spacing: -.03em">Tuned by ear.<br><span style="color: #FFB54A">Never too much.</span></h2>
+<p class="sw-in" style="margin: 18px 0 0; max-width: 760px; font-size: 17px; line-height: 1.65; color: #E2D6C1">Every Move is set the way pros set them: throws sit under the word, risers stay under the mix, pumps breathe instead of choke, and no Move ever makes your song louder. A beginner drops one in and it already sounds finished.</p>
+<div class="sw-in" style="margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px"><span style="border: 1px solid rgba(255,181,74,.45); background: rgba(255,181,74,.12); color: #FFE2B5; border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: 15px">Build Up</span><span style="border: 1px solid rgba(255,181,74,.45); background: rgba(255,181,74,.12); color: #FFE2B5; border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: 15px">Drop Slam</span><span style="border: 1px solid rgba(255,181,74,.45); background: rgba(255,181,74,.12); color: #FFE2B5; border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: 15px">Vocal Throw</span><span style="border: 1px solid rgba(255,181,74,.45); background: rgba(255,181,74,.12); color: #FFE2B5; border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: 15px">Tape Stop</span><span style="border: 1px solid rgba(255,181,74,.45); background: rgba(255,181,74,.12); color: #FFE2B5; border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: 15px">Filter Sweep</span><span style="border: 1px solid rgba(255,181,74,.45); background: rgba(255,181,74,.12); color: #FFE2B5; border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: 15px">Stutter</span><span style="border: 1px solid rgba(255,181,74,.45); background: rgba(255,181,74,.12); color: #FFE2B5; border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: 15px">Reverse Swell</span><span style="border: 1px solid rgba(255,181,74,.45); background: rgba(255,181,74,.12); color: #FFE2B5; border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: 15px">Festival Build</span><span style="border: 1px solid rgba(255,181,74,.45); background: rgba(255,181,74,.12); color: #FFE2B5; border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: 15px">Snare-Roll Build</span><span style="border: 1px solid rgba(255,181,74,.45); background: rgba(255,181,74,.12); color: #FFE2B5; border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: 15px">Tension Riser</span><span style="border: 1px solid rgba(255,181,74,.45); background: rgba(255,181,74,.12); color: #FFE2B5; border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: 15px">Trap Build</span><span style="border: 1px solid rgba(255,181,74,.45); background: rgba(255,181,74,.12); color: #FFE2B5; border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: 15px">Drum &amp; Bass Lift</span><span style="border: 1px solid rgba(255,181,74,.45); background: rgba(255,181,74,.12); color: #FFE2B5; border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: 15px">Echo Throw</span><span style="border: 1px solid rgba(255,181,74,.45); background: rgba(255,181,74,.12); color: #FFE2B5; border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: 15px">Space Throw</span><span style="border: 1px solid rgba(255,181,74,.45); background: rgba(255,181,74,.12); color: #FFE2B5; border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: 15px">Telephone</span><span style="border: 1px solid rgba(255,181,74,.45); background: rgba(255,181,74,.12); color: #FFE2B5; border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: 15px">Riser</span><span style="border: 1px solid rgba(255,181,74,.45); background: rgba(255,181,74,.12); color: #FFE2B5; border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: 15px">Sidechain Pump</span><span style="border: 1px solid rgba(255,181,74,.45); background: rgba(255,181,74,.12); color: #FFE2B5; border-radius: 999px; padding: 9px 16px; font-weight: 700; font-size: 15px">Wobble</span></div>
+</section>
+</div>
+</sc-if>
+
+<!-- ============ THEMES ============ -->
+<sc-if value="{{isThemes}}" hint-placeholder-val="{{ false }}">
+<div class="sw-page">
+<section style="position: relative; padding: 80px 28px 40px; overflow: hidden">
+<div aria-hidden="true" style="{{themeGlow}}"></div>
+<div style="position: relative; max-width: 1400px; margin: 0 auto">
+<div class="sw-in" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px">
+<div><div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .3em; color: #FFB54A">14 PREMIUM THEMES</div>
+<h1 style="margin: 16px 0 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(42px, 6.4vw, 108px); line-height: .88; letter-spacing: -.03em">Make it<br><span style="{{themeWord}}">yours.</span></h1></div>
+<p style="margin: 0; max-width: 480px; font-size: 18px; line-height: 1.6; color: #BFB3A0">Each theme has its own glow, its own light on the edges, its own family of track colours and its own material behind the panels. Tap one to see the whole studio change.</p>
+</div>
+<div class="sw-in sw-chiprow" style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 10px" role="tablist" aria-label="Themes">
+<sc-for list="{{themeChips}}" as="tc" hint-placeholder-count="14"><button role="tab" aria-selected="{{tc.on}}" onClick="{{tc.pick}}" style="{{tc.style}}"><span style="{{tc.dot}}"></span>{{tc.name}}</button></sc-for>
+</div>
+<div class="sw-in" style="margin-top: 44px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .26em; color: #F3EADB">SEE <span style="{{themeWord}}">{{themeName}}</span> EVERYWHERE</div>
+<div class="sw-chiprow" style="display: flex; flex-wrap: wrap; gap: 8px; max-width: 100%" role="tablist" aria-label="Screens">
+<sc-for list="{{screenTabs}}" as="st" hint-placeholder-count="6"><button role="tab" aria-selected="{{st.on}}" onClick="{{st.pick}}" style="{{st.style}}">{{st.label}}</button></sc-for>
+</div>
+</div>
+<div class="sw-tilt3d" style="margin-top: 22px; border-radius: 22px; padding: 1px; background: {{themeEdge}}; box-shadow: 0 50px 140px rgba(0,0,0,.8)">
+<img src="{{themeImg}}" alt="{{themeAlt}}" style="display: block; width: 100%; height: auto; border-radius: 21px">
+</div>
+<div class="sw-in" style="margin-top: 26px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: start" data-sw-two>
+<div>
+<div style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(26px, 2.4vw, 38px); letter-spacing: -.02em; line-height: 1.05; text-transform: uppercase">{{screenTitle}}</div>
+<p style="margin: 12px 0 0; font-size: 17px; line-height: 1.6; color: #E2D6C1">{{screenLine}}</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{screenThumbs}}" as="sh" hint-placeholder-count="6">
+<button onClick="{{sh.pick}}" style="{{sh.style}}"><img src="{{sh.img}}" alt="{{sh.alt}}" loading="lazy" style="display: block; width: 100%; aspect-ratio: 1.68; object-fit: cover"><span style="display: block; padding: 7px 9px; font-size: 12.5px; font-weight: 700; color: #F3EADB; text-align: left">{{sh.label}}</span></button>
+</sc-for>
+</div>
+</div>
+<div class="sw-in" style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px">
+<sc-for list="{{themeChanges}}" as="ch" hint-placeholder-count="6">
+<div style="padding: 18px 18px 16px; border-radius: 16px; background: rgba(17,14,11,.9); border: 1px solid rgba(243,234,219,.12)"><div style="{{ch.bar}}"></div><div style="margin-top: 12px; font-weight: 800; font-size: 16px">{{ch.t}}</div><div style="margin-top: 6px; font-size: 14px; line-height: 1.5; color: #D2C5AE">{{ch.d}}</div></div>
+</sc-for>
+</div>
+</div>
+</section>
+<section style="max-width: 1400px; margin: 0 auto; padding: 40px 28px 110px">
+<div class="sw-in" style="margin-bottom: 22px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .26em; color: #F3EADB">ALL 14 SIDE BY SIDE · {{screenUpper}}</div>
+<div class="sw-themegrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px">
+<sc-for list="{{themeGrid}}" as="tg" hint-placeholder-count="14">
+<button class="sw-thumb" onClick="{{tg.pick}}" style="padding: 0; border-radius: 16px; overflow: hidden; border: 1px solid rgba(243,234,219,.12); background: #110E0B; cursor: pointer; text-align: left; color: #F3EADB; font-family: inherit; transition: all .35s">
+<img src="{{tg.img}}" alt="{{tg.alt}}" loading="lazy" style="display: block; width: 100%; aspect-ratio: 1.68; object-fit: cover">
+<span style="display: flex; align-items: center; gap: 10px; padding: 13px 16px; font-weight: 700; font-size: 15px"><span style="{{tg.dot}}"></span>{{tg.name}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+</div>
+</sc-if>
+
+<!-- ============ PRICING ============ -->
+<sc-if value="{{isPricing}}" hint-placeholder-val="{{ false }}">
+<div class="sw-page">
+<section style="position: relative; padding: 90px 28px 110px; overflow: hidden">
+<div class="sw-field" aria-hidden="true" style="opacity: .55"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 20%, rgba(8,7,6,.3), #080706)"></div>
+<div style="position: relative; max-width: 1120px; margin: 0 auto">
+<div class="sw-in" style="text-align: center">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .3em; color: #FFB54A">GET IT</div>
+<h1 style="margin: 18px 0 16px; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(44px, 6.4vw, 104px); line-height: .9; letter-spacing: -.03em">Own your studio.</h1>
+<p style="margin: 0 auto 56px; font-size: 19px; color: #D6CAB6; max-width: 640px; line-height: 1.55">One licence key, yours to keep. The first 20 people get it for A$99 with free updates for life. Then the Christmas special: A$179. After that, A$399.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px">
+<div style="background: rgba(17,14,11,.92); border: 1px solid rgba(243,234,219,.12); border-radius: 28px; padding: 40px; display: flex; flex-direction: column; gap: 22px">
+<div style="font-size: 22px; font-weight: 800">7-day guarantee</div>
+<div style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: 60px; letter-spacing: -.03em; line-height: 1">100%<span style="font-size: 26px; color: #BFB3A0"> back</span></div>
+<div style="font-size: 16px; color: #BFB3A0; line-height: 1.55">Buy it, make music with it for 7 days. Don't love it? Tell us and you get all your money back. No forms, no fuss.</div>
+<div style="margin-top: auto; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 7px" aria-label="20 Founders seats"><sc-for list="{{seats}}" as="s" hint-placeholder-count="20"><span style="aspect-ratio: 1; border-radius: 50%; background: #FFB54A; box-shadow: 0 0 10px rgba(255,160,50,.6)"></span></sc-for></div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .12em; color: #D2C5AE">20 FOUNDERS SEATS · FIRST COME, FIRST SERVED</div>
+</div>
+<div style="position: relative; border-radius: 28px; padding: 1.5px; overflow: hidden; box-shadow: 0 0 80px rgba(255,140,30,.22)">
+<div class="sw-spin" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 160%; aspect-ratio: 1; margin-left: -80%; margin-top: -80%; background: conic-gradient(from 0deg, transparent 0deg, #FFB54A 60deg, transparent 140deg, transparent 220deg, #FF7A1A 280deg, transparent 340deg)"></div>
+<div style="position: relative; height: 100%; box-sizing: border-box; background: radial-gradient(130% 100% at 50% 0%, rgba(255,140,30,.2), #110E0B 60%); border-radius: 27px; padding: 40px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><span style="font-size: 22px; font-weight: 800">STORMWAVE</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .16em; color: #1A1006; background: #FFB54A; padding: 6px 11px; border-radius: 999px">FOUNDERS</span></div>
+<div style="display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap"><span style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: 64px; letter-spacing: -.03em; line-height: 1; color: #FFB54A">A$99</span><span style="font-size: 24px; font-weight: 600; color: #C4B79F; text-decoration: line-through">A$399</span></div>
+<div style="font-size: 14px; color: #D6CAB6">For the first 20 people only: A$99 and every update free, for life. From the 21st: the Christmas special, A$179. Then A$399.</div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 16px; color: #D6CAB6; line-height: 1.45">
+<div style="color: #FFD08A; font-weight: 700">✓&nbsp; Free updates for life (first 20 only)</div>
+<div>✓&nbsp; Generate: chords, bass and melodies in 19 genres</div>
+<div>✓&nbsp; 100+ Moves, FORGE BASS, both mixers</div>
+<div>✓&nbsp; Stock FX, FORGE MASTER and FORGE VOX</div>
+<div>✓&nbsp; Your third-party VST3 and AU plug-ins</div>
+<div>✓&nbsp; Work like FL, Ableton, Logic or Pro Tools</div>
+<div>✓&nbsp; 14 premium themes</div>
+</div>
+<a class="sw-cta" href="{{buyUrl}}" target="_blank" rel="noopener" style="margin-top: auto; display: flex; align-items: center; justify-content: center; text-decoration: none; background: linear-gradient(180deg,#FFC66A,#FF8F1F); color: #1A1006; font-family: inherit; font-weight: 800; font-size: 17px; padding: 18px; min-height: 44px; border: 0; cursor: pointer; border-radius: 999px; box-shadow: 0 14px 50px rgba(255,140,30,.4), inset 0 1px 0 rgba(255,255,255,.5); transition: all .25s">Claim a Founders seat</a>
+<a href="{{hubUrl}}" style="margin-top: 12px; text-align: center; font-size: 14px; color: #FFB54A; font-weight: 700; text-decoration: underline; text-underline-offset: 3px">Already bought? Download the STORMWAVE Hub</a>
+</div>
+</div>
+</div>
+<div class="sw-in" style="margin-top: 28px">
+<div style="text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .3em; color: #D2C5AE; margin-bottom: 16px">HOW THE PRICE GOES UP</div>
+<div class="sw-ladder" style="display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 14px; align-items: stretch">
+<div style="position: relative; border-radius: 22px; padding: 26px 26px 24px; background: radial-gradient(120% 100% at 50% 0%, rgba(255,140,30,.22), #110E0B 70%); border: 1px solid rgba(255,181,74,.55); box-shadow: 0 0 50px rgba(255,140,30,.2); display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; letter-spacing: .16em; color: #FFB54A">1 · FOUNDERS · SEATS 1–20</div>
+<div style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(34px, 3.4vw, 46px); letter-spacing: -.03em; line-height: 1; color: #FFB54A">A$99</div>
+<div style="font-size: 14px; color: #BFB3A0; line-height: 1.45">The first 20 people. Free updates for life.</div>
+</div>
+<div aria-hidden="true" class="sw-ladder-arrow" style="align-self: center; justify-self: center; color: #FFB54A; font-size: 26px; opacity: .7">&#8594;</div>
+<div style="position: relative; border-radius: 22px; padding: 26px 26px 24px; background: rgba(17,14,11,.92); border: 1px solid rgba(243,234,219,.12);  display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; letter-spacing: .16em; color: #D2C5AE">2 · CHRISTMAS SPECIAL · FROM THE 21ST</div>
+<div style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(34px, 3.4vw, 46px); letter-spacing: -.03em; line-height: 1; color: #F3EADB">A$179</div>
+<div style="font-size: 14px; color: #BFB3A0; line-height: 1.45">Everyone after the Founders, over Christmas.</div>
+</div>
+<div aria-hidden="true" class="sw-ladder-arrow" style="align-self: center; justify-self: center; color: #FFB54A; font-size: 26px; opacity: .7">&#8594;</div>
+<div style="position: relative; border-radius: 22px; padding: 26px 26px 24px; background: rgba(17,14,11,.92); border: 1px solid rgba(243,234,219,.12);  display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12.5px; letter-spacing: .16em; color: #D2C5AE">3 · FULL PRICE</div>
+<div style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(34px, 3.4vw, 46px); letter-spacing: -.03em; line-height: 1; color: #F3EADB">A$399</div>
+<div style="font-size: 14px; color: #BFB3A0; line-height: 1.45">After the Christmas special ends.</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</sc-if>
+
+<!-- ============ HELP, REFUNDS, PRIVACY, TERMS ============ -->
+<sc-if value="{{isLegal}}" hint-placeholder-val="{{ false }}">
+<div class="sw-page">
+<section style="position: relative; padding: 90px 28px 70px">
+<div style="max-width: 860px; margin: 0 auto; font-size: 17px; line-height: 1.7; color: #D2C5AE">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .3em; color: #FFB54A">THE FINE PRINT, IN PLAIN WORDS</div>
+<h1 style="font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; font-size: clamp(38px, 5vw, 64px); letter-spacing: -.03em; line-height: 1.02; color: #F3EADB; margin: 14px 0 18px">Help, refunds, privacy and terms</h1>
+<p style="margin: 0 0 10px">STORMWAVE is made by Storm Forge Studios, part of Storm Forge Entertainment, in Perth, Western Australia. These pages were last updated on 10 December 2026.</p>
+<div class="sw-chiprow" style="display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 8px">
+<button onClick="{{goHelp}}" style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,181,74,.35); color: #FFD08A; text-decoration: none; font-weight: 600; font-size: 15px; background: none; cursor: pointer; font-family: inherit; min-height: 44px">Help</button>
+<button onClick="{{goRefunds}}" style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,181,74,.35); color: #FFD08A; text-decoration: none; font-weight: 600; font-size: 15px; background: none; cursor: pointer; font-family: inherit; min-height: 44px">Refunds</button>
+<button onClick="{{goPrivacy}}" style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,181,74,.35); color: #FFD08A; text-decoration: none; font-weight: 600; font-size: 15px; background: none; cursor: pointer; font-family: inherit; min-height: 44px">Privacy</button>
+<button onClick="{{goTerms}}" style="padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,181,74,.35); color: #FFD08A; text-decoration: none; font-weight: 600; font-size: 15px; background: none; cursor: pointer; font-family: inherit; min-height: 44px">Terms</button>
+</div>
+
+<h2 id="sw-help" style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; font-size: 30px; color: #F3EADB; margin: 56px 0 12px; scroll-margin-top: 90px">Help</h2>
+<p style="margin: 0 0 14px">Email <a href="mailto:info@stormforgeentertainment.com" style="color: #FFD08A">info@stormforgeentertainment.com</a>. A real person reads every email, usually within a day (Perth time).</p>
+<ul style="margin: 0 0 14px; padding-left: 22px">
+<li><b style="color: #F3EADB">Where's my key?</b> In your receipt email from Polar, our store. You can also find it any time on your purchases page at polar.sh: sign in with the email you bought with.</li>
+<li><b style="color: #F3EADB">Unlocking.</b> Open STORMWAVE, paste your key and press Unlock. It needs the internet that one time, then it works offline.</li>
+<li><b style="color: #F3EADB">New Mac?</b> One key works on two Macs. Moving to a third? Email us and we'll move it for you.</li>
+<li><b style="color: #F3EADB">What you need.</b> A Mac with macOS 12 or later. Apple silicon recommended.</li>
+</ul>
+
+<h2 id="sw-refunds" style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; font-size: 30px; color: #F3EADB; margin: 56px 0 12px; scroll-margin-top: 90px">Refunds: 7 days to love it</h2>
+<p style="margin: 0 0 14px">Make music with STORMWAVE for 7 days from the day you buy. If you don't love it, email us within those 7 days, or ask for a refund from your Polar receipt, and you get all your money back. No forms, no reasons needed.</p>
+<p style="margin: 0 0 14px">Refunds go back to the card or account you paid with. Your bank may take 5 to 10 business days to show it. When a refund goes through, that key is turned off and STORMWAVE locks the next time it checks in. The songs you made stay on your Mac.</p>
+<p style="margin: 0 0 14px">After 7 days we don't give refunds for a change of mind. This never takes away your rights under the Australian Consumer Law: if STORMWAVE has a major fault, you're entitled to a remedy, whenever you bought it.</p>
+
+<h2 id="sw-privacy" style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; font-size: 30px; color: #F3EADB; margin: 56px 0 12px; scroll-margin-top: 90px">Privacy</h2>
+<p style="margin: 0 0 14px">We keep what we know about you small, and we never sell it.</p>
+<ul style="margin: 0 0 14px; padding-left: 22px">
+<li><b style="color: #F3EADB">When you buy.</b> Polar (polar.sh) runs our checkout and takes your payment. We get your name, email, country and what you bought. We never see your card details. Polar's own privacy policy covers what they keep.</li>
+<li><b style="color: #F3EADB">In the app.</b> Unlocking and the weekly key check send your key and your Mac's name to Polar, so you can see which Macs use your key. Nothing else leaves your Mac: no tracking, no analytics, and your songs and recordings stay on your Mac.</li>
+<li><b style="color: #F3EADB">What we use it for.</b> Your licence, help when you ask, and emails about your purchase and STORMWAVE updates.</li>
+<li><b style="color: #F3EADB">This website.</b> It loads its fonts from Google Fonts, which sees your IP address. We don't use tracking cookies.</li>
+<li><b style="color: #F3EADB">Your choice.</b> Email us to see what we hold about you, fix it, or have it deleted. We follow the Australian Privacy Principles.</li>
+</ul>
+
+<h2 id="sw-terms" style="font-family: 'Archivo', sans-serif; font-stretch: 115%; font-weight: 800; font-size: 30px; color: #F3EADB; margin: 56px 0 12px; scroll-margin-top: 90px">Terms</h2>
+<ul style="margin: 0 0 14px; padding-left: 22px">
+<li><b style="color: #F3EADB">Who sells it.</b> Orders are processed by Polar (polar.sh), our online reseller and Merchant of Record. Polar handles payment, tax and receipts, and Polar's terms cover the purchase itself.</li>
+<li><b style="color: #F3EADB">Your licence.</b> Each purchase is a licence for one person to use STORMWAVE, on up to two Macs. It's yours to keep: it doesn't run out. You can't share, sell, rent or give away your key, copy STORMWAVE for others, or take it apart to copy how it works.</li>
+<li><b style="color: #F3EADB">Your music is yours.</b> Everything you make with STORMWAVE, including what Generate, Follow my vocal and Moves write for you, is yours to release, sell and stream, royalty-free.</li>
+<li><b style="color: #F3EADB">Founders.</b> The first 20 buyers get every future STORMWAVE update free, for as long as we make STORMWAVE.</li>
+<li><b style="color: #F3EADB">Updates.</b> We fix problems and add features over time. Prices and offers can change, but never for a licence you already bought.</li>
+<li><b style="color: #F3EADB">Turning a key off.</b> We turn a key off when it's refunded, charged back, or shared or sold in breach of these terms.</li>
+<li><b style="color: #F3EADB">The legal bit.</b> STORMWAVE comes with the guarantees in the Australian Consumer Law, and nothing here takes those away. Beyond them, and as far as the law allows, we aren't liable for indirect loss (like lost profits or lost work), and our total liability is limited to what you paid. Keep backups of your songs. These terms follow the law of Western Australia.</li>
+</ul>
+<p style="margin: 40px 0 0"><a href="mailto:info@stormforgeentertainment.com" style="color: #FFD08A">info@stormforgeentertainment.com</a> · Storm Forge Entertainment · Perth, Western Australia</p>
+</div>
+</section>
+</div>
+</sc-if>
+
+<footer style="border-top: 1px solid rgba(255,181,74,.12)">
+<div style="max-width: 1400px; margin: 0 auto; padding: 32px 28px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center; font-size: 14px; color: #C4B79F">
+<span>Made by Storm Forge Studios, part of Storm Forge Entertainment · Perth, Western Australia</span>
+<div style="display: flex; flex-wrap: wrap; gap: 22px"><button onClick="{{goHelp}}" style="background: none; border: 0; padding: 10px 0; min-height: 44px; font: inherit; color: #C4B79F; cursor: pointer">Help</button><button onClick="{{goRefunds}}" style="background: none; border: 0; padding: 10px 0; min-height: 44px; font: inherit; color: #C4B79F; cursor: pointer">Refunds</button><button onClick="{{goPrivacy}}" style="background: none; border: 0; padding: 10px 0; min-height: 44px; font: inherit; color: #C4B79F; cursor: pointer">Privacy</button><button onClick="{{goTerms}}" style="background: none; border: 0; padding: 10px 0; min-height: 44px; font: inherit; color: #C4B79F; cursor: pointer">Terms</button></div>
+</div>
+</footer>
+</div>
+</template>
+<script src="/sw.js"></script>
+<script src="/sw-page.js"></script>
+</body>
+</html>
