@@ -6,12 +6,12 @@
 
   var ROUTES = {
     home: '/', create: '/create/', automation: '/automation/', mixer: '/mixer/', work: '/work-like-your-daw/',
-    themes: '/themes/', pricing: '/pricing/', legal: '/legal/'
+    themes: '/themes/', pricing: '/pricing/', legal: '/legal/', plugins: '/plugins/'
   };
   var TITLES = {
     home: 'STORMWAVE — make the song in your head', create: 'Create · STORMWAVE', automation: 'Automation & Moves · STORMWAVE',
     mixer: 'Mixer & FX · STORMWAVE', work: 'Work like your DAW · STORMWAVE', themes: 'Themes · STORMWAVE',
-    pricing: 'Pricing · STORMWAVE', legal: 'Help, refunds, privacy & terms · STORMWAVE'
+    pricing: 'Pricing · STORMWAVE', plugins: 'Plugins · the FORGE suite · STORMWAVE', legal: 'Help, refunds, privacy & terms · STORMWAVE'
   };
   window.SW_ROUTES = ROUTES;
   function pageOfPath(path) {

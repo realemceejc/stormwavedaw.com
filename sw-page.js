@@ -44,7 +44,7 @@ window.SWComponent = class Component extends DCLogic {
   renderVals() {
     const S = this.state;
     const pill = (on, accent) => "font-family: 'Inter Tight', sans-serif; font-size: 15px; font-weight: " + (on ? 800 : 600) + "; padding: 11px 20px; min-height: 44px; border-radius: 999px; cursor: pointer; transition: all .25s; display: inline-flex; align-items: center; gap: 9px; " + (on ? 'background: ' + (accent || 'linear-gradient(180deg,#FFC66A,#FF8F1F)') + '; color: #1A1006; border: 1px solid transparent; box-shadow: 0 0 34px rgba(255,140,30,.35)' : 'background: rgba(243,234,219,.03); color: #F3EADB; border: 1px solid rgba(243,234,219,.2)');
-    const pages = [['home','Home'],['create','Create'],['automation','Automation'],['mixer','Mixer & FX'],['work','Work like your DAW'],['themes','Themes'],['pricing','Pricing']];
+    const pages = [['home','Home'],['create','Create'],['automation','Automation'],['mixer','Mixer & FX'],['work','Work like your DAW'],['plugins','Plugins'],['themes','Themes'],['pricing','Pricing']];
     const nav = pages.map(([id, label]) => ({ label, href: window.SW_ROUTES[id], on: S.page === id ? 'true' : 'false', go: () => this.go(id),
       style: "font-family: 'Inter Tight', sans-serif; font-size: 14.5px; font-weight: 600; padding: 10px 14px; min-height: 44px; border-radius: 999px; cursor: pointer; border: 0; transition: all .2s; " + (S.page === id ? 'background: rgba(255,181,74,.14); color: #FFD08A' : 'background: transparent; color: #BFB3A0') }));
     const B = (id) => id;
@@ -183,6 +183,80 @@ window.SWComponent = class Component extends DCLogic {
       ['WORK LIKE YOUR DAW', 'Your keys, day one', 'FL Studio, Ableton Live, Logic Pro or Pro Tools: their keys, mouse, names, layout and mixer. Nothing new to learn.']
     ].map(([k, t, d]) => ({ k, t, d }));
     const seats = Array.from({ length: 20 }, (_, i) => ({ i }));
+    // ---- the FORGE suite (Plugins page) ----
+    const PL = [
+      ['flip','FORGE FLIP','Sampler','/assets/1910227229199055b9745a0f78461589.jpg','#FE27EC','NEW · 1.0.7',
+       'Flip any sample.',
+       'Drop a loop in, or drag one from your Sounds, and Auto Chop puts its 16 best hits on pads, each in its own colour, spread across the whole sample. Play them from your keys or a controller.',
+       ['Pitch, filter, reverse, loop or shape any chop, with choke groups','Play the whole flip through an SP-1200, MPC60, S950 or Tape','FLIP IT looks in one tap: Dusty Soul, Lo-fi Tape, Dark Trap Flip and more','Re-Flip: new rhythms from your chops, lined up with your kick','Key Match tunes every chop to your song, and black-key tricks stutter, reverse, half-speed or tape-stop as it plays'],
+       'FORGE FLIP: a loop chopped into 16 colour-coded slices, the pads, the slice editor and the Re-Flip generator'],
+      ['master','FORGE MASTER','Mastering','/assets/c67b280799c5297fd6951bf22346ac24.jpg','#C9D3E2','',
+       'Finish your song with one big dial.',
+       'Louder, tighter, fuller and brighter from a single dial on your master. Aim it at streaming or club loudness and watch the LUFS land where you want it.',
+       ['One click: Auto Master, More Punch, Fix Low End, Tame Harsh, More Air, Club Ready','Sounds: Clean, Warm, Punch, Bright, Club, Vintage, Wide and Smash','Shape it, then finish it loud, with ceiling and mono bass','Live loudness in LUFS as your song plays'],
+       'FORGE MASTER on the master: the big MASTER dial, one-click buttons and a live LUFS reading'],
+      ['vox','FORGE VOX','Vocal chain','/assets/e749ed0d419272b1fd8979f772d970ed.jpg','#FF8FB1','',
+       'One knob for every job on a vocal.',
+       'Clean, Comp, De-ess, Air and Space make it sit; Formant, Octave, Double and Grit make it yours. Pick your style and it sets itself up for your genre.',
+       ['Styles: Rap, Melodic, Drill, Pop, R&B, Rock and more','One click: Radio Ready, Hook Stack, Ad-lib Throws, Telephone, Whisper, Dark Trap, Angelic, Drill Grit','Listen & set it up hears your voice and dials it in','Auto gain keeps the level steady while you tweak'],
+       'FORGE VOX on a lead vocal: styles, one-click looks and a knob for every job'],
+      ['pitch','FORGE PITCH','Vocal tuning','/assets/96988d4af601d65ca37794a26179be66.jpg','#00DCFF','',
+       'Tunes your vocal as it plays.',
+       'Locked to your song’s key: natural and a little human, or the hard robotic jump. It follows the key you set, and it’s never an octave off.',
+       ['Natural, Tight Pop, Melodic Rap, Smooth R&B, Hard Tune, Backing Vocals or Only Fix Bad Notes','Speed, Humanise, Formant and Mix, with wobble and slides kept','See what you sang against what plays, live','Best quality or low latency for recording'],
+       'FORGE PITCH tuning a vocal to F minor: presets, the Speed, Humanise, Formant and Mix dials and the live pitch view'],
+      ['bass','FORGE BASS','Instrument','/assets/abcf880d48c1c7a9e6f63d15a517e741.jpg','#A97CFF','',
+       'Every bass you need.',
+       '808s, drill slides, R&B, reese, wobbles and growls. Drag the shape of the drop, then one click to make it harder, longer or yours.',
+       ['Draw the slide: drag the pitch dive right on the curve','Follow my kick: the 808 lines up with your drums','Pair it with a high bass, or ask for a new idea','Punch and Tail dials for that last bit of weight'],
+       'FORGE BASS: the 808 line in the piano roll and the dive curve with Punch and Tail'],
+      ['hits','FORGE HITS','Drum machine','/assets/5c19a11e2d5631332214b27a9ee5ae1f.jpg','#3DE0FF','',
+       'Your own drum machine.',
+       'Drag your sounds onto 16 pads and play them with a click, your keys or your MIDI keyboard. The Beat Maker plays the same kit.',
+       ['Kick, snare, clap, hats, toms and percussion pads ready to fill','Browse sounds for each pad, or drop your own','Tune, level and play any pad backwards'],
+       'FORGE HITS: 16 drum pads and the sound list for the kick'],
+      ['nova','NOVA','Synth','/assets/4983e106e1aafd6367e60e48dda7aa13.jpg','#FF26E6','',
+       'Our flagship synth.',
+       'Shape any sound on the track you’re on, from its oscillators to its effects, or just pick a sound and play.',
+       ['Three wavetable oscillators with warp, unison and detune','Two filters, envelopes and LFOs you can draw','Macros: drag M1 to M4 onto any knob','Built-in effects: Hyper, Chorus, Phaser, Distortion, Delay, Reverb and more'],
+       'NOVA: three oscillators, filters, envelopes, LFOs, macros and effects'],
+      ['riser','FORGE RISER','Effect','/assets/2084b38d482df676906506e320a7f435.jpg','#6FE3FF','',
+       'Risers made from your own sound.',
+       'Reverse swells, reverse reverb and stutters built from the sound itself, following the words. Turn the knob, listen, put it in or drag it out.',
+       ['On every word or hit, or just the ones you want','Colours: Tape, Crush, Sweep, Wash, Shimmer, Pitch up','Lands on its own track under the vocal'],
+       'FORGE RISER: a vocal swell building into the word, with the SIZE knob and colours'],
+      ['choir','FORGE CHOIR','Effect','/assets/826fb741de78c1aeae940b1bfae2f96c.jpg','#B06EFF','',
+       'One voice into a whole choir.',
+       'Real doubles and harmonies: stacks that sound sung, not copied. Pick a choir, make it, then drag the singers where you want them.',
+       ['From a few doubles up to a huge 80-voice choir','Nearer is louder and drier, further back sits in the hall','Hold the chords, or have it sing with you','Mute or solo sopranos, altos, tenors and basses'],
+       'FORGE CHOIR: sopranos, altos, tenors and basses on a stage around your voice'],
+      ['breed','FORGE BREED','Sound maker','/assets/337d2aab3e20823ea8482c63ce73a44b.jpg','#8EF07A','',
+       'Two sounds in, eight new ones out.',
+       'Brand new sounds bred from both parents. Keep the best, ask for more like it, and drag them straight into your song.',
+       ['Make them drums, kicks, snares, 808s, risers or textures','Close to the parents, or wild','A or B: hear where each one came from'],
+       'FORGE BREED: two parent sounds and eight new sounds bred from them'],
+      ['cleanslate','CLEAN SLATE','Mix tool','/assets/06f00f4a1d856d8f95f115d3f1ac1913.jpg','#3DFFA0','',
+       'Start the mix fresh.',
+       'A copy of your song with every effect off and every track levelled, so you can mix from a clean start without losing the original.',
+       ['Every FORGE tool sits in one place: the FORGE page','One click opens any of them'],
+       'The FORGE page: every FORGE tool, instrument and mix tool in one place']];
+    const plugins = PL.map(([id, name, kind, img, col, badge, line, text, points, alt], i) => ({
+      id: 'p-' + id, name, kind, line, text, points, alt, img, isNew: !!badge, newText: badge,
+      row: 'display: flex; flex-wrap: wrap; gap: 48px; align-items: center; ' + (i % 2 ? 'flex-direction: row-reverse' : ''),
+      glow: 'position: absolute; inset: -40px; background: radial-gradient(closest-side, ' + col + '40, transparent); filter: blur(10px); pointer-events: none',
+      imgStyle: 'position: relative; display: block; width: 100%; height: auto; border-radius: 18px; border: 1px solid ' + col + '55; box-shadow: 0 30px 90px rgba(0,0,0,.6), 0 0 60px ' + col + '22',
+      kindStyle: "font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: " + col,
+      nameStyle: "margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 125%; font-weight: 900; text-transform: uppercase; font-size: clamp(36px, 4.4vw, 70px); line-height: .9; letter-spacing: -.02em; " + (id === 'flip' ? 'background: linear-gradient(90deg,#05D0FE,#8A4DFF,#FE27EC,#FC8A17,#FFD21F); -webkit-background-clip: text; background-clip: text; color: transparent' : 'color: ' + col + '; text-shadow: 0 0 40px ' + col + '55'),
+      dot: 'flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: ' + col + '; box-shadow: 0 0 12px ' + col }));
+    const plugChips = PL.map(([id, name, , , col]) => ({ name, href: '#p-' + id,
+      style: "font-family: 'Inter Tight', sans-serif; font-size: 14px; font-weight: 700; padding: 10px 16px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px; text-decoration: none; color: " + col + '; background: rgba(8,7,6,.6); border: 1px solid ' + col + '66' }));
+    const U = [
+      ['1.0.9','Dec 2026','Your plug-ins, like a big studio', true, [['Automate any knob:','on Serum, Vital and the rest, however many they have, and synths move smoothly on their lanes.'],['On/Off, Presets and Automate:','right on every plug-in\u2019s window, with presets of your own for any track.'],['Sidechain everything:','instruments too (a vocoder hears your vocal), and the Gate opens on the kick.'],['Neon FORGE plug-ins and FLIP:','MASTER, VOX and the rest glow like FLIP, and loops drag straight into FLIP.']]],
+      ['1.0.7','Dec 2026','FORGE FLIP and Neon Spectrum', false, [['FORGE FLIP:','the sampler for flipping samples, with Machine, FLIP IT, Re-Flip, Key Match and tricks.'],['Neon Spectrum:','the rainbow neon theme, deeper and brighter, with glass clips and glowing waveforms.']]],
+      ['1.0.3','Dec 2026','Automation Moves', false, [['Automation Moves:','group up to 7 lanes into one clip you drag, stretch and reuse.'],['Your plug-ins automate too:','Serum, Vital and the rest record and play automation like our own.']]]];
+    const updates = U.map(([ver, when, title, latest, items]) => ({ ver: 'STORMWAVE ' + ver, when, title, items,
+      verStyle: "font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; letter-spacing: .2em; color: " + (latest ? '#FFB54A' : '#BFB3A0'),
+      card: 'border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px; background: ' + (latest ? 'linear-gradient(180deg, rgba(255,181,74,.1), #110E0B)' : '#110E0B') + '; border: 1px solid ' + (latest ? 'rgba(255,181,74,.45)' : 'rgba(243,234,219,.1)') }));
     return {
       nav, tiles, beatSteps, killers, autoDeep, autoModes, themeStrip, themeChips, themeGrid, genres, progs, routeTabs, route, dawTabs, daw, seats,
       ledL: led(14, 17), ledR: led(13, 16),
@@ -191,7 +265,8 @@ window.SWComponent = class Component extends DCLogic {
       themeEdge: 'linear-gradient(180deg, ' + cur[2] + ', rgba(255,255,255,.04) 50%)',
       themeGlow: 'position: absolute; left: 50%; top: 40px; width: 1200px; height: 700px; transform: translateX(-50%); background: radial-gradient(closest-side, ' + cur[2] + '33, transparent); transition: background .6s',
       themeWord: 'color: ' + cur[2] + '; text-shadow: 0 0 50px ' + cur[2] + '88',
-      isHome: S.page === 'home', isCreate: S.page === 'create', isAutomation: S.page === 'automation', isMixer: S.page === 'mixer', isWork: S.page === 'work', isThemes: S.page === 'themes', isPricing: S.page === 'pricing', isLegal: S.page === 'legal',
+      isHome: S.page === 'home', isCreate: S.page === 'create', isAutomation: S.page === 'automation', isMixer: S.page === 'mixer', isWork: S.page === 'work', isThemes: S.page === 'themes', isPricing: S.page === 'pricing', isLegal: S.page === 'legal', isPlugins: S.page === 'plugins',
+      plugins, plugChips, updates, goPlugins: () => this.go('plugins'), goMixer: () => this.go('mixer'),
       goHome: () => this.go('home'), goCreate: () => this.go('create'), goThemes: () => this.go('themes'), goPricing: () => this.go('pricing'),
       // the store (Polar): Founders A$99 now; then Christmas …IiHJMhph1dzuiMvlFhAcUfcfbtzpa0CPjZc7N030vDv, then full A$399 …QN8ICKqPSayd8CUrGa00laBbMULeMvI1qDG5T0OS6ud
       buyUrl: 'https://buy.polar.sh/polar_cl_6engTQubEOwzdQNPFMZBQ5XWI2ahP7KWORk912PUoLs',
