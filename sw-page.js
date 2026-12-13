@@ -271,6 +271,8 @@ window.SWComponent = class Component extends DCLogic {
       // the store (Polar): Founders A$99 now; then Christmas …IiHJMhph1dzuiMvlFhAcUfcfbtzpa0CPjZc7N030vDv, then full A$399 …QN8ICKqPSayd8CUrGa00laBbMULeMvI1qDG5T0OS6ud
       buyUrl: 'https://buy.polar.sh/polar_cl_6engTQubEOwzdQNPFMZBQ5XWI2ahP7KWORk912PUoLs',
       hubUrl: 'https://updates.stormforgeentertainment.com/stormwave/download/STORMWAVE-Hub.pkg',
+      // the free 30-day trial (Polar: "STORMWAVE Free Trial (30 days)", trial key SWTRIAL-, 1 Mac, + the installer)
+      trialUrl: 'https://buy.polar.sh/polar_cl_vZXXvBLwttBZL1YrP8EaHr42IYGBYm6ShB1QB1S1QCU',
       goHelp: () => this.goLegal('sw-help'), goRefunds: () => this.goLegal('sw-refunds'), goPrivacy: () => this.goLegal('sw-privacy'), goTerms: () => this.goLegal('sw-terms')
     };
   }
