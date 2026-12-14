@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://stormwavedaw.com/pricing/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="STORMWAVE">
 <meta property="og:title" content="Pricing · STORMWAVE"><meta property="og:description" content="Founders price for STORMWAVE, with the whole FORGE suite included. Free 30-day trial, 7 days to love it or all your money back.">
-<meta property="og:url" content="https://stormwavedaw.com/pricing/"><meta property="og:image" content="https://stormwavedaw.com/whats-new/img/hero-app.jpg">
+<meta property="og:url" content="https://stormwavedaw.com/pricing/"><meta property="og:image" content="https://stormwavedaw.com/whats-new/img/n28-hero.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#080706">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,11 +30,11 @@
   </div>
 </header>
 <section class="page-hero"><div class="waves"></div><div class="wrap">
-  <span class="eyebrow">Get it</span><h1>Own your<br><em>studio.</em></h1><p class="lede">One licence key, yours to keep. The first 20 people get it for A$99 with free updates for life. Then the Christmas special: A$179. After that, A$399.</p>
+  <span class="eyebrow">Get it</span><h1>Own your<br><em>studio.</em></h1><p class="lede">One licence key, yours to keep. The first 20 people get it for A$99 with free updates for life. Then the Christmas special: A$179. After that, A$399.</p><div class="stage"><div class="shot rise"><img src="/whats-new/img/n28-song-beatmaker.jpg" alt="STORMWAVE 1.0.28: a song with the Beat Maker underneath and Moves on the right" loading="lazy"></div></div>
 </div></section><section class="wrap" style="padding-bottom:40px"><div class="price-grid">
 <div class="price rise"><span class="eyebrow">20 Founders seats · first come, first served</span><div class="amt">A$99<s>A$399</s></div>
 <p style="color:var(--ink2);margin:0">For the first 20 people only: A$99 and every update free, for life.</p>
-<ul><li>Free updates for life (first 20 only)</li><li>Generate: chords, bass and melodies in 19 genres</li><li>100+ Moves, FORGE BASS, both mixers</li><li>Stock FX, FORGE MASTER, FORGE VOX and the whole FORGE suite</li><li>Your third-party VST3 and AU plug-ins</li><li>Work like FL, Ableton, Logic or Pro Tools</li><li>14 premium themes</li></ul>
+<ul><li>Free updates for life (first 20 only)</li><li>Generate: chords, bass and melodies in 19 genres</li><li>100+ Moves, 50 Transitions, the Beat Maker, FORGE BASS, both mixers</li><li>Stock FX, FORGE MASTER, FORGE VOX and the whole FORGE suite</li><li>Your third-party VST3 and AU plug-ins</li><li>Work like FL, Ableton, Logic or Pro Tools</li><li>15 themes with Neon’s glow</li></ul>
 <a class="btn gold" href="https://buy.polar.sh/polar_cl_6engTQubEOwzdQNPFMZBQ5XWI2ahP7KWORk912PUoLs" target="_blank" rel="noopener">Claim a Founders seat</a><p style="margin:16px 0 0;font:500 12.5px var(--mono);color:var(--ink3)">Already bought? <a href="https://updates.stormforgeentertainment.com/stormwave/download/STORMWAVE-Hub.pkg" style="color:var(--gold)">Download the STORMWAVE Hub</a></p></div>
 <div class="price alt rise"><span class="eyebrow" style="color:var(--mint)">Not sure yet? · free 30-day trial</span><div class="amt" style="color:var(--mint)">Free</div>
 <p style="color:var(--ink2);margin:0">The full DAW: every feature, every FORGE plug-in, every theme, for 30 days on one Mac. No card needed.</p>
@@ -58,7 +58,7 @@ const topBar = document.getElementById('top');
 const onScroll = () => topBar.classList.toggle('solid', scrollY > 20);
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 const io = new IntersectionObserver((es) => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
-document.querySelectorAll('.rise').forEach((el, i) => { el.style.transitionDelay = (el.closest('.grid, .gallery') ? (i % 4) * 70 : 0) + 'ms'; io.observe(el); });
+document.querySelectorAll('.rise').forEach((el, i) => { el.style.transitionDelay = (el.closest('.grid, .gallery, .facts, .tb-facts, .statrow') ? (i % 4) * 70 : 0) + 'ms'; io.observe(el); });
 const links = [...document.querySelectorAll('.chapters a')];
 if (links.length) {
   const spy = new IntersectionObserver((es) => es.forEach(x => {

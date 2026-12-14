@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://stormwavedaw.com/plugins/nova/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="STORMWAVE">
 <meta property="og:title" content="NOVA · STORMWAVE"><meta property="og:description" content="Shape any sound on the track you’re on, from its oscillators to its effects, or just pick a sound and play.">
-<meta property="og:url" content="https://stormwavedaw.com/plugins/nova/"><meta property="og:image" content="https://stormwavedaw.com/whats-new/img/hero-app.jpg">
+<meta property="og:url" content="https://stormwavedaw.com/plugins/nova/"><meta property="og:image" content="https://stormwavedaw.com/whats-new/img/n28-hero.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#080706">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,7 +48,7 @@ const topBar = document.getElementById('top');
 const onScroll = () => topBar.classList.toggle('solid', scrollY > 20);
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
 const io = new IntersectionObserver((es) => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
-document.querySelectorAll('.rise').forEach((el, i) => { el.style.transitionDelay = (el.closest('.grid, .gallery') ? (i % 4) * 70 : 0) + 'ms'; io.observe(el); });
+document.querySelectorAll('.rise').forEach((el, i) => { el.style.transitionDelay = (el.closest('.grid, .gallery, .facts, .tb-facts, .statrow') ? (i % 4) * 70 : 0) + 'ms'; io.observe(el); });
 const links = [...document.querySelectorAll('.chapters a')];
 if (links.length) {
   const spy = new IntersectionObserver((es) => es.forEach(x => {
