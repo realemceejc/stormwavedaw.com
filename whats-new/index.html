@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noai, noimageai"><meta name="tdm-reservation" content="1"><meta name="copyright" content="© 2026 Storm Forge Studios, a trading name of Storm Forge Entertainment. All rights reserved.">
-<title>What's new in STORMWAVE 1.0.16 · Storm Forge Studios</title>
-<meta name="description" content="STORMWAVE 1.0.16: record anything on your Mac, a new clip editor, Send to FORGE FLIP, plug-ins in the Browser you drag straight onto tracks, your instrument first in the chain, width on every strip and a taller mixer.">
-<meta property="og:title" content="What's new in STORMWAVE 1.0.16">
-<meta property="og:description" content="Record anything, a new clip editor, Send to FORGE FLIP, plug-ins you drag straight onto tracks, and more.">
+<title>What's new in STORMWAVE 1.0.20 · Storm Forge Studios</title>
+<meta name="description" content="STORMWAVE 1.0.20: Paint FX (paint effects onto the words of a vocal), RANDOMISE combos, FORGE THROW, a deeper Stutter, the Pro Pack, Moves in folders, Astra AI, swap any effect, and a clear promise: your songs are 100% yours.">
+<meta property="og:title" content="What's new in STORMWAVE 1.0.20">
+<meta property="og:description" content="Paint FX, RANDOMISE, FORGE THROW, a deeper Stutter, the Pro Pack, Moves in folders and Astra AI.">
 <meta property="og:image" content="https://stormwavedaw.com/whats-new/img/hero-app.jpg">
 <link rel="icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -112,21 +112,6 @@ img { display: block; max-width: 100%; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 .chips span { font: 600 12px var(--mono); letter-spacing: .06em; padding: 7px 12px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--c, var(--gold)) 35%, transparent); color: color-mix(in srgb, var(--c, var(--gold)) 85%, white); background: color-mix(in srgb, var(--c, var(--gold)) 7%, transparent); }
 
-/* --- Record anything: the picture drawn here --- */
-.rec { position: relative; margin-top: 56px; border-radius: 22px; border: 1px solid var(--line); background: radial-gradient(80% 120% at 0% 50%, rgba(61, 245, 160, .10), transparent 60%), radial-gradient(80% 120% at 100% 50%, rgba(255, 181, 74, .10), transparent 60%), #0b0a08; padding: 46px; display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: center; overflow: hidden; }
-.src { display: grid; gap: 10px; }
-.src div { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); font: 600 14px var(--body); color: var(--ink2); }
-.src div.on { border-color: rgba(61, 245, 160, .5); color: var(--ink); box-shadow: 0 0 30px -10px var(--mint); }
-.src i { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; font-style: normal; font-size: 14px; background: rgba(255, 255, 255, .06); }
-.src em { margin-left: auto; font: 600 10px var(--mono); color: var(--mint); font-style: normal; letter-spacing: .1em; }
-.lane { position: relative; height: 150px; border-radius: 14px; border: 1px solid rgba(61, 245, 160, .4); background: rgba(61, 245, 160, .06); overflow: hidden; }
-.lane .name { position: absolute; top: 12px; left: 16px; font: 800 13px var(--wide); letter-spacing: .14em; color: var(--mint); }
-.lane .rec-dot { position: absolute; top: 12px; right: 16px; font: 700 11px var(--mono); color: #ff5a5a; display: flex; align-items: center; gap: 8px; letter-spacing: .1em; }
-.lane .rec-dot::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #ff4646; box-shadow: 0 0 14px #ff4646; animation: pulse 1.2s infinite; }
-.lane svg { position: absolute; inset: 40px 0 10px 0; width: 100%; height: calc(100% - 50px); }
-.lane .head { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--mint); box-shadow: 0 0 16px var(--mint); left: 0; animation: sweep 6s linear infinite; }
-@keyframes sweep { from { left: 0; } to { left: 100%; } }
-
 /* --- the CTA --- */
 .final { position: relative; margin: 140px 0 0; padding: 120px 0; overflow: hidden; isolation: isolate; text-align: center; border-top: 1px solid var(--line); }
 .final::before { content: ''; position: absolute; inset: 0; z-index: -1; background: url(img/waves.jpg) center / cover; opacity: .35; mask-image: radial-gradient(70% 80% at 50% 50%, #000, transparent); -webkit-mask-image: radial-gradient(70% 80% at 50% 50%, #000, transparent); }
@@ -149,6 +134,20 @@ footer a { color: var(--ink2); text-decoration: none; }
   .top nav a:not(.btn) { display: none; }
 }
 @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .rec { padding: 24px; } .wrap { width: calc(100% - 32px); } }
+
+/* --- 1.0.20 --- */
+.brushes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+.brushes span { display: inline-flex; align-items: center; gap: 8px; font: 700 12px var(--mono); letter-spacing: .1em; padding: 9px 14px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--b) 45%, transparent); background: color-mix(in srgb, var(--b) 9%, transparent); color: var(--ink); }
+.brushes span::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--b); box-shadow: 0 0 10px var(--b); }
+.recipes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 40px; }
+.recipes div { padding: 16px 18px; border-radius: 14px; border: 1px solid var(--line); background: linear-gradient(90deg, color-mix(in srgb, var(--a) 12%, transparent), color-mix(in srgb, var(--z) 12%, transparent)); font: 600 15px var(--body); color: var(--ink); }
+.recipes div small { display: block; font: 500 12px var(--mono); color: var(--ink3); letter-spacing: .04em; margin-top: 4px; }
+.narrow { max-width: 420px; margin-inline: auto; }
+.own { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 56px; }
+.own div { padding: 30px 26px; border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .01)); }
+.own b { display: block; font: 900 clamp(26px, 2.6vw, 36px)/1 var(--wide); font-stretch: 118%; color: var(--c2, var(--gold)); text-shadow: 0 0 30px color-mix(in srgb, var(--c2, var(--gold)) 45%, transparent); margin-bottom: 12px; }
+.own span { color: var(--ink2); font-size: 15.5px; }
+@media (max-width: 980px) { .recipes, .own { grid-template-columns: 1fr; } }
 </style>
 <link rel="stylesheet" href="/site.css">
 </head>
@@ -169,27 +168,28 @@ footer a { color: var(--ink2); text-decoration: none; }
   <div class="waves"></div>
   <div class="wrap">
     <span class="pill"><i></i>OUT NOW · 14 DECEMBER 2026</span>
-    <h1><small>What's new in STORMWAVE</small><span class="v">1.0.16</span></h1>
-    <p class="lede">The biggest update since launch. Record anything your Mac plays. A clip editor rebuilt from the ground up. Send any sound to FORGE FLIP in one click. Your plug-ins live in the Browser now, and you drag them straight onto tracks. Every piece feels like it was always meant to be there.</p>
+    <h1><small>What's new in STORMWAVE</small><span class="v">1.0.20</span></h1>
+    <p class="lede">Paint effects straight onto the words of your vocal. Roll wild combos with one click. A whole new echo made for throws, a deeper Stutter, 12 Pro Mix Moves and 30 Pro racks, Moves in folders, and Astra AI writing your chords, basslines and melodies. Plus a promise in writing: what you make is 100% yours.</p>
     <div class="ctas">
       <a class="btn gold" href="#get">↓ Update now</a>
       <a class="btn ghost" href="#everything">See everything that's new</a>
     </div>
     <div class="meta">macOS 12 or later · Apple Silicon and Intel · signed and checked by Apple · free for every STORMWAVE owner</div>
-    <div class="shot rise" id="heroShot"><img src="img/hero-app.jpg" alt="STORMWAVE 1.0.16: the song view, with the new instrument card first in the effects chain" width="1586" height="992"></div>
+    <div class="shot rise" id="heroShot"><img src="img/hero-app.jpg" alt="STORMWAVE 1.0.20: a vocal in the clip editor with Paint FX strokes on its words, and Moves in folders on the right" width="1600" height="1000"></div>
   </div>
 </section>
 
 <nav class="chapters" aria-label="What's new">
   <div class="wrap">
     <a href="#everything">Everything</a>
-    <a href="#record">Record anything</a>
-    <a href="#clip">Clip editor</a>
-    <a href="#flip">Send to FORGE FLIP</a>
-    <a href="#browser">Browser &amp; plug-ins</a>
-    <a href="#instrument">Instrument card</a>
-    <a href="#mixer">Mixer</a>
-    <a href="#smoother">Smoother browsing</a>
+    <a href="#paint">Paint FX</a>
+    <a href="#randomise">RANDOMISE</a>
+    <a href="#throw">Throw &amp; Stutter</a>
+    <a href="#pro">Pro Pack &amp; Moves</a>
+    <a href="#swap">Swap effects</a>
+    <a href="#astra">Astra AI</a>
+    <a href="#browser">Mini browser</a>
+    <a href="#yours">Yours to keep</a>
   </div>
 </nav>
 
@@ -197,181 +197,161 @@ footer a { color: var(--ink2); text-decoration: none; }
   <span class="eyebrow">At a glance</span>
   <h2>Everything new.<br>All of it yours today.</h2>
   <div class="grid">
-    <a class="card rise" href="#record" style="--c: var(--mint)"><span class="tag">NEW</span><div class="ic">●</div><h3>Record anything</h3><p>Your Mac's sound or one app's, straight onto a track. Nothing to install or route.</p></a>
-    <a class="card rise" href="#clip" style="--c: var(--gold)"><span class="tag">REBUILT</span><div class="ic">◧</div><h3>A cleaner clip editor</h3><p>Tools in families, a side panel in clear sections, pitch you can read at a glance.</p></a>
-    <a class="card rise" href="#flip" style="--c: var(--pink)"><span class="tag">NEW</span><div class="ic">▦</div><h3>Send to FORGE FLIP</h3><p>Any clip, as you trimmed it, chopped onto 16 pads in one click.</p></a>
-    <a class="card rise" href="#browser" style="--c: var(--violet)"><span class="tag">NEW</span><div class="ic">⧉</div><h3>Plug-ins in the Browser</h3><p>Instruments and Effects tabs, by maker, searchable. Drag them onto tracks.</p></a>
-    <a class="card rise" href="#instrument" style="--c: var(--cyan)"><span class="tag">NEW</span><div class="ic">♫</div><h3>Instrument first</h3><p>What plays the track is the first card in its chain. Open it, swap it, drop a new one on it.</p></a>
-    <a class="card rise" href="#mixer" style="--c: var(--gold2)"><span class="tag">NEW</span><div class="ic">↔</div><h3>Width on every strip</h3><p>Mono to extra wide, beside Pan, on every channel. The lows stay centred.</p></a>
-    <a class="card rise" href="#mixer" style="--c: var(--ember)"><span class="tag">NEW</span><div class="ic">⇕</div><h3>A taller mixer</h3><p>Drag the docked mixer up for longer faders and meters. It remembers.</p></a>
-    <a class="card rise" href="#smoother" style="--c: var(--mint)"><span class="tag">FASTER</span><div class="ic">⚡</div><h3>Imports you can watch</h3><p>A live bar while your folders come in, smoother clicking and previewing while the song plays, and no more duplicate sounds.</p></a>
+    <a class="card rise" href="#paint" style="--c: var(--pink)"><span class="tag">NEW</span><div class="ic">✎</div><h3>Paint FX</h3><p>Paint an effect over a word and it plays only there, live. No rendering, no dragging clips about.</p></a>
+    <a class="card rise" href="#randomise" style="--c: var(--violet)"><span class="tag">NEW</span><div class="ic">⚄</div><h3>RANDOMISE</h3><p>One click rolls a combo of effects onto a word, stacked the way the best producers do it.</p></a>
+    <a class="card rise" href="#throw" style="--c: #FF5A6E"><span class="tag">NEW</span><div class="ic">◖</div><h3>FORGE THROW</h3><p>A whole new echo made for throws, with eight presets from Last word to Tape echo.</p></a>
+    <a class="card rise" href="#throw" style="--c: var(--gold)"><span class="tag">DEEPER</span><div class="ic">▮</div><h3>A deeper Stutter</h3><p>Down to 1/64 and triplets, Build into the drop, Slice mode, Swing, Reverse and more.</p></a>
+    <a class="card rise" href="#pro" style="--c: var(--gold2)"><span class="tag">NEW</span><div class="ic">★</div><h3>The Pro Pack</h3><p>12 Pro Mix Moves and 30 Pro racks for vocals, drums and 808s, instruments and the master.</p></a>
+    <a class="card rise" href="#pro" style="--c: var(--cyan)"><span class="tag">CLEANER</span><div class="ic">▤</div><h3>Moves in folders</h3><p>Automation and Transitions, then Build-ups, Snare rolls, Drops. No endless scroll.</p></a>
+    <a class="card rise" href="#swap" style="--c: var(--ember)"><span class="tag">NEW</span><div class="ic">⇄</div><h3>Swap any effect</h3><p>Same spot in the chain, and its settings, automation and MIDI controls come across.</p></a>
+    <a class="card rise" href="#astra" style="--c: var(--mint)"><span class="tag">NEW</span><div class="ic">⚡</div><h3>Astra AI</h3><p>GPT-6.3 writes your chords, basslines and melodies, and turns audio into MIDI, when you switch it on.</p></a>
   </div>
 </section>
 
-<!-- RECORD ANYTHING -->
-<section class="feature wrap" id="record" style="--c: var(--mint)">
+<!-- PAINT FX -->
+<section class="feature wrap" id="paint" style="--c: var(--pink)">
   <div class="head rise">
-    <div><span class="eyebrow">New · Record anything</span><h2>If your Mac can play it,<br><em>you can record it.</em></h2></div>
-    <p>A YouTube video, a Spotify track, a Discord call, another DAW, a sample site in your browser. Record your whole Mac, or just one app, straight onto a track. Other DAWs make you install a loopback driver and wire up routing first. STORMWAVE does it all for you the moment you click.</p>
+    <div><span class="eyebrow">New · Paint FX</span><h2>Paint an effect<br><em>onto a single word.</em></h2></div>
+    <p>Open a vocal clip, click <b>Paint FX</b>, pick a brush and paint over a word. The effect plays only there, live, the moment you let go. There's nothing to render, no clips to cut up and no automation to draw. It's how the big records get their ear candy, in seconds.</p>
   </div>
-  <div class="rec rise">
-    <div class="src">
-      <div class="on"><i>⌘</i>This Mac<em>● LIVE</em></div>
-      <div><i>◉</i>Google Chrome<em>♪</em></div>
-      <div><i>♫</i>Spotify<em>♪</em></div>
-      <div><i>☏</i>Discord</div>
-    </div>
-    <div class="lane">
-      <span class="name">FROM THIS MAC</span><span class="rec-dot">REC</span>
-      <svg viewBox="0 0 600 100" preserveAspectRatio="none" id="recWave"></svg>
-      <div class="head"></div>
-    </div>
+  <div class="shot rise"><img src="img/paint-fx.jpg" alt="Paint FX: Throw, Stutter, Demon, Tape and Phone strokes painted over the words of a vocal, with the brush row underneath" loading="lazy" width="966" height="400"></div>
+  <div class="brushes rise">
+    <span style="--b:#FF5A6E">THROW</span><span style="--b:#3DA5FF">REVERSE</span><span style="--b:#FFD23F">STUTTER</span><span style="--b:#FF8F1F">TAPE</span><span style="--b:#A46BFF">DEMON</span><span style="--b:#2EE6C8">DOUBLER</span><span style="--b:#7CFF6B">PHONE</span><span style="--b:#FF7AD9">CHIPMUNK</span><span style="--b:#9DB4FF">ROBOT</span><span style="--b:#2EE6FF">FILTER</span><span style="--b:#FF4FD8">GLITCH</span><span style="--b:#E8C56A">RANDOM</span>
   </div>
   <div class="split">
     <ol class="steps rise">
-      <li><b>Add track → Record anything</b><span>A new track appears, already armed and named "From This Mac". There's nothing to set up.</span></li>
-      <li><b>Or pick it on any audio track</b><span>Click the track's input and choose Record anything (no setup): This Mac, or One app. Apps that are playing right now show a ♪.</span></li>
-      <li><b>Press record</b><span>It records exactly what you hear, in time with your song, at your song's sample rate. STORMWAVE's own sound is never in it, so there's no feedback and no doubling.</span></li>
+      <li><b>Pick a brush</b><span>Eleven brushes, each with presets: Throw, Reverse, Stutter, Tape, Demon, Doubler, Phone, Chipmunk, Robot, Filter and Glitch.</span></li>
+      <li><b>Paint over a word</b><span>Snap to words lands each stroke exactly on the word, so it always starts and ends in the right place.</span></li>
+      <li><b>Shape it</b><span>Drag a stroke to move it, pull its edges to stretch it, set its amount, or rub it out. Every stroke is one undo.</span></li>
     </ol>
     <div class="facts rise" style="grid-template-columns: 1fr; margin-top: 0">
-      <div class="fact"><b>One app, or the whole Mac</b><span>Record just the browser tab you're sampling from, and your notifications stay out of the take.</span></div>
-      <div class="fact"><b>Works on every Mac it can</b><span>Recording your Mac or an app needs macOS 13 or later, and uses Apple's newest audio capture on 14.2 and later. On older macOS, your mic and interface inputs work as they always have.</span></div>
-      <div class="fact"><b>Asks once</b><span>macOS asks you once for permission to capture audio. After that, it's one click forever.</span></div>
+      <div class="fact"><b>Live, not rendered</b><span>Your vocal is never touched. Change your mind any time and it simply plays differently.</span></div>
+      <div class="fact"><b>Click a painted word</b><span>Its brush, preset and settings come straight back up, ready to change.</span></div>
+      <div class="fact"><b>All made by us</b><span>Every brush runs on STORMWAVE's own sound engine. Nothing extra to buy or install.</span></div>
     </div>
   </div>
 </section>
 
-<!-- CLIP EDITOR -->
-<section class="feature wrap" id="clip" style="--c: var(--gold)">
+<!-- RANDOMISE -->
+<section class="feature wrap" id="randomise" style="--c: var(--violet)">
   <div class="head rise">
-    <div><span class="eyebrow">Rebuilt · The clip editor</span><h2>Every tool for your audio,<br><em>exactly where you'd look.</em></h2></div>
-    <p>Double-click any audio clip and the editor opens along the bottom. We rebuilt it from the ground up. The tools sit in families, the side panel reads top to bottom, every button is the same size, and nothing is ever cut off.</p>
+    <div><span class="eyebrow">New · RANDOMISE</span><h2>One click.<br><em>Something you'd never think of.</em></h2></div>
+    <p>RANDOMISE rolls a combo of effects onto a word, built the way the best producers stack them. There are 14 recipes, each rolled with its own settings inside ranges that always sound good, and never the same twice in a row. Each combo shows its colours on the word and tells you what came up.</p>
   </div>
-  <div class="shot rise"><img src="img/clip-editor.jpg" alt="The new clip editor: tools in families along the top, the side panel in sections, FORGE FLIP on the right" loading="lazy" width="1660" height="600"></div>
-  <p class="cap">The new clip editor in Forge Gold: tools grouped along the top, the side panel on the left, Send to FORGE FLIP on the right.</p>
+  <div class="shot rise"><img src="img/randomise.jpg" alt="A RANDOM combo painted on a word, purple running into red, with the RANDOMISE button and what came up: Demon Echo" loading="lazy" width="961" height="380"></div>
+  <div class="recipes">
+    <div class="rise" style="--a:#FFD23F; --z:#FF5A6E">A stutter thrown into echoes<small>Stutter → Throw</small></div>
+    <div class="rise" style="--a:#FF4FD8; --z:#FF8F1F">A glitch into a dub echo<small>Glitch → Throw</small></div>
+    <div class="rise" style="--a:#A46BFF; --z:#FF5A6E">A demon voice with echoes in that voice<small>Demon → Throw</small></div>
+    <div class="rise" style="--a:#7CFF6B; --z:#FFD23F">A phone line, chopped and thrown<small>Phone → Stutter → Throw</small></div>
+    <div class="rise" style="--a:#3DA5FF; --z:#FFD23F">A reverse swell into a triplet stutter<small>Reverse → Stutter</small></div>
+    <div class="rise" style="--a:#FF8F1F; --z:#FF5A6E">A tape echo while the tape stops<small>Tape → Throw</small></div>
+  </div>
   <div class="facts">
-    <div class="fact rise"><b>Edit</b><span>Reverse, Normalise, Split, Loop it and Fit, side by side. These are the everyday moves you make on a clip.</span></div>
-    <div class="fact rise"><b>Pitch</b><span>Pitch up or down by the semitone or the octave, or open FORGE PITCH to tune it note by note. A readout says how far it's moved ("+3 st").</span></div>
-    <div class="fact rise"><b>Chop</b><span>Find the hits, slice at every hit, or turn it into MIDI. Ready for the Beat Maker or the piano roll.</span></div>
-    <div class="fact rise"><b>Look</b><span>A spectrum of the whole clip, and "Why?", which shows what matching did to it and why.</span></div>
-    <div class="fact rise"><b>Timing</b><span>Lock it to the beat, let it play at its own speed, or let your song follow it. Half and double time, a tempo box, and STORMWAVE's best guesses at its tempo, ready to click.</span></div>
-    <div class="fact rise"><b>Move the take</b><span>Nudge by a beat or an 8th either way, or put it back where it was. It's perfect for lining up a vocal or a loop.</span></div>
+    <div class="fact rise"><b>Roll it again</b><span>Pick any painted word and RANDOMISE rolls a new combo in its place.</span></div>
+    <div class="fact rise"><b>The RANDOM brush</b><span>Pick it and every word you paint gets a combo of its own.</span></div>
+    <div class="fact rise"><b>The dice</b><span>Throw's and Stutter's panels have a die. Click it and their knobs are rolled for that word, always somewhere good.</span></div>
   </div>
 </section>
 
-<!-- FORGE FLIP -->
-<section class="feature wrap" id="flip" style="--c: var(--pink)">
+<!-- THROW & STUTTER -->
+<section class="feature wrap" id="throw" style="--c: #FF5A6E">
   <div class="head rise">
-    <div><span class="eyebrow">New · Send to FORGE FLIP</span><h2>Hear a sound you love?<br><em>Flip it in one click.</em></h2></div>
-    <p>FORGE FLIP is STORMWAVE's sampler: chop, play and flip. Now every audio clip has a door straight into it. Press the amber <b>FORGE FLIP</b> tile in the clip editor and the sound you're looking at, trimmed exactly as you have it, lands on 16 pads ready to play.</p>
+    <div><span class="eyebrow">New · FORGE THROW and a deeper Stutter</span><h2>Easy up front.<br><em>Everything underneath.</em></h2></div>
+    <p>Throw and Stutter open a glowing panel beside the waveform, with a picture of what you'll hear: the echoes bouncing and fading, or every repeat. Four knobs on <b>Easy</b>. Every control on <b>Advanced</b>. <b>THIS WORD</b> or <b>NEXT STROKE</b> tells you exactly what you're changing.</p>
   </div>
-  <div class="shot rise"><img src="img/forge-flip.jpg" alt="FORGE FLIP: a sample chopped across 16 coloured slices, the pads, the slice editor, Re-Flip Generator and Send to song" loading="lazy" width="1440" height="794"></div>
-  <p class="cap">FORGE FLIP with a sample chopped onto 16 pads: slices across the top, pads and keys bottom left, the slice editor in the middle, the Re-Flip Generator on the right.</p>
   <div class="split">
-    <ol class="steps rise">
-      <li><b>Trim the part you want</b><span>Pull the clip's edges in the song, or in the editor. Only what's left goes over.</span></li>
-      <li><b>Press FORGE FLIP</b><span>STORMWAVE makes a new track called "‹your track› flip", chops the sound into 16 slices where its hits are, and opens FORGE FLIP on it.</span></li>
-      <li><b>Play it</b><span>The pads are on your keyboard (C1 and up) and your computer keys. Each slice has its own pitch, volume, reverse, filter, envelope and choke group.</span></li>
-      <li><b>Flip it</b><span>Re-chop by transients, beats or a grid, or tap the cuts in yourself. Then let the Re-Flip Generator write new patterns from your slices (Boom Bap swing, Drill skip, a stutter lead) in time with your beat.</span></li>
-      <li><b>Send it to the song</b><span>As one MIDI track, as audio, or both. Your original clip stays exactly where it was.</span></li>
-    </ol>
+    <div class="shot rise"><img src="img/brush-panels.jpg" alt="The Throw and Stutter brush panels, Easy and Advanced, in red and gold" loading="lazy" width="1260" height="1140"></div>
     <div class="facts rise" style="grid-template-columns: 1fr; margin-top: 0">
-      <div class="fact"><b>Key Match</b><span>Set the sample to your song's key first, so every flip is already in tune.</span></div>
-      <div class="fact"><b>Flip It presets</b><span>Dusty Soul, Lo-fi Tape, Dark Trap Flip, Pitched-Down Choir, Reverse Swell, Drill Chop, Vocal Chop Lead and Clean. Each is one tap of pitch, tape, filter and texture.</span></div>
-      <div class="fact"><b>Drop new sounds in any time</b><span>Drag another sample onto FORGE FLIP any time to load it onto the pads.</span></div>
+      <div class="fact"><b>FORGE THROW</b><span>Time, Echoes, Space and Level up front. Then Tone, Ping-pong, Sweep (each echo darker than the last), Drive, Wobble, and whether the word itself stays.</span></div>
+      <div class="fact"><b>Eight Throw presets</b><span>Last word, Slapback, Wide close, Dub fade, Phone, Big hook, Ping-pong and Tape echo.</span></div>
+      <div class="fact"><b>A deeper Stutter</b><span>Rate from 1/4 down to 1/64 and triplets, Fade, Gate and Level. Then Build (it speeds up into the drop), Pitch, Filter, Bounce, Grit, an Echo tail, Slice mode, Swing and Reverse.</span></div>
+      <div class="fact"><b>Eight Stutter presets</b><span>I-I-I-I, Build roll, Glitch, Tape stop, Triplets, Slice, Ping-pong and Lo-fi.</span></div>
+      <div class="fact"><b>Hear it as you turn it</b><span>Turn a knob and hear it straight away. Double-click a knob for the preset's setting.</span></div>
     </div>
   </div>
 </section>
 
-<!-- BROWSER -->
-<section class="feature wrap" id="browser" style="--c: var(--violet)">
+<!-- PRO PACK + MOVES -->
+<section class="feature wrap" id="pro" style="--c: var(--gold2)">
   <div class="head rise">
-    <div><span class="eyebrow">New · Plug-ins in the Browser</span><h2>Your plug-ins,<br><em>one drag from your song.</em></h2></div>
-    <p>The Browser has a new <b>PLUG-INS</b> group next to Moves, Sounds and FORGE, with two tabs: <b>Instruments</b> and <b>Effects</b>. Everything you own, grouped by maker, with its format, searchable as you type. And everything drags straight onto your tracks.</p>
+    <div><span class="eyebrow">New · The Pro Pack and Moves in folders</span><h2>Big-record moves,<br><em>one drag away.</em></h2></div>
+    <p><b>12 Pro Mix Moves</b>, each one clip with up to 10 lanes of automation: Chorus Lift Pro, Final Chorus Lift, Pre-Chorus Tension, Verse Pocket, Bridge: Telephone to Full Bloom, Hook Throw Chain, Ad-lib Spray, Ear Candy, Low-End Handoff, Beat Switch, Breakdown Drift and Outro Dissolve. And <b>30 Pro racks</b> for vocals, drums and 808s, instruments, the master and creative sounds.</p>
   </div>
   <div class="duo">
-    <figure class="rise"><div class="shot" style="--glow: rgba(46, 230, 255, .3)"><img src="img/plugins-instruments.jpg" alt="The Instruments tab: Serum, Kontakt 7, Massive X, Omnisphere, Keyscape and Vital by maker" loading="lazy" width="560" height="660"></div><figcaption>Instruments · grouped by maker · AU and VST3</figcaption></figure>
-    <figure class="rise"><div class="shot" style="--glow: rgba(255, 181, 74, .3)"><img src="img/plugins-effects.jpg" alt="The Effects tab: Auto-Tune Pro, FabFilter Pro-C 2, Pro-L 2, Pro-Q 3, Decapitator and EchoBoy" loading="lazy" width="560" height="660"></div><figcaption>Effects · drag onto any track</figcaption></figure>
+    <figure class="rise"><div class="shot narrow"><img src="img/pro-pack.jpg" alt="The Pro Mix Pack Moves and the Pro Pack racks in the Browser" loading="lazy" width="1008" height="1320"></div><figcaption>The Pro Mix Pack and the Pro racks</figcaption></figure>
+    <figure class="rise"><div class="shot"><img src="img/moves-folders.jpg" alt="Moves in folders: Automation and Transitions, Build-ups open, Pumps and gates open" loading="lazy" width="1640" height="1320"></div><figcaption>Moves open on folders: Automation first, then Transitions</figcaption></figure>
+  </div>
+  <div class="facts">
+    <div class="fact rise"><b>Folders, not a scroll</b><span>Automation, then Transitions: Starters, Pro Mix Pack, Build-ups, Snare rolls, Drops, Fills and more. Search still finds everything.</span></div>
+    <div class="fact rise"><b>Drag it on</b><span>Drag a Move onto any track, or click it and drop it on the track you're on.</span></div>
+    <div class="fact rise"><b>Starts in the right place</b><span>Most Pro Moves start on the bar line. The ones that build into something end right on it.</span></div>
+  </div>
+</section>
+
+<!-- SWAP -->
+<section class="feature wrap" id="swap" style="--c: var(--ember)">
+  <div class="head rise">
+    <div><span class="eyebrow">New · Swap any effect</span><h2>Try another effect.<br><em>Keep everything else.</em></h2></div>
+    <p>Want a different reverb, or your own plug-in instead of ours? Swap it in place. The new effect takes the same spot in the chain, and its settings, automation, wobbles and MIDI controls come across.</p>
+  </div>
+  <div class="facts">
+    <div class="fact rise"><b>Right-click, Swap for</b><span>Pick any of STORMWAVE's effects or one of your plug-ins.</span></div>
+    <div class="fact rise"><b>Or drag onto it</b><span>Drop another effect or plug-in right onto the one you want to replace.</span></div>
+    <div class="fact rise"><b>Move to</b><span>Put any effect first, third or last. Its automation moves with it.</span></div>
+  </div>
+</section>
+
+<!-- ASTRA -->
+<section class="feature wrap" id="astra" style="--c: var(--mint)">
+  <div class="head rise">
+    <div><span class="eyebrow">New · Astra AI (GPT-6.3)</span><h2>The best model for music,<br><em>writing with you.</em></h2></div>
+    <p>Turn on Astra in Settings and gpt-6.3-astra writes every chord part, bassline and melody you generate, in the genre, key and mood you pick. It also listens to your clips for Audio to MIDI. Our own idea plays straight away, and Astra's replaces it when it's ready.</p>
+  </div>
+  <div class="shot rise"><img src="img/astra.jpg" alt="Settings, Astra AI: the Astra switch, your OpenAI key, High or Max effort, and the locked gpt-6.3-astra model" loading="lazy" width="1240" height="470"></div>
+  <div class="facts">
+    <div class="fact rise"><b>Your key, in your Keychain</b><span>Paste your OpenAI API key once. It's kept in your Mac's Keychain, never in a file.</span></div>
+    <div class="fact rise"><b>High or Max</b><span>High is quick and very good. Max thinks longest for the best result.</span></div>
+    <div class="fact rise"><b>Off until you turn it on</b><span>Astra is optional. Your music goes to OpenAI only when it's on, and each part it writes is billed to your OpenAI account. Off, our own engine writes everything.</span></div>
+  </div>
+</section>
+
+<!-- MINI BROWSER -->
+<section class="feature wrap" id="browser" style="--c: var(--cyan)">
+  <div class="head rise">
+    <div><span class="eyebrow">Better · The mini browser</span><h2>The sound you want,<br><em>in two clicks.</em></h2></div>
+    <p>The mini browser has <b>All, Hits, Loops, MIDI and Packs</b> along the top. MIDI drags straight onto your tracks, and Packs opens your folders.</p>
   </div>
   <div class="split">
-    <ol class="steps rise">
-      <li><b>Drag an instrument onto a track</b><span>On an instrument track it takes the old instrument's place. Its notes open straight away and its window opens, ready to play.</span></li>
-      <li><b>Drag it below your tracks</b><span>You get a brand-new track on that instrument, right where you let go, with a clip ready and the piano roll open.</span></li>
-      <li><b>Drag an effect onto any track</b><span>It goes on that track's chain, and the chain opens so you can see it there and tweak it straight away.</span></li>
-      <li><b>Or just double-click</b><span>An instrument gives you a new track with its notes open. An effect goes on the track you're on.</span></li>
-    </ol>
+    <div class="shot rise narrow" style="max-width: 340px"><img src="img/mini-browser.jpg" alt="The mini browser with All, Hits, Loops, MIDI and Packs, showing your pack folders" loading="lazy" width="340" height="420"></div>
     <div class="facts rise" style="grid-template-columns: 1fr; margin-top: 0">
-      <div class="fact"><b>It tells you before you let go</b><span>While you drag, the track lights up and says what will happen: "Serum plays Keys · its notes open", or "+ New Serum track".</span></div>
-      <div class="fact"><b>Find my plug-ins</b><span>Installed something new? One button scans for it, and the list updates by itself.</span></div>
-      <div class="fact"><b>Right-click for more</b><span>"Play the track you're on with it" puts an instrument on the track you're on, without dragging.</span></div>
+      <div class="fact"><b>All, Hits, Loops, MIDI, Packs</b><span>One tap narrows it down. STORMWAVE remembers the one you used last.</span></div>
+      <div class="fact"><b>Add a track by dropping</b><span>Drop an instrument plug-in on Add a track and you get a new track played on it.</span></div>
+      <div class="fact"><b>Fixed</b><span>Loops in the Sounds preview show the right waveform and playhead, in time with your song.</span></div>
     </div>
   </div>
 </section>
 
-<!-- INSTRUMENT CARD -->
-<section class="feature wrap" id="instrument" style="--c: var(--cyan)">
+<!-- YOURS -->
+<section class="feature wrap" id="yours" style="--c: var(--gold)">
   <div class="head rise">
-    <div><span class="eyebrow">New · Your instrument, first in the chain</span><h2>See what plays it.<br><em>Swap it in a second.</em></h2></div>
-    <p>An instrument track's effects now start with a card for the instrument itself, whether that's your plug-in or STORMWAVE's own sound. The sound's path reads left to right, from the instrument through every effect, the way it actually flows.</p>
+    <div><span class="eyebrow">In writing · Ours to make, yours to keep</span><h2>Our studio.<br><em>Your songs.</em></h2></div>
+    <p>STORMWAVE now says plainly who owns what. The About screen, every FORGE effect's window and the app itself carry the notice.</p>
   </div>
-  <div class="shot rise"><img src="img/instrument-card.jpg" alt="The effects on Keys: the instrument card first, then Chorus, Delay and Reverb, with arrows between" loading="lazy" width="1340" height="380"></div>
-  <div class="facts">
-    <div class="fact rise"><b>Open</b><span>Opens your plug-in's own window, or STORMWAVE's sounds if it's on one of ours.</span></div>
-    <div class="fact rise"><b>Swap</b><span>Pick another of your plug-ins, or go back to STORMWAVE's own sound. Your notes stay exactly as they are.</span></div>
-    <div class="fact rise"><b>Drop to replace</b><span>Drag any instrument from PLUG-INS onto the effects. The card lights up with "LET GO TO SWAP IN", and that's it. One undo puts it back.</span></div>
-  </div>
-</section>
-
-<!-- MIXER -->
-<section class="feature wrap" id="mixer" style="--c: var(--gold2)">
-  <div class="head rise">
-    <div><span class="eyebrow">New · The mixer</span><h2>Wider when you want it.<br><em>Taller when you need it.</em></h2></div>
-    <p>Every channel strip now has a <b>Width</b> knob beside Pan, in the full Mixer and the docked one. And the docked mixer along the bottom of your song now grows: drag its top edge up for longer faders and meters.</p>
-  </div>
-  <div class="split">
-    <div class="rise">
-      <div class="shot" style="--glow: rgba(255, 208, 138, .3)"><img src="img/width-knobs.jpg" alt="Pan and Width knobs side by side on the channel strips" loading="lazy" width="810" height="195"></div>
-      <ol class="steps" style="margin-top: 26px">
-        <li><b>0% is mono</b><span>Fold a wide synth or a stereo loop down to the middle, where it hits hardest.</span></li>
-        <li><b>100% is as it is</b><span>Double-click the knob to come back here any time.</span></li>
-        <li><b>200% is extra wide</b><span>Spread pads, chords and backing vocals out past the speakers. The lows stay centred, so nothing goes thin.</span></li>
-      </ol>
-    </div>
-    <div class="rise">
-      <div class="shot" style="--glow: rgba(255, 143, 31, .3)"><img src="img/mixer-taller.jpg" alt="The docked mixer made taller, with long faders and meters" loading="lazy" width="1586" height="320"></div>
-      <ol class="steps" style="margin-top: 26px">
-        <li><b>Drag the top edge up</b><span>Grab the glowing line above the docked mixer and pull. The faders and meters grow with it.</span></li>
-        <li><b>Double-click it</b><span>Back to its normal height in one go.</span></li>
-        <li><b>It remembers</b><span>Your height is kept for next time, and the tracks always keep room to work.</span></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<!-- SMOOTHER -->
-<section class="feature wrap" id="smoother" style="--c: var(--mint)">
-  <div class="head rise">
-    <div><span class="eyebrow">Faster · Browsing and importing</span><h2>Smooth while it plays.<br><em>Clean while it imports.</em></h2></div>
-    <p>Browsing sounds should never fight your song. Previewing, clicking through sounds and dragging them in now happen in the background, so nothing waits, nothing glitches, and the song keeps playing perfectly.</p>
-  </div>
-  <div class="duo">
-    <figure class="rise"><div class="shot" style="--glow: rgba(61, 245, 160, .25)"><img src="img/import-bar.jpg" alt="Importing your sounds: a live progress bar, 2,817 of 4,000 sounds, 70%" loading="lazy" width="1040" height="560"></div><figcaption>Imports you can watch: how many of how many, and how far</figcaption></figure>
-    <figure class="rise"><div class="shot" style="--glow: rgba(185, 140, 255, .25)"><img src="img/no-duplicates.jpg" alt="One copy of a sound that's in three packs" loading="lazy" width="1040" height="300"></div><figcaption>No more duplicates: one sound in three packs shows once</figcaption></figure>
-  </div>
-  <div class="facts">
-    <div class="fact rise"><b>A live import bar</b><span>Adding folders shows how many sounds of how many, and how far along it is. The Browser waits until it's done so nothing gets mixed up, and the rest of STORMWAVE keeps working.</span></div>
-    <div class="fact rise"><b>Hot swap without the wait</b><span>Shaped sounds are prepared in the background, so clicking through sounds with Hot swap on is instant, even mid-song.</span></div>
-    <div class="fact rise"><b>The same file, once</b><span>The Browser no longer lists one file over and over. Copies of a sound in other packs show once, and "Show copies in other packs" in Filters shows them all.</span></div>
+  <div class="own">
+    <div class="rise" style="--c2: var(--mint)"><b>100% yours</b><span>Everything you make with STORMWAVE belongs to you. No royalties, no credit owed, and nothing is added to the music you export.</span></div>
+    <div class="rise" style="--c2: var(--gold)"><b>Our property</b><span>STORMWAVE and every FORGE plug-in, with all their sounds, presets, Moves, designs and code, are the property of Storm Forge Studios. Licensed, not sold.</span></div>
+    <div class="rise" style="--c2: var(--pink)"><b>Not for AI training</b><span>STORMWAVE, its sounds, presets and code may not be used to train AI. <a href="/legal/#sw-ownership">Read the terms</a>.</span></div>
   </div>
 </section>
 
 <section class="final" id="get">
   <div class="wrap">
     <span class="eyebrow">Free for every STORMWAVE owner</span>
-    <h2>Get 1.0.16.</h2>
+    <h2>Get 1.0.20.</h2>
     <p>Already on STORMWAVE? Open it, or the STORMWAVE Hub, and press Update. New here? Start the free 30-day trial and get the full DAW.</p>
     <div class="ctas">
-      <a class="btn gold" href="https://updates.stormforgeentertainment.com/stormwave/download/STORMWAVE.pkg">↓ Download STORMWAVE 1.0.16</a>
+      <a class="btn gold" href="https://updates.stormforgeentertainment.com/stormwave/download/STORMWAVE.pkg">↓ Download STORMWAVE 1.0.20</a>
       <a class="btn ghost" href="https://buy.polar.sh/polar_cl_vZXXvBLwttBZL1YrP8EaHr42IYGBYm6ShB1QB1S1QCU">Start the free trial</a>
       <a class="btn ghost" href="/pricing/">See pricing</a>
     </div>
@@ -410,19 +390,6 @@ const spy = new IntersectionObserver((es) => es.forEach(e => {
 }), { rootMargin: '-45% 0px -50% 0px' });
 parts.forEach(p => p && spy.observe(p));
 
-// Record anything: a waveform drawn as if it's coming in live
-(() => {
-  const svg = document.getElementById('recWave');
-  if (!svg) return;
-  let d = 'M0 50', seed = 7;
-  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-  for (let x = 0; x <= 600; x += 3) {
-    const env = 0.35 + 0.65 * Math.abs(Math.sin(x / 47)) * (0.6 + 0.4 * Math.sin(x / 13));
-    const a = env * (8 + rnd() * 38);
-    d += ` L${x} ${50 - a} L${x + 1.5} ${50 + a}`;
-  }
-  svg.innerHTML = `<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#3DF5A0" stop-opacity=".9"/><stop offset="1" stop-color="#2EE6FF" stop-opacity=".7"/></linearGradient></defs><path d="${d}" stroke="url(#g)" stroke-width="1.2" fill="none"/>`;
-})();
 </script>
 </body>
 </html>
