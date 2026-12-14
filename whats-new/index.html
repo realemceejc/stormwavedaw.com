@@ -150,6 +150,58 @@ footer a { color: var(--ink2); text-decoration: none; }
 @media (max-width: 980px) { .recipes, .own { grid-template-columns: 1fr; } }
 </style>
 <link rel="stylesheet" href="/site.css">
+<style>
+/* (14 Dec) phones: shorter, swipeable, easy to read */
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  .hero { min-height: 0; padding: 104px 0 36px; }
+  .hero h1 { margin-top: 18px; }
+  .hero p.lede { font-size: 17px; margin: 20px 0 26px; }
+  .hero .ctas .btn { flex: 1 1 auto; justify-content: center; }
+  .hero .meta { font-size: 11px; line-height: 1.6; }
+  .hero .shot { margin-top: 34px; transform: none; border-radius: 12px; }
+  .chapters { top: 60px; }
+  .chapters .wrap { padding: 9px 0; }
+  .chapters a { font-size: 12.5px; padding: 8px 13px; }
+  .sum { padding: 64px 0 0; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 28px; }
+  .card { padding: 16px 14px; border-radius: 14px; }
+  .card .tag { display: none; }
+  .card .ic { width: 34px; height: 34px; border-radius: 10px; font-size: 16px; }
+  .card h3 { font-size: 15px; margin: 12px 0 5px; }
+  .card p { font-size: 12.5px; line-height: 1.45; }
+  .feature { padding: 76px 0 0; scroll-margin-top: 110px; }
+  .feature .head { gap: 16px; }
+  .feature .head p { font-size: 16.5px; }
+  .feature .shot, .split, .duo { margin-top: 28px; }
+  .shot { border-radius: 12px; }
+  .split { gap: 22px; }
+  .steps li { padding: 14px 0 14px 54px; }
+  .steps li::before { top: 14px; width: 38px; height: 26px; font-size: 12px; }
+  .steps b { font-size: 16px; }
+  .steps span { font-size: 15px; }
+  .brushes { gap: 6px; margin-top: 20px; }
+  .brushes span { font-size: 10.5px; padding: 7px 10px; }
+  /* rows of cards you swipe through, instead of a long stack */
+  .facts, .recipes, .own, .duo { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: -16px; padding: 2px 16px 8px; scroll-padding-inline: 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .facts::-webkit-scrollbar, .recipes::-webkit-scrollbar, .own::-webkit-scrollbar, .duo::-webkit-scrollbar { display: none; }
+  .facts > *, .recipes > *, .own > *, .duo > * { flex: 0 0 82%; scroll-snap-align: start; }
+  .recipes > * { flex-basis: 70%; }
+  .facts { margin-top: 24px; }
+  .recipes { margin-top: 24px; }
+  .own { margin-top: 28px; }
+  .own div { padding: 24px 20px; }
+  .facts .rise, .recipes .rise, .own .rise, .duo .rise { opacity: 1; transform: none; }
+  .duo .narrow { max-width: none; }
+  .swipe { display: block; }
+  .hide-m { display: none; }
+  #browser .split > .shot { max-width: 280px; margin-inline: auto; }
+  .final { margin-top: 80px; padding: 72px 0 64px; }
+  .final .ctas .btn { flex: 1 1 100%; justify-content: center; }
+}
+.swipe { display: none; margin-top: 10px; font: 600 11px var(--mono); letter-spacing: .14em; color: var(--ink3); text-transform: uppercase; }
+
+</style>
 </head>
 <body>
 
@@ -161,6 +213,7 @@ footer a { color: var(--ink2); text-decoration: none; }
     </a>
     <nav><a href="/create/">Create</a><a href="/automation/">Moves</a><a href="/mixer/">Mixer</a><a href="/plugins/">Plugins</a><a href="/work-like-your-daw/">Switch</a><a href="/themes/">Themes</a><a href="/pricing/">Pricing</a><a class="new on" href="/whats-new/">What's new</a>
       <a class="btn ghost" href="https://buy.polar.sh/polar_cl_vZXXvBLwttBZL1YrP8EaHr42IYGBYm6ShB1QB1S1QCU" target="_blank" rel="noopener">Free trial</a><a class="btn gold" href="/pricing/">Get it · A$99</a></nav>
+    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" onclick="var t=document.getElementById('top'),o=t.classList.toggle('open');this.setAttribute('aria-expanded',o);document.documentElement.classList.toggle('menu-open',o)"><i></i><i></i><i></i></button>
   </div>
 </header>
 
@@ -308,7 +361,7 @@ footer a { color: var(--ink2); text-decoration: none; }
     <div><span class="eyebrow">New · Astra AI (GPT-6.3)</span><h2>The best model for music,<br><em>writing with you.</em></h2></div>
     <p>Turn on Astra in Settings and gpt-6.3-astra writes every chord part, bassline and melody you generate, in the genre, key and mood you pick. It also listens to your clips for Audio to MIDI. Our own idea plays straight away, and Astra's replaces it when it's ready.</p>
   </div>
-  <div class="shot rise"><img src="img/astra.jpg" alt="Settings, Astra AI: the Astra switch, your OpenAI key, High or Max effort, and the locked gpt-6.3-astra model" loading="lazy" width="1240" height="470"></div>
+  <div class="shot rise hide-m"><img src="img/astra.jpg" alt="Settings, Astra AI: the Astra switch, your OpenAI key, High or Max effort, and the locked gpt-6.3-astra model" loading="lazy" width="1240" height="470"></div>
   <div class="facts">
     <div class="fact rise"><b>Your key, in your Keychain</b><span>Paste your OpenAI API key once. It's kept in your Mac's Keychain, never in a file.</span></div>
     <div class="fact rise"><b>High or Max</b><span>High is quick and very good. Max thinks longest for the best result.</span></div>
