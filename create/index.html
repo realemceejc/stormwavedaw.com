@@ -16,17 +16,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/nav.css">
+<script src="/nav.js" defer></script>
 </head>
 <body style="--c: #FFB54A">
-<header class="top" id="top">
-  <div class="wrap">
-    <a class="brand" href="/">
-      <svg viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="#FFB54A"/></svg>
-      <span><b>STORMWAVE</b><small>STORM FORGE STUDIOS</small></span>
-    </a>
-    <nav><a href="/work-like-your-daw/">Work like your DAW</a><a href="/create/" class="on">Generate</a><a href="/plugins/">Plugins</a><a href="/automation/">Moves</a><a href="/mixer/">Mixer</a><a href="/themes/">Themes</a><a href="/pricing/">Pricing</a><a class="new" href="/whats-new/">What's new</a>
-      <a class="btn ghost" href="https://buy.polar.sh/polar_cl_vZXXvBLwttBZL1YrP8EaHr42IYGBYm6ShB1QB1S1QCU" target="_blank" rel="noopener">Free trial</a><a class="btn gold" href="/pricing/">Get it · A$99</a></nav>
-    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" onclick="var t=document.getElementById('top'),o=t.classList.toggle('open');this.setAttribute('aria-expanded',o);document.documentElement.classList.toggle('menu-open',o)"><i></i><i></i><i></i></button>
+<header class="sw-top" id="top">
+  <div class="sw-in">
+    <a class="sw-brand" href="/" aria-label="STORMWAVE home"><svg viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="#FFB54A"/></svg><span><b>STORMWAVE</b><small>STORM FORGE STUDIOS</small></span></a>
+    <nav class="sw-nav" aria-label="Main">
+      <div class="sw-dd on"><button type="button" aria-expanded="false">Features <svg viewBox="0 0 10 10" fill="none"><path d="M2 3.5 5 6.5 8 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sw-menu"><a href="/create/" class="on"><i>✦</i><b>Generate</b><span>Chords, 808s and melodies in your key</span></a><a href="/automation/"><i>↗</i><b>Moves &amp; automation</b><span>Risers, drops and transitions, dropped on</span></a><a href="/mixer/"><i>≡</i><b>Mixer &amp; FX</b><span>A small mixer and a full console</span></a><a href="/themes/"><i>◆</i><b>Themes</b><span>15 looks for the whole studio</span></a><a href="/work-like-your-daw/"><i>⇄</i><b>Work like your DAW</b><span>Coming from FL, Ableton or Logic?</span></a></div></div>
+      <a href="/plugins/">Plugins</a>
+      <a href="/whats-new/">What's new</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/legal/">Help</a>
+      <div class="sw-mob"><a class="sw-btn ghost" href="https://buy.polar.sh/polar_cl_vZXXvBLwttBZL1YrP8EaHr42IYGBYm6ShB1QB1S1QCU" target="_blank" rel="noopener">Start the free trial</a><a class="sw-btn gold" href="/pricing/">Get it · A$99</a></div>
+    </nav>
+    <div class="sw-cta"><a class="sw-btn ghost" href="https://buy.polar.sh/polar_cl_vZXXvBLwttBZL1YrP8EaHr42IYGBYm6ShB1QB1S1QCU" target="_blank" rel="noopener">Free trial</a><a class="sw-btn gold" href="/pricing/">Get it · A$99</a></div>
+    <button class="sw-burger" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
   </div>
 </header>
 <section class="page-hero"><div class="waves"></div><div class="wrap">
@@ -55,10 +61,15 @@
 </section><section class="final"><div class="wrap"><span class="eyebrow">Your studio, ready today</span><h2>Write the song<br>you hear.</h2><p>Generate, FORGE BASS and every Move are in STORMWAVE from day one.</p>
 <div class="ctas"><a class="btn gold" href="/pricing/">Get it for A$99</a><a class="btn ghost" href="https://buy.polar.sh/polar_cl_vZXXvBLwttBZL1YrP8EaHr42IYGBYm6ShB1QB1S1QCU" target="_blank" rel="noopener">Start the free 30-day trial</a></div>
 <p style="margin-top:22px;font:500 12px var(--mono);color:var(--ink3)">7 days to love it or all your money back · macOS 12 or later · Apple Silicon and Intel</p></div></section>
-<footer>
-  <div class="wrap">
-    <span>© 2026 Storm Forge Studios, a trading name of Storm Forge Entertainment. All rights reserved. · Perth, Western Australia · Not for AI training</span>
-    <span><a href="/whats-new/">What's new</a> · <a href="/legal/">Help, refunds &amp; privacy</a> · <a href="/intellectual-property/">Intellectual property</a> · <a href="https://updates.stormforgeentertainment.com/stormwave/download/STORMWAVE-Hub.pkg">STORMWAVE Hub</a> · <a href="mailto:info@stormforgeentertainment.com">info@stormforgeentertainment.com</a></span>
+<footer class="sw-foot">
+  <div class="sw-in">
+    <div class="sw-cols">
+      <div><a class="sw-brand" href="/"><svg viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="#FFB54A"/></svg><span><b>STORMWAVE</b><small>STORM FORGE STUDIOS</small></span></a><p>The music studio for Mac that writes with you. Made in Perth, Western Australia.</p></div>
+      <div><h4>Make music</h4><a href="/create/">Generate</a><a href="/automation/">Moves &amp; automation</a><a href="/mixer/">Mixer &amp; FX</a><a href="/themes/">Themes</a><a href="/work-like-your-daw/">Work like your DAW</a><a href="/plugins/">Plugins</a></div>
+      <div><h4>Get STORMWAVE</h4><a href="/pricing/">Pricing</a><a href="https://buy.polar.sh/polar_cl_vZXXvBLwttBZL1YrP8EaHr42IYGBYm6ShB1QB1S1QCU" target="_blank" rel="noopener">Free 30-day trial</a><a href="/whats-new/">What's new</a><a href="https://updates.stormforgeentertainment.com/stormwave/download/STORMWAVE-Hub.pkg">STORMWAVE Hub</a></div>
+      <div><h4>Help</h4><a href="/legal/">Help &amp; refunds</a><a href="/legal/">Privacy &amp; terms</a><a href="/intellectual-property/">Intellectual property</a><a href="mailto:info@stormforgeentertainment.com">Email us</a></div>
+    </div>
+    <div class="sw-legal"><span>© 2026 Storm Forge Studios, a trading name of Storm Forge Entertainment. All rights reserved.</span><span>Perth, Western Australia · Not for AI training</span></div>
   </div>
 </footer>
 <script>
