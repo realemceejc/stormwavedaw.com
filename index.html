@@ -288,6 +288,18 @@ footer a{color:var(--ink2)}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rise{opacity:1;transform:none}
 }
+@media (max-width:700px){
+  .ringwrap{height:auto;perspective:none;-webkit-mask-image:none;mask-image:none;overflow:visible;display:block}
+  .ring{width:auto;height:auto;animation:none;transform:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ring figure{position:relative;inset:auto;transform:none;aspect-ratio:16/10}
+  .ring figcaption{font-size:9.5px;left:6px;bottom:6px;padding:5px 7px}
+}
+@media (max-width:700px){
+  .tile{min-height:0;justify-content:flex-start}
+  .tile img.bg{position:relative;inset:auto;display:block;width:calc(100% + 52px);max-width:none;height:auto;aspect-ratio:16/9;margin:-26px -26px 18px;object-position:var(--pos,left top);opacity:1;border-bottom:1px solid var(--line)}
+  .tile::after{display:none}
+  .tier small{padding-right:96px}
+}
 </style>
 <link rel="stylesheet" href="/nav.css">
 <script src="/nav.js" defer></script>
