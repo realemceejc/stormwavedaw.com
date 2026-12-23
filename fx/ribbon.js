@@ -23,11 +23,11 @@
   float op(float u){ return 1.-smoothstep(uCopy-.10,uCopy+.55,u); }
   vec3 C(float u){ float p=ph(u), late=smoothstep(uHero-.25,uHero+.35,u), asp=uView.x;
     float k=cos(p+.12); k=k*1.9/sqrt(1.+2.61*k*k); float open=op(u); float x=mix(mix(k*(asp<1.?.80:.86),(asp<1.?.90:.70)+(asp<1.?.13:.25)*cos(u*3.7+.2+.12*sin(uT*.23)),open), uSide*.66+cos(p)*.34, late)*asp*(1.+.05*sin(u*7.+uT*.4));
-    float s=sin(p+.12); float z=mix(.34-1.30*s*s,-.55-.40*s,late)*min(1.,.45+asp*.45)-.75*open;
+    float s=sin(p+.12); float z=mix(.34-1.30*s*s,-.55-.40*s,late)*min(1.,.45+asp*.45); z=mix(z,-.62,open);
     float y=1.-2.*(u-uS); return vec3(x,y,z); }
   void main(){ float u=uS-.42+a.x*uSpan, v=a.y; const float e=.006;
     vec3 c=C(u), t=normalize(C(u+e)-C(u-e)); 
-    float flat0=3.14159*floor((ph(uCopy+.3)+1.69)/3.14159+.5)+.55*sin(u*2.9+uFlow*.10); float tw=mix(ph(u)+1.69,flat0,op(u))+sin(u*2.3+uFlow*.16)*.34+sin(u*5.1-uFlow*.11+1.)*.20+uRise*3.*sin(u*4.);
+    float flat0=3.14159*floor((ph(uCopy+.3)+1.69)/3.14159+.5)+.42*sin(u*2.4+uFlow*.10); float tw=mix(ph(u)+1.69,flat0,op(u))+(sin(u*2.3+uFlow*.16)*.34+sin(u*5.1-uFlow*.11+1.)*.20)*(1.-.75*op(u))+uRise*3.*sin(u*4.);
     vec3 r=normalize(cross(t,vec3(0.,.05,1.))), q=cross(r,t); vec3 N=normalize(cos(tw)*r+sin(tw)*q), n=cross(t,N);
     float age=clamp((a.x*uSpan-.42)/1.3,0.,1.); vec4 h=texture(uH,vec2((uHead-age*(${HIST}.-3.)+.5)/${HIST}.,.5));
     float wide=uWide*(1.+.24*sin(u*3.3+1.)+.34*h.r+.14*uKick);
