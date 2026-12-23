@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://stormwavedaw.com/og/stormwave-share.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#05070D; --bg2:#0A0F1C; --line:rgba(160,190,255,.12); --ink:#F3F1EC; --ink2:#B9BFCC; --ink3:#7C8496;
@@ -302,12 +302,12 @@ footer a{color:var(--ink2)}
 }
 </style>
 <link rel="stylesheet" href="/nav.css">
-<link rel="stylesheet" href="/fx/fx.css?v=2">
+<link rel="stylesheet" href="/fx/fx.css?v=3">
 <script src="/nav.js" defer></script>
 </head>
 <body>
 <canvas id="world" aria-hidden="true"></canvas>
-<div class="spot" id="spot" aria-hidden="true"></div>
+<canvas id="front" aria-hidden="true"></canvas>
 
 <header class="sw-top" id="top">
   <div class="sw-in">
@@ -326,20 +326,19 @@ footer a{color:var(--ink2)}
 </header>
 
 <section class="hero" id="hero">
-  <canvas id="storm" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="copy">
       <span class="pill rise"><i></i>The DAW that writes with you</span>
       <h1 class="rise">Make your first beat <em>tonight.</em></h1>
       <p class="lede rise">STORMWAVE is the music studio for Mac that helps at every step. Pick a genre, press Generate, and it writes chords, bass and melody in your key. Then make it yours.</p>
       <div class="ctas rise">
-        <a class="btn cyan sweep" href="https://buy.polar.sh/polar_cl_vZXXvBLwttBZL1YrP8EaHr42IYGBYm6ShB1QB1S1QCU" target="_blank" rel="noopener">Start free for 30 days →</a>
+        <a class="btn cyan sweep" href="https://buy.polar.sh/polar_cl_vZXXvBLwttBZL1YrP8EaHr42IYGBYm6ShB1QB1S1QCU" target="_blank" rel="noopener">Start free for 30 days</a>
         <button class="btn snd" type="button" data-sound data-on="Sound is on" data-off="Turn the sound on" aria-pressed="false"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="t">Turn the sound on</span></button>
       </div>
       <div class="chips rise"><span>No card needed for the trial</span><span><b>A$99</b> for the first 20 people: A$200 less than Logic Pro</span><span>Mac · macOS 12 and up</span><span style="border-color:rgba(34,227,255,.45);color:#fff"><b style="color:var(--cyan)">Windows</b> coming soon</span></div>
     </div>
-    <div class="stage">
-      <div class="hold"><div class="screen" id="screen"><div class="glow"></div><img src="/whats-new/img/n28-hero.jpg" alt="STORMWAVE: a song in the arrangement with the Beat Maker underneath" width="1600" height="1000" fetchpriority="high"></div></div>
+    <div class="stage pin">
+      <div class="hold"><div class="lean" id="lean"><div class="screen" id="screen"><img src="/whats-new/img/n28-hero.jpg" alt="STORMWAVE: a song in the arrangement with the Beat Maker underneath" width="1600" height="1000" fetchpriority="high"><div class="lay" aria-hidden="true" style="--x:0%;--y:0%;--w:100%;--h:8.9%;--wn:100;--hn:8.9;--bx:0%;--by:0.0%;--dx:0;--dy:-70;--dz:190"><span>Play, record, tempo, key</span></div><div class="lay" aria-hidden="true" style="--x:0%;--y:8.9%;--w:100%;--h:4.4%;--wn:100;--hn:4.4;--bx:0%;--by:9.31%;--dx:0;--dy:-20;--dz:90"><span>Your tools</span></div><div class="lay" aria-hidden="true" style="--x:0.4%;--y:13.4%;--w:20.9%;--h:51.4%;--wn:20.9;--hn:51.4;--bx:0.506%;--by:27.572%;--dx:-150;--dy:0;--dz:150"><span>Your tracks</span></div><div class="lay" aria-hidden="true" style="--x:21.3%;--y:13.4%;--w:63.5%;--h:51.4%;--wn:63.5;--hn:51.4;--bx:58.356%;--by:27.572%;--dx:0;--dy:0;--dz:40"><span>Your song</span></div><div class="lay" aria-hidden="true" style="--x:85.3%;--y:13.4%;--w:14.5%;--h:83.4%;--wn:14.5;--hn:83.4;--bx:99.766%;--by:80.723%;--dx:150;--dy:0;--dz:210"><span>Moves, sounds and transitions</span></div><div class="lay" aria-hidden="true" style="--x:0.4%;--y:64.7%;--w:84.4%;--h:32%;--wn:84.4;--hn:32;--bx:2.564%;--by:95.147%;--dx:0;--dy:95;--dz:270"><span>The Beat Maker</span></div></div></div></div>
     </div>
   </div>
 </section>
@@ -347,16 +346,14 @@ footer a{color:var(--ink2)}
 
 <section class="try" id="try">
   <div class="wrap">
-    <div class="head center rise" style="margin-bottom:34px"><span class="eyebrow">Try it right here</span><h2>Press play. Tap the pads.<br>That's a beat.</h2><p class="lede">Tap any square to change it while it plays. The storm behind this page is your beat, and it keeps playing as you scroll.</p></div>
+    <div class="head center rise" style="margin-bottom:34px"><span class="eyebrow">Try it right here</span><h2>Press play. Tap the pads.<br>That's a beat.</h2><p class="lede">Tap any square to change it while it plays. The ribbon behind this page moves to your beat, and it keeps playing as you scroll.</p></div>
     <div class="rig rise">
       <div class="bar">
-        <button class="play" id="play" aria-label="Play the beat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></button>
         <div class="genres" id="genres"></div>
         <div class="bpm"><b id="bpm">140</b>BPM</div>
         <button class="share" id="shareBeat" type="button">Send my beat to a mate</button>
       </div>
-      <div class="swipe" id="swipe">Swipe to hear the whole beat <i>→</i></div>
-      <div class="padwrap" id="padwrap"><div class="grid16" id="grid"></div></div>
+      <div class="deckrow"><div class="padwrap" id="padwrap"><div class="grid16" id="grid"></div></div><button class="play" id="play" aria-label="Play the beat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></button></div>
       <div class="movehead">Now hit it with a Move. <small>One press each. STORMWAVE has over 100 you drag onto your song.</small></div>
       <div class="moves"><button class="mv" type="button" data-move="build" style="--c:var(--gold)"><svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><path d="M2 24 C40 23 70 16 98 2" vector-effect="non-scaling-stroke"/></svg>Build Up<small>Climbs, holds its breath, drops</small></button><button class="mv" type="button" data-move="slam" style="--c:var(--pink)"><svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14 H38 M62 14 H62 M66 2 V24 M74 6 V20 M82 9 V17 M90 11 V15" vector-effect="non-scaling-stroke"/></svg>Drop Slam<small>Silence, then everything</small></button><button class="mv" type="button" data-move="tape" style="--c:var(--violet)"><svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C50 5 62 9 74 24 H98" vector-effect="non-scaling-stroke"/></svg>Tape Stop<small>Slows to nothing</small></button><button class="mv" type="button" data-move="stutter" style="--c:var(--cyan)"><svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><path d="M6 4 V22 M20 4 V22 M34 4 V22 M48 4 V22 M58 6 V20 M67 6 V20 M76 8 V18 M83 8 V18 M90 9 V17" vector-effect="non-scaling-stroke"/></svg>Stutter<small>Chops the last hit</small></button><button class="mv" type="button" data-move="throw" style="--c:var(--mint)"><svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true"><path d="M4 3 V23 M26 6 V20 M46 8 V18 M64 10 V16 M80 11 V15 M94 12 V14" vector-effect="non-scaling-stroke"/></svg>Echo Throw<small>Bounces into space</small></button></div>
       <p class="hint">Made live in your browser from 4 sounds. STORMWAVE's Beat Maker has full kits, a piano roll and your own sounds. Like what you made? Send it: your mate opens the link and hears your beat.</p>
@@ -383,16 +380,16 @@ footer a{color:var(--ink2)}
   </div>
 </section>
 
-<section class="rack" id="rack">
+<section class="rack" id="rack" style="--n:8">
   <div class="hold"><div class="wrap"><div class="head center"><span class="eyebrow">Included with STORMWAVE</span><h2>The FORGE plug-ins. All yours.</h2></div></div>
-    <div class="wrap deck"><a class="rcard" href="/plugins/forge-flip/" style="--c:var(--pink)"><div class="pic"><img src="/assets/1910227229199055b9745a0f78461589.jpg" alt="FORGE FLIP in STORMWAVE" loading="lazy" decoding="async"></div><div class="say"><h3>FORGE FLIP</h3><p>Drop in any sound you love. It lands on 16 pads, chopped, in your key, with new rhythms on tap.</p><span class="go">Take a look →</span></div></a>
-<a class="rcard" href="/plugins/forge-pitch/" style="--c:var(--cyan)"><div class="pic"><img src="/assets/96988d4af601d65ca37794a26179be66.jpg" alt="FORGE PITCH in STORMWAVE" loading="lazy" decoding="async"></div><div class="say"><h3>FORGE PITCH</h3><p>Tunes your voice to the song's key as you sing. From barely there to full robot.</p><span class="go">Take a look →</span></div></a>
-<a class="rcard" href="/plugins/forge-vox/" style="--c:var(--violet)"><div class="pic"><img src="/assets/e749ed0d419272b1fd8979f772d970ed.jpg" alt="FORGE VOX in STORMWAVE" loading="lazy" decoding="async"></div><div class="say"><h3>FORGE VOX</h3><p>Press Listen & set it up. It hears your voice and dials in the whole vocal chain.</p><span class="go">Take a look →</span></div></a>
-<a class="rcard" href="/plugins/forge-bass/" style="--c:var(--gold)"><div class="pic"><img src="/assets/abcf880d48c1c7a9e6f63d15a517e741.jpg" alt="FORGE BASS in STORMWAVE" loading="lazy" decoding="async"></div><div class="say"><h3>FORGE BASS</h3><p>Draw the dive of your 808 by hand. It lines up with your kick and follows your chords.</p><span class="go">Take a look →</span></div></a>
-<a class="rcard" href="/plugins/forge-throw/" style="--c:var(--mint)"><div class="pic"><img src="/whats-new/img/paint-fx.jpg" alt="Paint FX in STORMWAVE" loading="lazy" decoding="async"></div><div class="say"><h3>Paint FX</h3><p>Pick a brush and paint an effect over a single word: throw, stutter, tape, demon and more.</p><span class="go">Take a look →</span></div></a>
-<a class="rcard" href="/plugins/forge-master/" style="--c:var(--gold)"><div class="pic"><img src="/assets/c67b280799c5297fd6951bf22346ac24.jpg" alt="FORGE MASTER in STORMWAVE" loading="lazy" decoding="async"></div><div class="say"><h3>FORGE MASTER</h3><p>One big dial to finish your song: louder, tighter, fuller, brighter.</p><span class="go">Take a look →</span></div></a>
-<a class="rcard" href="/plugins/forge-choir/" style="--c:var(--violet)"><div class="pic"><img src="/assets/826fb741de78c1aeae940b1bfae2f96c.jpg" alt="FORGE CHOIR in STORMWAVE" loading="lazy" decoding="async"></div><div class="say"><h3>FORGE CHOIR</h3><p>One voice in, a whole choir out. Drag the singers around the hall.</p><span class="go">Take a look →</span></div></a>
-<a class="rcard" href="/plugins/nova/" style="--c:var(--cyan)"><div class="pic"><img src="/assets/4983e106e1aafd6367e60e48dda7aa13.jpg" alt="NOVA in STORMWAVE" loading="lazy" decoding="async"></div><div class="say"><h3>NOVA</h3><p>Our flagship synth. Three wavetable oscillators, and macros you drag onto any knob.</p><span class="go">Take a look →</span></div></a></div>
+    <div class="wrap deck"><a class="rcard" href="/plugins/forge-flip/" style="--i:0;--c:var(--pink)"><div class="pic" style="--ar:1.841"><img src="/assets/1910227229199055b9745a0f78461589.jpg" width="1445" height="785" alt="FORGE FLIP in STORMWAVE" loading="lazy" decoding="async"></div><div class="say"><h3>FORGE FLIP</h3><p>Drop in any sound you love. It lands on 16 pads, chopped, in your key, with new rhythms on tap.</p><span class="go">Take a look →</span></div></a>
+<a class="rcard" href="/plugins/forge-pitch/" style="--i:1;--c:var(--cyan)"><div class="pic" style="--ar:2.397"><img src="/assets/96988d4af601d65ca37794a26179be66.jpg" width="1184" height="494" alt="FORGE PITCH in STORMWAVE" loading="lazy" decoding="async"></div><div class="say"><h3>FORGE PITCH</h3><p>Tunes your voice to the song's key as you sing. From barely there to full robot.</p><span class="go">Take a look →</span></div></a>
+<a class="rcard" href="/plugins/forge-vox/" style="--i:2;--c:var(--violet)"><div class="pic" style="--ar:2.397"><img src="/assets/e749ed0d419272b1fd8979f772d970ed.jpg" width="1184" height="494" alt="FORGE VOX in STORMWAVE" loading="lazy" decoding="async"></div><div class="say"><h3>FORGE VOX</h3><p>Press Listen & set it up. It hears your voice and dials in the whole vocal chain.</p><span class="go">Take a look →</span></div></a>
+<a class="rcard" href="/plugins/forge-bass/" style="--i:3;--c:var(--gold)"><div class="pic" style="--ar:3.051"><img src="/assets/abcf880d48c1c7a9e6f63d15a517e741.jpg" width="1440" height="472" alt="FORGE BASS in STORMWAVE" loading="lazy" decoding="async"></div><div class="say"><h3>FORGE BASS</h3><p>Draw the dive of your 808 by hand. It lines up with your kick and follows your chords.</p><span class="go">Take a look →</span></div></a>
+<a class="rcard" href="/plugins/forge-throw/" style="--i:4;--c:var(--mint)"><div class="pic" style="--ar:2.415"><img src="/whats-new/img/paint-fx.jpg" width="966" height="400" alt="Paint FX in STORMWAVE" loading="lazy" decoding="async"></div><div class="say"><h3>Paint FX</h3><p>Pick a brush and paint an effect over a single word: throw, stutter, tape, demon and more.</p><span class="go">Take a look →</span></div></a>
+<a class="rcard" href="/plugins/forge-master/" style="--i:5;--c:var(--gold)"><div class="pic" style="--ar:2.397"><img src="/assets/c67b280799c5297fd6951bf22346ac24.jpg" width="1184" height="494" alt="FORGE MASTER in STORMWAVE" loading="lazy" decoding="async"></div><div class="say"><h3>FORGE MASTER</h3><p>One big dial to finish your song: louder, tighter, fuller, brighter.</p><span class="go">Take a look →</span></div></a>
+<a class="rcard" href="/plugins/forge-choir/" style="--i:6;--c:var(--violet)"><div class="pic" style="--ar:1.557"><img src="/assets/826fb741de78c1aeae940b1bfae2f96c.jpg" width="1510" height="970" alt="FORGE CHOIR in STORMWAVE" loading="lazy" decoding="async"></div><div class="say"><h3>FORGE CHOIR</h3><p>One voice in, a whole choir out. Drag the singers around the hall.</p><span class="go">Take a look →</span></div></a>
+<a class="rcard" href="/plugins/nova/" style="--i:7;--c:var(--cyan)"><div class="pic" style="--ar:2.549"><img src="/assets/4983e106e1aafd6367e60e48dda7aa13.jpg" width="1440" height="565" alt="NOVA in STORMWAVE" loading="lazy" decoding="async"></div><div class="say"><h3>NOVA</h3><p>Our flagship synth. Three wavetable oscillators, and macros you drag onto any knob.</p><span class="go">Take a look →</span></div></a></div>
   </div>
 </section>
 
@@ -400,9 +397,9 @@ footer a{color:var(--ink2)}
   <div class="wrap">
     <div class="head center rise"><span class="eyebrow">How it works</span><h2>From nothing to a beat<br>in three steps.</h2><p class="lede">Never made music before? That's who STORMWAVE is for. No jargon, no blank screen.</p></div>
     <div class="steps">
-      <article class="step rise" style="--c:var(--cyan)"><div class="n">01</div><h3>Pick a vibe</h3><p>Choose from 19 genres, from trap and boom bap to R&amp;B and pop. Set the key and tempo, or let STORMWAVE pick.</p><div class="shot" style="--pos:center"><img src="/whats-new/img/n28-generate.jpg" alt="Generate: chords, bass and melody" loading="lazy"></div></article>
-      <article class="step rise" style="--c:var(--violet)"><div class="n">02</div><h3>Press Generate</h3><p>It writes chords, bass and a melody that fit together, in your key. Don't like it? Press again.</p><div class="shot" style="--pos:center"><img src="/whats-new/img/n28-beatmaker-page.jpg" alt="The Beat Maker" loading="lazy"></div></article>
-      <article class="step rise" style="--c:var(--pink)"><div class="n">03</div><h3>Make it yours</h3><p>Tap in drums on the Beat Maker, drag on Moves and transitions, record your voice, and export.</p><div class="shot" style="--pos:center"><img src="/whats-new/img/n28-moves-starters.jpg" alt="Moves: drag-and-drop automation" loading="lazy"></div></article>
+      <article class="step rise" style="--c:var(--cyan)"><div class="n">Step 1</div><h3>Pick a vibe</h3><p>Choose from 19 genres, from trap and boom bap to R&amp;B and pop. Set the key and tempo, or let STORMWAVE pick.</p><div class="shot" style="--pos:center"><img src="/whats-new/img/n28-generate.jpg" alt="Generate: chords, bass and melody" loading="lazy"></div></article>
+      <article class="step rise" style="--c:var(--violet)"><div class="n">Step 2</div><h3>Press Generate</h3><p>It writes chords, bass and a melody that fit together, in your key. Don't like it? Press again.</p><div class="shot" style="--pos:center"><img src="/whats-new/img/n28-beatmaker-page.jpg" alt="The Beat Maker" loading="lazy"></div></article>
+      <article class="step rise" style="--c:var(--pink)"><div class="n">Step 3</div><h3>Make it yours</h3><p>Tap in drums on the Beat Maker, drag on Moves and transitions, record your voice, and export.</p><div class="shot" style="--pos:center"><img src="/whats-new/img/n28-moves-starters.jpg" alt="Moves: drag-and-drop automation" loading="lazy"></div></article>
     </div>
   </div>
 </section>
@@ -413,7 +410,7 @@ footer a{color:var(--ink2)}
     <div class="head rise"><span class="eyebrow">Everything in one place</span><h2>A whole studio.<br>Nothing to add.</h2></div>
     <div class="bento">
       <a class="tile t-a rise" href="/create/" style="--c:var(--cyan)"><img class="bg" src="/whats-new/img/n28-song-beatmaker.jpg" alt="" loading="lazy"><span class="tag">Beat Maker</span><h3>Drums under every song</h3><p>Tap a pattern, hear it right away. The Beat Maker sits under your song, so you never lose your place.</p></a>
-      <div class="tile plain t-b rise" style="--c:var(--pink)"><div class="eq" aria-hidden="true"><i style="--d:.1"></i><i style="--d:.5"></i><i style="--d:.3"></i><i style="--d:.8"></i><i style="--d:.2"></i><i style="--d:.65"></i><i style="--d:.4"></i><i style="--d:.9"></i></div><div class="big-num">19</div><h3>genres to generate</h3><p>Chords, bass and melodies written for your genre and key.</p></div>
+      <div class="tile plain t-b rise" style="--c:var(--pink)"><div class="big-num">19</div><h3>genres to generate</h3><p>Chords, bass and melodies written for your genre and key.</p></div>
       <a class="tile t-c rise" href="/automation/" style="--c:var(--violet)"><img class="bg" src="/whats-new/img/n28-transitions-cards.jpg" alt="" loading="lazy"><span class="tag">Moves</span><h3>100+ Moves, 50 transitions</h3><p>Risers, tape stops, vocal throws. Drag, drop, done.</p></a>
       <a class="tile t-d rise" href="/plugins/" style="--c:var(--gold)"><img class="bg" src="/whats-new/img/n28-rack.jpg" alt="" loading="lazy"><span class="tag">FORGE suite</span><h3>Pro plug-ins included</h3><p>FORGE MASTER, VOX, BASS and more, plus your own VST3 and AU plug-ins.</p></a>
       <a class="tile t-e rise" href="/work-like-your-daw/" style="--c:var(--mint)"><img class="bg" src="/whats-new/img/n28-feel-fl.jpg" alt="" loading="lazy"><span class="tag">Feels familiar</span><h3>Works like your DAW</h3><p>Shortcuts and layouts like FL, Ableton, Logic or Pro Tools.</p></a>
@@ -511,7 +508,7 @@ footer a{color:var(--ink2)}
   <div class="wrap">
     <div class="head center rise"><span class="eyebrow">Pricing · no subscription</span><h2>Own your studio.</h2><p class="lede">One licence key, yours to keep. At the A$99 Founders price, that's A$200 less than Logic Pro.</p></div>
     <div class="tiers">
-      <div class="tier found rise"><span class="badge">BEST DEAL</span><small>1 · Founders · seats 1–20</small><div class="amt">A$99</div><div class="seats" id="seats" aria-hidden="true"></div><div class="seatline" id="seatline"></div><p>The first 20 people, with free updates for life.</p><ul><li>The full DAW and every FORGE plug-in</li><li>Free updates for life</li><li>All 15 themes</li></ul><a class="btn gold sweep" href="https://buy.polar.sh/polar_cl_6engTQubEOwzdQNPFMZBQ5XWI2ahP7KWORk912PUoLs" target="_blank" rel="noopener" style="justify-content:center">Claim a Founders seat</a></div>
+      <div class="tier found rise"><span class="badge">Best deal</span><small>1 · Founders · seats 1–20</small><div class="amt">A$99</div><div class="seats" id="seats" aria-hidden="true"></div><div class="seatline" id="seatline"></div><p>The first 20 people, with free updates for life.</p><ul><li>The full DAW and every FORGE plug-in</li><li>Free updates for life</li><li>All 15 themes</li></ul><a class="btn gold sweep" href="https://buy.polar.sh/polar_cl_6engTQubEOwzdQNPFMZBQ5XWI2ahP7KWORk912PUoLs" target="_blank" rel="noopener" style="justify-content:center">Claim a Founders seat</a></div>
       <div class="tier rise"><small>2 · Christmas Special · from the 21st</small><div class="amt">A$149</div><p>Everyone after the Founders, over Christmas.</p><ul><li>The full DAW and every FORGE plug-in</li><li>All 15 themes</li><li>Your VST3 and AU plug-ins</li></ul></div>
       <div class="tier rise"><small>3 · Full price</small><div class="amt">A$199</div><p>After the Christmas special ends.</p><ul><li>The full DAW and every FORGE plug-in</li><li>All 15 themes</li><li>Your VST3 and AU plug-ins</li></ul></div>
     </div>
@@ -525,11 +522,10 @@ footer a{color:var(--ink2)}
 </section>
 
 <section class="final" id="final">
-  <canvas id="storm2" aria-hidden="true"></canvas>
-  <div class="wrap rise"><h2>The storm is waiting.<br><em>Start making music.</em></h2><div class="ctas" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px"><a class="btn cyan sweep" href="https://buy.polar.sh/polar_cl_vZXXvBLwttBZL1YrP8EaHr42IYGBYm6ShB1QB1S1QCU" target="_blank" rel="noopener">Start free for 30 days →</a><a class="btn gold" href="#pricing">Get it · A$99</a></div><p style="margin-top:30px;color:var(--ink2)">Know someone who wants to make music? <button class="share" id="sharePage" type="button" style="margin-left:8px">Send them STORMWAVE</button></p></div>
+  <div class="wrap rise"><h2>The storm is waiting.<br><em>Start making music.</em></h2><div class="ctas" style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:36px"><a class="btn cyan sweep" href="https://buy.polar.sh/polar_cl_vZXXvBLwttBZL1YrP8EaHr42IYGBYm6ShB1QB1S1QCU" target="_blank" rel="noopener">Start free for 30 days</a><a class="btn gold" href="#pricing">Get it · A$99</a></div><p style="margin-top:30px;color:var(--ink2)">Know someone who wants to make music? <button class="share" id="sharePage" type="button" style="margin-left:8px">Send them STORMWAVE</button></p></div>
 </section>
 
-<div class="dock" id="dock"><button class="tog" type="button" data-sound data-on="Sound on" data-off="Sound off" aria-pressed="false" aria-label="Sound"><svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wv" d="M16 9c1.6 1.6 1.6 4.4 0 6M18.500 6.500c3 3 3 8 0 11"/><path class="x" d="m16.500 9.500 5 5m0-5-5 5"/></svg><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="t">Sound off</span></button><nav class="song" id="song" aria-label="Parts of this page"><a href="#hero" data-for="hero" style="--c:var(--cyan)">INTRO</a><a href="#try" data-for="try" style="--c:var(--pink)">BEAT</a><a href="#watch" data-for="watch rack" style="--c:var(--violet)">VERSE</a><a href="#how" data-for="how features" style="--c:var(--gold)">BUILD</a><a href="#next" data-for="next" style="--c:var(--mint)">NEXT</a><a href="#themes" data-for="themes story help" style="--c:var(--violet)">BRIDGE</a><a href="#pricing" data-for="pricing final" style="--c:var(--pink)">DROP</a><span class="ph"></span></nav></div>
+<div class="dock" id="dock"><button class="tog" type="button" data-sound data-on="Sound on" data-off="Sound off" aria-pressed="false" aria-label="Sound"><svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="wv" d="M16 9c1.6 1.6 1.6 4.4 0 6M18.500 6.500c3 3 3 8 0 11"/><path class="x" d="m16.500 9.500 5 5m0-5-5 5"/></svg><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="t">Sound off</span></button><nav class="song" id="song" aria-label="Parts of this page"><a href="#hero" data-for="hero" style="--c:var(--cyan)">Intro</a><a href="#try" data-for="try" style="--c:var(--pink)">Beat</a><a href="#watch" data-for="watch rack" style="--c:var(--violet)">Verse</a><a href="#how" data-for="how features" style="--c:var(--gold)">Build</a><a href="#next" data-for="next" style="--c:var(--mint)">Next</a><a href="#themes" data-for="themes story help" style="--c:var(--violet)">Bridge</a><a href="#pricing" data-for="pricing final" style="--c:var(--pink)">Drop</a><span class="ph"></span></nav></div>
 <footer class="sw-foot">
   <div class="sw-in">
     <div class="sw-cols">
@@ -542,8 +538,8 @@ footer a{color:var(--ink2)}
   </div>
 </footer>
 
-<script src="/fx/storm.js?v=2"></script>
-<script src="/fx/sound.js?v=2"></script>
+<script src="/fx/ribbon.js?v=3"></script>
+<script src="/fx/sound.js?v=3"></script>
 <script>
 (() => {
   const S = SW.sound, W = SW.world;
@@ -561,24 +557,6 @@ footer a{color:var(--ink2)}
   });
 
 
-  const fine = matchMedia('(pointer:fine)').matches;
-
-  // cards tilt toward the cursor with a moving glare (desktop only)
-  const spot = document.getElementById('spot');
-  if (!reduce && fine) {
-    addEventListener('pointermove', e => { spot.style.setProperty('--cx', e.clientX + 'px'); spot.style.setProperty('--cy', e.clientY + 'px'); }, { passive: true });
-    document.querySelectorAll('.step, .tile, .tier, .new').forEach(c => {
-      c.classList.add('tilt'); const g = document.createElement('i'); g.className = 'glare'; c.appendChild(g);
-      c.addEventListener('pointermove', e => {
-        const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-        c.style.transition = 'transform .12s ease-out';
-        c.style.transform = `perspective(900px) rotateX(${(.5 - y) * 8}deg) rotateY(${(x - .5) * 10}deg) translateY(-4px)`;
-        c.style.setProperty('--gx', x * 100 + '%'); c.style.setProperty('--gy', y * 100 + '%');
-      });
-      c.addEventListener('pointerleave', () => { c.style.transition = 'transform .6s cubic-bezier(.2,.7,.2,1)'; c.style.transform = ''; });
-    });
-  }
-
   // share: the page, or a beat inside its link
   async function shareLink(url, text, btn) {
     try { if (navigator.share) { await navigator.share({ title: 'STORMWAVE', text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
@@ -586,61 +564,6 @@ footer a{color:var(--ink2)}
     catch (e) { btn.textContent = url; }
   }
   document.getElementById('sharePage').addEventListener('click', e => shareLink(location.origin + location.pathname, 'Make your first beat tonight with STORMWAVE', e.currentTarget));
-
-  // the storm: glowing waveforms, with lightning made of waveforms now and then
-  function storm(canvas, opts) {
-    const ctx = canvas.getContext('2d');
-    let w, h, dpr, bolts = [], t = 0, visible = true;
-    const fit = () => { dpr = Math.min(devicePixelRatio || 1, 2); w = canvas.clientWidth; h = canvas.clientHeight; canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
-    fit(); addEventListener('resize', fit);
-    new IntersectionObserver(es => visible = es[0].isIntersecting).observe(canvas);
-    const waves = [
-      { c: '34,227,255', y: .62, a: 26, f: 1.4, s: .9 },
-      { c: '138,92,255', y: .66, a: 34, f: 1.0, s: .6 },
-      { c: '255,61,219', y: .7, a: 22, f: 1.9, s: 1.2 },
-    ];
-    function bolt() {
-      const x0 = w * (.12 + Math.random() * .76), pts = [[x0, -10]];
-      let x = x0, y = -10;
-      while (y < h * (opts.boltDepth || .6)) { y += 14 + Math.random() * 22; x += (Math.random() - .5) * 46 + Math.sin(y * .09) * 10; pts.push([x, y]); }
-      bolts.push({ pts, life: 1, c: Math.random() < .5 ? '34,227,255' : '255,61,219' });
-    }
-    function frame() {
-      requestAnimationFrame(frame);
-      if (!visible) return;
-      t += 1 / 60;
-      ctx.clearRect(0, 0, w, h);
-      ctx.globalCompositeOperation = 'lighter';
-      for (const v of waves) {
-        for (let pass = 0; pass < 2; pass++) {
-          ctx.beginPath();
-          for (let x = 0; x <= w; x += 6) {
-            const env = Math.sin((x / w) * Math.PI);
-            const y = h * v.y + Math.sin(x * .012 * v.f + t * v.s * 2) * v.a * env + Math.sin(x * .05 + t * 3 * v.s) * 6 * env * (1 + Math.sin(t * 2.3));
-            x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
-          }
-          ctx.strokeStyle = `rgba(${v.c},${pass ? .9 : .18})`;
-          ctx.lineWidth = pass ? 1.4 : 9;
-          ctx.shadowBlur = pass ? 12 : 0; ctx.shadowColor = `rgba(${v.c},1)`;
-          ctx.stroke();
-        }
-      }
-      if (!reduce && Math.random() < (opts.rate || .008)) bolt();
-      bolts = bolts.filter(b => (b.life -= .035) > 0);
-      for (const b of bolts) {
-        const flicker = b.life * (.6 + Math.random() * .4);
-        for (const [lw, al] of [[10, .12], [2.2, .95]]) {
-          ctx.beginPath(); b.pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
-          ctx.strokeStyle = `rgba(${b.c},${al * flicker})`; ctx.lineWidth = lw; ctx.shadowBlur = 24; ctx.shadowColor = `rgba(${b.c},1)`; ctx.stroke();
-        }
-        if (b.life > .85) { ctx.fillStyle = `rgba(${b.c},${(b.life - .85) * .5})`; ctx.fillRect(0, 0, w, h); }
-      }
-      ctx.shadowBlur = 0; ctx.globalCompositeOperation = 'source-over';
-    }
-    if (reduce) { frame = () => {}; }
-    frame();
-    return { bolt };
-  }
 
   // ---- the playable beat ----
   const ROWS=[{n:'Kick',c:'var(--cyan)'},{n:'Snare',c:'var(--pink)'},{n:'Hats',c:'var(--violet)'},{n:'808',c:'var(--gold)'}];
@@ -678,8 +601,6 @@ footer a{color:var(--ink2)}
     document.getElementById('try').scrollIntoView(); return true;
   };
   document.getElementById('shareBeat').addEventListener('click', e => shareLink(location.origin + location.pathname + '#' + encode(), 'Listen to the beat I made on STORMWAVE', e.currentTarget));
-  const pw = document.getElementById('padwrap'), sw = document.getElementById('swipe');
-  pw.addEventListener('scroll', () => { const end = pw.scrollLeft + pw.clientWidth >= pw.scrollWidth - 4; sw.classList.toggle('gone', pw.scrollLeft > 20); pw.style.maskImage = pw.style.webkitMaskImage = end ? 'none' : ''; }, { passive: true });
   if (!fromHash()) load('Trap');
   addEventListener('hashchange', fromHash);
 
@@ -726,13 +647,9 @@ footer a{color:var(--ink2)}
     bars.forEach((b, i) => b.classList.toggle('done', i <= n));
   });
 
-  // no 3D on this computer: the flat storm instead
-  const flat = W.ok ? null : storm(document.getElementById('storm'), { rate: .01, boltDepth: .55 });
-  if (!W.ok) storm(document.getElementById('storm2'), { rate: .006, boltDepth: .9 });
-  const rig = document.querySelector('.rig');
-  S.onKick = () => { W.kick = 1; if (reduce) return; rig.classList.remove('kick'); void rig.offsetWidth; rig.classList.add('kick'); if (Math.random() < .16) (flat || W).bolt(.8); };
+  S.onKick = () => { W.kick = 1; if (!reduce && Math.random() < .16) W.bolt(.8); };
 })();
 </script>
-<script src="/fx/page.js?v=2"></script>
+<script src="/fx/page.js?v=3"></script>
 </body>
 </html>

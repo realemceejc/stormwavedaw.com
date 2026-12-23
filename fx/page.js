@@ -16,67 +16,49 @@
   const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
   $$('.split').forEach(h => seen.observe(h));
 
-  // ---- the song: which part of it each bit of the page is ----
+  // ---- the song: which part of it each bit of the page is, how bright the ribbon is there and which side it keeps to ----
   const PARTS = [
-    ['hero', { cut: 620, drums: .5, bass: .5, pad: .55, arp: .22 }, 1], ['try', { cut: 19000, drums: 1, pad: 0, arp: 0 }, .8], ['watch', { cut: 5200, drums: .8, pad: .4, arp: .35 }, .55],
-    ['rack', { cut: 12000, drums: .85, pad: .4, arp: .6 }, .8], ['how', { cut: 2600, drums: .55, pad: .45, arp: .3 }, .5], ['features', { cut: 7000, drums: .8, pad: .4, arp: .4 }, .5],
-    ['next', { cut: 16000, drums: 1, pad: .45, arp: .6 }, .55], ['themes', { cut: 9000, drums: .7, pad: .55, arp: .7 }, .9], ['story', { cut: 3000, drums: 0, pad: .6, arp: .08 }, .45],
-    ['help', { cut: 1200, drums: .4, pad: .4, arp: .2 }, .4], ['pricing', { cut: 19000, drums: 1, pad: .5, arp: .55 }, .6], ['final', { cut: 19000, drums: 1, pad: .7, arp: .8 }, 1],
-  ].map(([id, scene, dim]) => ({ el: document.getElementById(id), id, scene, dim })).filter(p => p.el);
-  const song = $('#song'), ph = $('.ph', song), links = $$('a', song); let part = null;
-  links.forEach(a => a.addEventListener('click', () => S.blip()));
+    ['hero', { cut: 620, drums: .5, bass: .5, pad: .55, arp: .22 }, 1, 1], ['try', { cut: 19000, drums: 1, pad: 0, arp: 0 }, .5, 1], ['watch', { cut: 5200, drums: .8, pad: .4, arp: .35 }, .5, 1],
+    ['rack', { cut: 12000, drums: .85, pad: .4, arp: .6 }, .7, -1], ['how', { cut: 2600, drums: .55, pad: .45, arp: .3 }, .42, 1], ['features', { cut: 7000, drums: .8, pad: .4, arp: .4 }, .5, 1],
+    ['next', { cut: 16000, drums: 1, pad: .45, arp: .6 }, .42, 1], ['themes', { cut: 9000, drums: .7, pad: .55, arp: .7 }, .85, 1], ['story', { cut: 3000, drums: 0, pad: .6, arp: .08 }, .3, -1],
+    ['help', { cut: 1200, drums: .4, pad: .4, arp: .2 }, .3, 1], ['pricing', { cut: 19000, drums: 1, pad: .5, arp: .55 }, .5, 1], ['final', { cut: 19000, drums: 1, pad: .7, arp: .8 }, 1, 1],
+  ].map(([id, scene, dim, side]) => ({ el: document.getElementById(id), id, scene, dim, side, top: 0, end: 0 })).filter(p => p.el);
+  const song = $('#song'), ph = $('.ph', song), dock = $('#dock'), stage = $('.stage'), rack = $('#rack'), cards = $$('.rcard').length;
+  const links = $$('a', song).map(el => ({ el, ids: el.dataset.for.split(' '), x: 0, w: 0, top: 0, end: 0 })); let part = null, link = null;
+  links.forEach(l => l.el.addEventListener('click', () => S.blip()));
 
-  // ---- layers of the app ----
-  const screen = $('#screen'), stage = $('.stage'), LAY = [
-    ['Play, record, tempo, key', 0, 0, 100, 8.9, 0, -70, 190, '--cyan'], ['Your tools', 0, 8.9, 100, 4.4, 0, -20, 90, '--violet'], ['Your tracks', .4, 13.4, 20.9, 51.4, -150, 0, 150, '--mint'],
-    ['Your song', 21.3, 13.4, 63.5, 51.4, 0, 0, 40, '--cyan'], ['Moves, sounds and transitions', 85.3, 13.4, 14.5, 83.4, 150, 0, 210, '--gold'], ['The Beat Maker', .4, 64.7, 84.4, 32, 0, 95, 270, '--pink'] ];
-  if (!reduce) {
-    LAY.forEach(([t, x, y, w, h, dx, dy, dz, c]) => { const d = document.createElement('div'); d.className = 'lay'; d.setAttribute('aria-hidden', 'true'); d.innerHTML = `<span>${t}</span>`;
-      d.style.cssText = `--x:${x}%;--y:${y}%;--w:${w}%;--h:${h}%;--wn:${w};--hn:${h};--bx:${w > 99 ? 0 : x / (100 - w) * 100}%;--by:${y / (100 - h) * 100}%;--dx:${dx};--dy:${dy};--dz:${dz};--c:var(${c})`; screen.append(d); });
-    screen.classList.add('apart'); stage.classList.add('pin');
+  // Everything is measured once, here, and again only if the page changes shape. Scrolling never measures anything.
+  let vh = innerHeight, st = 0, sl = 1, rt = 0, rl = 1, heroEnd = 0;
+  const topOf = el => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y; };
+  function measure() {
+    vh = innerHeight; PARTS.forEach(p => { p.top = topOf(p.el); p.end = p.top + p.el.offsetHeight; });
+    st = topOf(stage); sl = Math.max(1, stage.offsetHeight - vh); heroEnd = PARTS[0].end; rt = topOf(rack); rl = Math.max(1, rack.offsetHeight - vh);
+    links.forEach(l => { l.x = l.el.offsetLeft; l.w = l.el.offsetWidth; const a = PARTS.find(p => p.id === l.ids[0]), b = PARTS.find(p => p.id === l.ids[l.ids.length - 1]); l.top = a.top; l.end = b.end; });
+    W.copy = (topOf($('.hero .copy')) + $('.hero .copy').offsetHeight) / vh; W.hero = Math.max(.6, heroEnd / vh - .75); onScroll();
   }
-  // ---- the rack ----
-  const rack = $('#rack'), cards = $$('.rcard'); let at = -1; if (rack) rack.style.setProperty('--n', cards.length);
-  const big = () => innerWidth > 860;
-  function layRack(y) {
-    if (reduce || !big()) { cards.forEach(c => c.style.cssText = c.style.cssText.replace(/transform:[^;]+;?|opacity:[^;]+;?|z-index:[^;]+;?|visibility:[^;]+;?/g, '')); return; }
-    const top = rack.offsetTop, len = rack.offsetHeight - innerHeight, raw = clamp((y - top) / len) * (cards.length - 1), whole = Math.floor(raw), part = clamp((raw - whole - .28) / .44), p = whole + part * part * (3 - 2 * part);   // each one lands and holds
-    if (y + innerHeight < top || y > top + rack.offsetHeight) return;
-    cards.forEach((c, i) => { let d = i - p; const s = Math.sign(d), a = Math.abs(d), near = Math.min(a, 1), e = near * near * (3 - 2 * near);
-      c.style.transform = `translate3d(${s * (e * 62 + Math.max(0, a - 1) * 16)}%,${e * 4}%,${-e * 420 - Math.max(0, a - 1) * 160}px) rotateY(${-s * e * 52}deg)`; c.style.opacity = a > 2.6 ? 0 : 1 - Math.max(0, a - 1.2) * .6; c.style.zIndex = 50 - Math.round(a * 10); c.style.visibility = a > 2.7 ? 'hidden' : 'visible'; });
-    const now = Math.round(p); if (now !== at) { if (at >= 0) { S.blip(now + 2); W.kick = Math.max(W.kick, .45); } at = now; }
-  }
-
-  let mx = 0, my = 0, ly = scrollY, vel = 0;
+  let ly = scrollY, vel = 0, up = null, shut = false, at = -1;
   function onScroll() {
-    const y = scrollY, H = root.scrollHeight - innerHeight, mid = y + innerHeight * .5;
-    W.scroll = H > 0 ? y / H : 0; vel = Math.min(1, Math.abs(y - ly) / 260); ly = y;
-    let now = PARTS[0]; for (const p of PARTS) if (p.el.getBoundingClientRect().top <= innerHeight * .5) now = p;
-    if (now !== part) { part = now; S.scene(now.scene, .45); W.dim = now.dim; links.forEach(a => a.classList.toggle('on', a.dataset.for.split(' ').includes(now.id))); }
-    // the playhead crosses each part as you do
-    const on = links.find(a => a.classList.contains('on')); if (on && big()) { const ids = on.dataset.for.split(' '), a = document.getElementById(ids[0]), b = document.getElementById(ids[ids.length - 1]), t0 = a.offsetTop, t1 = b.offsetTop + b.offsetHeight; ph.style.transform = `translateX(${(on.offsetLeft + clamp((mid - t0) / (t1 - t0)) * on.offsetWidth).toFixed(1)}px)`; }
-    $('#dock').classList.toggle('up', y > innerHeight * .35);
-    if (!reduce) { place(); layRack(y); }
+    const y = scrollY, mid = y + vh * .5; vel = Math.min(1, Math.abs(y - ly) / 260); ly = y; W.heroOn = y < heroEnd;
+    let now = PARTS[0]; for (const p of PARTS) if (p.top <= mid) now = p;
+    if (now !== part) { part = now; S.scene(now.scene, .45); W.dim = now.dim * (now.id === 'hero' && innerWidth < 700 ? .8 : 1); W.side = now.side; const l = links.find(l => l.ids.includes(now.id)); if (l !== link) { link && link.el.classList.remove('on'); (link = l) && l.el.classList.add('on'); } }
+    if (link && link.w) ph.style.transform = `translateX(${(link.x + clamp((mid - link.top) / (link.end - link.top)) * link.w).toFixed(1)}px)`;   // the playhead crosses each part as you do
+    const u = y > vh * .35; if (u !== up) dock.classList.toggle('up', up = u);
+    if (reduce) return;
+    const p = (y - st) / sl; if (p > .93 && !shut) { shut = true; if (p < 1.05) { W.bolt(1); W.kick = 1; S.zap(); } } else if (p < .7) shut = false;   // the app snaps shut
+    const c = Math.round(clamp((y - rt) / rl, -.2, 1.2) * (cards - 1)); if (c !== at) { if (at >= 0 && c >= 0 && c < cards) { S.blip(c + 2); W.kick = Math.max(W.kick, .45); } at = c; }
   }
-  function place() {
-    const r = stage.getBoundingClientRect(), pin = big(), p = pin ? clamp(-(r.top - innerHeight * .62) / (stage.offsetHeight - innerHeight * .35)) : clamp(1 - (screen.getBoundingClientRect().top - innerHeight * .12) / (innerHeight * .75));
-    const k = 1 - ease(clamp((p - .16) / .62)), s = screen.style, m = pin ? 1 : .32;
-    s.setProperty('--k', (k * m).toFixed(4)); screen.classList.toggle('apart', k > .004);
-    s.setProperty('--rx', (k * 34 - my * 7).toFixed(2)); s.setProperty('--ry', (k * -13 * (pin ? 1 : .5) + mx * 9).toFixed(2)); s.setProperty('--sc', (.96 - k * (pin ? .19 : .06)).toFixed(3)); s.setProperty('--ty', (k * (pin ? 105 : 12)).toFixed(1));
-    if (k <= .004 && !screen.done) { screen.done = true; if (p < 1) { W.bolt && W.bolt(1); W.kick = 1; S.zap(); } } else if (k > .3) screen.done = false;
-  }
-  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll); addEventListener('load', onScroll); onScroll();
-  if (fine && !reduce) addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; W.mx = mx * 2; W.my = my * 2; if (scrollY < innerHeight * 2.6) place(); }, { passive: true });
+  addEventListener('scroll', onScroll, { passive: true }); let mt; new ResizeObserver(() => { clearTimeout(mt); mt = setTimeout(measure, 120); }).observe(document.body); addEventListener('resize', () => { clearTimeout(mt); mt = setTimeout(measure, 120); }); addEventListener('load', measure); measure();
+  if (fine && !reduce) { const lean = $('#lean'); let on = 0; addEventListener('pointermove', e => { W.mx = e.clientX / innerWidth * 2 - 1; W.my = e.clientY / vh * 2 - 1; if (W.heroOn && !on) on = requestAnimationFrame(() => { on = 0; lean.style.transform = `rotateX(${(-W.my * 2.4).toFixed(2)}deg) rotateY(${(W.mx * 3.4).toFixed(2)}deg)`; }); }, { passive: true }); }
   if (!reduce) setInterval(() => { vel *= .8; if (!W.rise && W.speed >= 1) W.speed = 1 + vel * 1.6; }, 60);
 
   // ---- sound on, sound off ----
   const togs = $$('[data-sound]'), bars = $$('.bars').map(b => $$('i', b));
   togs.forEach(b => b.addEventListener('click', async () => { await S.toggle(); if (S.on) S.zap(.4); }));
-  addEventListener('sw:sound', e => { const on = e.detail; togs.forEach(b => { b.setAttribute('aria-pressed', on); $('.t', b).textContent = on ? b.dataset.on : b.dataset.off; }); if (!on) bars.flat().forEach(i => i.style.height = ''); });
-  if (!reduce) setInterval(() => { if (!S.on) return; const s = S.spectrum(48); if (s) bars.forEach(b => b.forEach((i, n) => i.style.height = 3 + Math.min(1, s[3 + n * 9] * 1.5) * 13 + 'px')); }, 60);
+  addEventListener('sw:sound', e => { const on = e.detail; togs.forEach(b => { b.setAttribute('aria-pressed', on); $('.t', b).textContent = on ? b.dataset.on : b.dataset.off; }); if (!on) bars.flat().forEach(i => i.style.transform = ''); });
+  if (!reduce) setInterval(() => { if (!S.on) return; const s = S.spectrum(48); if (s) bars.forEach(b => b.forEach((i, n) => i.style.transform = `scaleY(${(.2 + Math.min(1, s[3 + n * 9] * 1.5) * .8).toFixed(2)})`)); }, 60);
   // small notes under the pointer, in the song's key
   let lastBlip = 0; if (fine) document.addEventListener('pointerover', e => { const t = e.target.closest('.btn,.tile,.step,.tier,.new,.rcard,.mv,.wear button,.trk,.sw-nav a'); if (!t || t === lastBlip || t.contains(e.relatedTarget)) return; lastBlip = t; S.blip(); });
-  if (fine && !reduce) $$('.btn').forEach(b => { b.classList.add('mag'); b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.translate = `${(e.clientX - r.left - r.width / 2) * .22}px ${(e.clientY - r.top - r.height / 2) * .3}px`; }); b.addEventListener('pointerleave', () => { b.style.transition = 'translate .5s cubic-bezier(.2,1.6,.4,1),transform .2s,box-shadow .3s'; b.style.translate = ''; setTimeout(() => b.style.transition = '', 500); }); });
+  if (fine && !reduce) $$('.btn').forEach(b => { let r; b.addEventListener('pointerenter', () => { r = b.getBoundingClientRect(); b.style.transition = ''; }); b.addEventListener('pointermove', e => { if (r) b.style.translate = `${((e.clientX - r.left - r.width / 2) * .16).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * .24).toFixed(1)}px`; }); b.addEventListener('pointerleave', () => { b.style.transition = 'translate .5s cubic-bezier(.2,1.6,.4,1),transform .25s,background-color .25s'; b.style.translate = ''; }); });
 
   // ---- Moves ----
   const mvs = $$('.mv'); mvs.forEach(b => b.addEventListener('click', async () => { const t = await S.move(b.dataset.move); if (!t) return; b.style.setProperty('--t', t + 's'); b.classList.add('go'); setTimeout(() => b.classList.remove('go'), t * 1000); }));
