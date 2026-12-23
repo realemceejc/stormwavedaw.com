@@ -14,12 +14,14 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#080706">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/nav.css">
 <script src="/nav.js" defer></script>
+<link rel="stylesheet" href="/fx/skin.css?v=2">
 </head>
 <body style="--c: #B98CFF">
+<canvas id="world" aria-hidden="true"></canvas>
 <header class="sw-top" id="top">
   <div class="sw-in">
     <a class="sw-brand" href="/" aria-label="STORMWAVE home"><svg viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="#FFB54A"/></svg><span><b>STORMWAVE</b><small>STORM FORGE STUDIOS</small></span></a>
@@ -37,7 +39,7 @@
 </header>
 <section class="page-hero" style="--c: #B98CFF"><div class="waves"></div><div class="wrap">
   <span class="eyebrow">The FORGE suite · included</span><h1>Every plug-in.<br><em>Already inside.</em></h1><p class="lede">A sampler, a synth, a drum machine, every bass, a mastering chain, a vocal chain, live vocal tuning, a choir and more. Built by us, made for STORMWAVE, and they glow in your theme. Nothing else to buy.</p><div class="ctas" style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn gold" href="/pricing/">Get it for A$99</a><a class="btn ghost" href="https://buy.polar.sh/polar_cl_vZXXvBLwttBZL1YrP8EaHr42IYGBYm6ShB1QB1S1QCU" target="_blank" rel="noopener">Try it free · 30 days</a></div><div class="tabsrow"><a class="btn ghost" style="padding:9px 16px;font-size:13.5px" href="/plugins/forge-flip/">FORGE FLIP</a><a class="btn ghost" style="padding:9px 16px;font-size:13.5px" href="/plugins/forge-master/">FORGE MASTER</a><a class="btn ghost" style="padding:9px 16px;font-size:13.5px" href="/plugins/forge-vox/">FORGE VOX</a><a class="btn ghost" style="padding:9px 16px;font-size:13.5px" href="/plugins/forge-pitch/">FORGE PITCH</a><a class="btn ghost" style="padding:9px 16px;font-size:13.5px" href="/plugins/forge-bass/">FORGE BASS</a><a class="btn ghost" style="padding:9px 16px;font-size:13.5px" href="/plugins/forge-hits/">FORGE HITS</a><a class="btn ghost" style="padding:9px 16px;font-size:13.5px" href="/plugins/nova/">NOVA</a><a class="btn ghost" style="padding:9px 16px;font-size:13.5px" href="/plugins/forge-riser/">FORGE RISER</a><a class="btn ghost" style="padding:9px 16px;font-size:13.5px" href="/plugins/forge-choir/">FORGE CHOIR</a><a class="btn ghost" style="padding:9px 16px;font-size:13.5px" href="/plugins/forge-breed/">FORGE BREED</a><a class="btn ghost" style="padding:9px 16px;font-size:13.5px" href="#p-cleanslate">CLEAN SLATE</a><a class="btn ghost" style="padding:9px 16px;font-size:13.5px" href="/plugins/forge-throw/">FORGE THROW &amp; Paint FX</a></div>
-</div></section><section class="wrap" style="padding-top:20px"><article class="plug rise" id="p-throw" style="--c: #FF4FD8"><div class="shot"><img src="/whats-new/img/paint-fx.jpg" alt="Paint FX strokes on the words of a vocal" loading="lazy"></div>
+<div class="waveslot" aria-hidden="true"></div></div></section><section class="wrap" style="padding-top:20px"><article class="plug rise" id="p-throw" style="--c: #FF4FD8"><div class="shot"><img src="/whats-new/img/paint-fx.jpg" alt="Paint FX strokes on the words of a vocal" loading="lazy"></div>
 <div><span class="eyebrow">Vocal FX · NEW</span><h3>FORGE THROW &amp; Paint FX<br><em>Paint an effect onto a word.</em></h3><p>Pick a brush and paint over a word: throws, stutters, tape stops, demon voices and more play only there, live. RANDOMISE rolls wild combos in one click.</p>
 <ul><li>Eleven brushes, each with presets</li><li>FORGE THROW: an echo made for throws</li><li>Stutter down to 1/64, with Build and Slice</li><li>RANDOMISE: 14 combo recipes, never the same twice</li></ul>
 <p style="margin-top:18px"><a class="btn ghost" style="padding:10px 18px;font-size:14px" href="/plugins/forge-throw/">See FORGE THROW &amp; Paint FX →</a></p></div></article><article class="plug rise" id="p-flip" style="--c: #FE27EC"><div class="shot"><img src="/assets/1910227229199055b9745a0f78461589.jpg" alt="FORGE FLIP: a loop chopped into 16 colour-coded slices, the pads, the slice editor and the Re-Flip generator" loading="lazy"></div>
@@ -89,5 +91,8 @@ if (links.length) {
   links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); t && spy.observe(t); });
 }
 </script>
+<script>document.documentElement.dataset.waves=1</script>
+<script src="/fx/ribbon.js?v=6"></script>
+<script src="/fx/waves.js?v=1"></script>
 </body>
 </html>

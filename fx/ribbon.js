@@ -26,10 +26,10 @@
     float s=sin(p+.12); float z=mix(.34-1.30*s*s,-.55-.40*s,late)*min(1.,.45+asp*.45); z=mix(z,-.62,open);
     x+=(.085*sin(u*3.1-uT*1.05)+.036*sin(u*6.3+uT*1.4))*min(asp,1.4); float y=1.-2.*(u-uS); return vec3(x,y,z); }
   // phones: the ribbon lies on its side and travels across the screen like a sound wave
-  vec3 H(float s){ float X=s*2.5, g=.62+.38*cos(s*1.9);
+  vec3 H(float s){ float X=s*2.5*max(1.,uView.x*.85), g=.62+.38*cos(s*1.9);
     float y=uCy+uBig*g*(.66*sin(X*1.30-uT*1.45+uPh)+.34*sin(X*2.45+uT*1.05+uPh*1.7));
     return vec3(s*1.55*uView.x,y,.42*cos(X*1.30-uT*1.45+uPh*1.5)-.15); }
-  void across(){ float s=a.x*2.-1., v=a.y, X=s*2.5; vec3 c=H(s), t=normalize(H(s+.01)-H(s-.01));
+  void across(){ float s=a.x*2.-1., v=a.y, X=s*2.5*max(1.,uView.x*.85); vec3 c=H(s), t=normalize(H(s+.01)-H(s-.01));
     float tw=1.05*sin(X*.95-uT*.85+uPh)+.35*sin(X*2.1+uT*.6+uPh)+uRise*3.*sin(X*2.);
     vec3 r=normalize(cross(t,vec3(0.,.05,1.))), q=cross(r,t), N=normalize(cos(tw)*r+sin(tw)*q), n=cross(t,N);
     float age=min(1.,abs(s)*1.5); vec4 h=texture(uH,vec2((uHead-age*(${HIST}.-3.)+.5)/${HIST}.,.5));
@@ -74,8 +74,8 @@
     float edge=smoothstep(1.,1.-fwidth(vV)*1.6,abs(vV)); o=vec4(k*edge,edge); }`;
   const make = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
   let P, U = {};
-  const phone = () => innerWidth <= 760;
-  const LONG = phone() ? 300 : 460, ACR = 14;
+  const flat = !!document.documentElement.dataset.waves, phone = () => flat || innerWidth <= 760;
+  const LONG = innerWidth <= 760 ? 300 : 460, ACR = 14;
   function setup() {
     P = gl.createProgram(); gl.attachShader(P, make(gl.VERTEX_SHADER, VS)); gl.attachShader(P, make(gl.FRAGMENT_SHADER, FS)); gl.bindAttribLocation(P, 0, 'a'); gl.linkProgram(P);
     if (!gl.getProgramParameter(P, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(P));
@@ -92,7 +92,7 @@
 
   // ---- size: sharp enough, never more than the screen can keep up with ----
   let q = 1, w = 0, h = 0, cw = 0, ch = 0;
-  const fit = () => { cw = canvas.clientWidth || innerWidth; ch = canvas.clientHeight || innerHeight; const d = Math.min(devicePixelRatio || 1, phone() ? 1.75 : 1.5) * q; w = Math.max(2, Math.round(cw * d)); h = Math.max(2, Math.round(ch * d)); canvas.width = w; canvas.height = h; if (front) { front.width = w; front.height = h; } };
+  const fit = () => { cw = canvas.clientWidth || innerWidth; ch = canvas.clientHeight || innerHeight; const d = Math.min(devicePixelRatio || 1, innerWidth <= 760 ? 1.75 : 1.5) * q; w = Math.max(2, Math.round(cw * d)); h = Math.max(2, Math.round(ch * d)); canvas.width = w; canvas.height = h; if (front) { front.width = w; front.height = h; } };
   fit(); let ft; addEventListener('resize', () => { clearTimeout(ft); ft = setTimeout(() => { if (canvas.clientWidth !== cw || Math.abs(canvas.clientHeight - ch) > 2) fit(); }, 160); });
 
   const row = new Uint8Array(4), sm = [0, 0, 0]; let head = 0, hacc = 0, t = 0, flow = 0, last = 0, dim = 1, side = 0, sc = 0, shown = false, bare = false;

@@ -14,12 +14,14 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#080706">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/nav.css">
 <script src="/nav.js" defer></script>
+<link rel="stylesheet" href="/fx/skin.css?v=2">
 </head>
 <body style="--c: #FF5A6E">
+<canvas id="world" aria-hidden="true"></canvas>
 <header class="sw-top" id="top">
   <div class="sw-in">
     <a class="sw-brand" href="/" aria-label="STORMWAVE home"><svg viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" fill="#FFB54A"/></svg><span><b>STORMWAVE</b><small>STORM FORGE STUDIOS</small></span></a>
@@ -56,7 +58,7 @@
 @media (max-width: 860px) { .ipgrid, .report { grid-template-columns: 1fr; gap: 20px; } .report { padding: 24px 20px; } }
 </style><section class="page-hero"><div class="waves"></div><div class="wrap">
   <span class="eyebrow">Intellectual property</span><h1>What’s ours.<br><em>What’s yours.</em></h1><p class="lede">STORMWAVE and every FORGE plug-in were made by Storm Forge Studios and belong to us. The music you make with them belongs to you, all of it. Here’s exactly what that means, in plain words.</p><div class="tabsrow"><a class="btn ghost" href="#ours">What’s ours</a><a class="btn ghost" href="#yours-ip">What’s yours</a><a class="btn ghost" href="#rules">Can and can’t</a><a class="btn ghost" href="#licensing">Licensing</a><a class="btn ghost" href="#report">Report a copy</a></div>
-</div></section><section class="feature wrap" id="ours" style="--c: var(--gold)">
+<div class="waveslot" aria-hidden="true"></div></div></section><section class="feature wrap" id="ours" style="--c: var(--gold)">
   <div class="head rise"><div><span class="eyebrow">Property of Storm Forge Studios</span><h2>Made by us.<br><em>Owned by us.</em></h2></div><p>STORMWAVE is licensed, not sold. When you buy it you get a licence to use it, and we keep ownership of everything inside it.</p></div>
   <div class="facts"><div class="fact rise"><b>The software</b><span>STORMWAVE, the STORMWAVE Hub and all their code, including the audio engine and how every feature works inside.</span></div><div class="fact rise"><b>The FORGE suite</b><span>FORGE FLIP, MASTER, VOX, PITCH, BASS, HITS, THROW, RISER, CHOIR, BREED, NOVA, Paint FX and every effect, instrument and tool we make.</span></div><div class="fact rise"><b>Sounds and presets</b><span>Every sound, sample, preset, rack, Move, pattern and theme that comes with STORMWAVE.</span></div><div class="fact rise"><b>Designs</b><span>The look of every screen, panel, knob, logo, icon and theme, and the pictures and videos of them.</span></div><div class="fact rise"><b>Names and marks</b><span>STORMWAVE™, FORGE™, the FORGE plug-in names and the bolt logo are our trade marks.</span></div><div class="fact rise"><b>Words and pictures</b><span>Everything on this website: its text, screenshots, videos and design.</span></div></div>
 </section><section class="feature wrap" id="yours-ip" style="--c: var(--mint)">
@@ -116,5 +118,8 @@ if (links.length) {
   links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); t && spy.observe(t); });
 }
 </script>
+<script>document.documentElement.dataset.waves=1</script>
+<script src="/fx/ribbon.js?v=6"></script>
+<script src="/fx/waves.js?v=1"></script>
 </body>
 </html>
