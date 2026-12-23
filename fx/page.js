@@ -76,7 +76,6 @@
   if (!reduce) setInterval(() => { if (!S.on) return; const s = S.spectrum(48); if (s) bars.forEach(b => b.forEach((i, n) => i.style.height = 3 + Math.min(1, s[3 + n * 9] * 1.5) * 13 + 'px')); }, 60);
   // small notes under the pointer, in the song's key
   let lastBlip = 0; if (fine) document.addEventListener('pointerover', e => { const t = e.target.closest('.btn,.tile,.step,.tier,.new,.rcard,.mv,.wear button,.trk,.sw-nav a'); if (!t || t === lastBlip || t.contains(e.relatedTarget)) return; lastBlip = t; S.blip(); });
-  if (!reduce) addEventListener('pointerdown', e => { const r = document.createElement('i'); r.className = 'rip'; r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px'; document.body.append(r); setTimeout(() => r.remove(), 720); W.kick = Math.max(W.kick, .35); });
   if (fine && !reduce) $$('.btn').forEach(b => { b.classList.add('mag'); b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.translate = `${(e.clientX - r.left - r.width / 2) * .22}px ${(e.clientY - r.top - r.height / 2) * .3}px`; }); b.addEventListener('pointerleave', () => { b.style.transition = 'translate .5s cubic-bezier(.2,1.6,.4,1),transform .2s,box-shadow .3s'; b.style.translate = ''; setTimeout(() => b.style.transition = '', 500); }); });
 
   // ---- Moves ----

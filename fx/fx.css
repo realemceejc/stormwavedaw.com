@@ -135,11 +135,8 @@ html{overflow-x:clip}
 .wear button:hover{transform:translateY(-2px)}.wear button[aria-pressed=true]{border-color:var(--a);box-shadow:0 0 34px -8px var(--a)}
 .ring figure{cursor:pointer}
 
-/* ripples where you press */
-.rip{position:fixed;z-index:95;width:10px;height:10px;margin:-5px;border-radius:50%;pointer-events:none;border:2px solid var(--cyan);animation:rip .7s ease-out forwards}
-@keyframes rip{to{transform:scale(16);opacity:0;border-width:.2px}}
 .mag{will-change:translate}
-@media (prefers-reduced-motion:reduce){.w>i{opacity:1;filter:none;transform:none}.rip{display:none}.dock{transition:none}}
+@media (prefers-reduced-motion:reduce){.w>i{opacity:1;filter:none;transform:none}.dock{transition:none}}
 
 .storm3d .sw-foot{background:rgba(5,7,13,.93);position:relative}
 @media (min-width:861px){.sw-foot{padding-bottom:110px}}
@@ -148,3 +145,6 @@ html{overflow-x:clip}
 [aria-pressed=true] .spk .x,[aria-pressed=false] .spk .wv{display:none}
 @media (max-width:860px){.dock .tog{width:46px;height:46px;padding:0;justify-content:center}.dock .t,.dock .bars{display:none}.spk{display:block}}
 @media (max-width:560px){.wear{display:grid;grid-template-columns:1fr 1fr}.wear button{padding:0 10px 0 8px;font-size:13px;gap:8px}}
+
+/* no tap flash on phones either */
+a,button,summary,.ba,.ring figure{-webkit-tap-highlight-color:transparent}
