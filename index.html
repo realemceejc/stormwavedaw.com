@@ -302,7 +302,7 @@ footer a{color:var(--ink2)}
 }
 </style>
 <link rel="stylesheet" href="/nav.css">
-<link rel="stylesheet" href="/fx/fx.css?v=3">
+<link rel="stylesheet" href="/fx/fx.css?v=4">
 <script src="/nav.js" defer></script>
 </head>
 <body>
@@ -346,7 +346,7 @@ footer a{color:var(--ink2)}
 
 <section class="try" id="try">
   <div class="wrap">
-    <div class="head center rise" style="margin-bottom:34px"><span class="eyebrow">Try it right here</span><h2>Press play. Tap the pads.<br>That's a beat.</h2><p class="lede">Tap any square to change it while it plays. The ribbon behind this page moves to your beat, and it keeps playing as you scroll.</p></div>
+    <div class="head center rise" style="margin-bottom:34px"><span class="eyebrow">Try it right here</span><h2>Press play. Tap the pads.<br>That's a beat.</h2><p class="lede">Tap any square to change it while it plays. The chrome on this page moves to your beat, and it keeps playing as you scroll.</p></div>
     <div class="rig rise">
       <div class="bar">
         <div class="genres" id="genres"></div>
@@ -538,8 +538,8 @@ footer a{color:var(--ink2)}
   </div>
 </footer>
 
-<script src="/fx/ribbon.js?v=3"></script>
-<script src="/fx/sound.js?v=3"></script>
+<script src="/fx/ribbon.js?v=4"></script>
+<script src="/fx/sound.js?v=4"></script>
 <script>
 (() => {
   const S = SW.sound, W = SW.world;
@@ -650,6 +650,6 @@ footer a{color:var(--ink2)}
   S.onKick = () => { W.kick = 1; if (!reduce && Math.random() < .16) W.bolt(.8); };
 })();
 </script>
-<script src="/fx/page.js?v=3"></script>
+<script src="/fx/page.js?v=4"></script>
 </body>
 </html>

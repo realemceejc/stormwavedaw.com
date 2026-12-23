@@ -14,7 +14,7 @@
 
   const HIST = 128;
   const VS = `#version 300 es
-  precision highp float; in vec2 a; uniform sampler2D uH; uniform vec2 uView; uniform float uT,uFlow,uS,uHero,uSide,uKick,uRise,uGlitch,uHead,uSpan,uWide,uAmp,uCopy;
+  precision highp float; in vec2 a; uniform sampler2D uH; uniform vec2 uView; uniform float uT,uFlow,uS,uHero,uSide,uKick,uRise,uGlitch,uHead,uSpan,uWide,uAmp,uCopy,uMode,uCy,uPh,uBig;
   out vec3 vN,vP; out float vV,vU,vE;
   float hs(float n){return fract(sin(n*91.7)*4371.3);}
   // how far round its turns the ribbon is, u screens down the page: quick turns by the app, long lazy ones after
@@ -24,10 +24,23 @@
   vec3 C(float u){ float p=ph(u), late=smoothstep(uHero-.25,uHero+.35,u), asp=uView.x;
     float k=cos(p+.12); k=k*1.9/sqrt(1.+2.61*k*k); float open=op(u); float x=mix(mix(k*(asp<1.?.80:.86),(asp<1.?.90:.70)+(asp<1.?.13:.25)*cos(u*3.7+.2+.12*sin(uT*.23)),open), uSide*.66+cos(p)*.34, late)*asp*(1.+.05*sin(u*7.+uT*.4));
     float s=sin(p+.12); float z=mix(.34-1.30*s*s,-.55-.40*s,late)*min(1.,.45+asp*.45); z=mix(z,-.62,open);
-    float y=1.-2.*(u-uS); return vec3(x,y,z); }
-  void main(){ float u=uS-.42+a.x*uSpan, v=a.y; const float e=.006;
+    x+=(.045*sin(u*3.1-uT*.85)+.022*sin(u*6.3+uT*1.2))*min(asp,1.4); float y=1.-2.*(u-uS); return vec3(x,y,z); }
+  // phones: the ribbon lies on its side and travels across the screen like a sound wave
+  vec3 H(float s){ float X=s*2.5, g=.62+.38*cos(s*1.9);
+    float y=uCy+uBig*g*(.66*sin(X*1.30-uT*1.45+uPh)+.34*sin(X*2.45+uT*1.05+uPh*1.7));
+    return vec3(s*1.55*uView.x,y,.42*cos(X*1.30-uT*1.45+uPh*1.5)-.15); }
+  void across(){ float s=a.x*2.-1., v=a.y, X=s*2.5; vec3 c=H(s), t=normalize(H(s+.01)-H(s-.01));
+    float tw=1.05*sin(X*.95-uT*.85+uPh)+.35*sin(X*2.1+uT*.6+uPh)+uRise*3.*sin(X*2.);
+    vec3 r=normalize(cross(t,vec3(0.,.05,1.))), q=cross(r,t), N=normalize(cos(tw)*r+sin(tw)*q), n=cross(t,N);
+    float age=min(1.,abs(s)*1.5); vec4 h=texture(uH,vec2((uHead-age*(${HIST}.-3.)+.5)/${HIST}.,.5));
+    float wide=uWide*(1.+.22*sin(X*1.6+uPh-uT*.5)+.45*h.r+.2*uKick), rip=(sin(abs(X)*17.-uT*13.)*h.g*.05+sin(abs(X)*7.-uT*8.)*h.r*.085)*uAmp;
+    vec3 p=c+N*v*wide*.5+n*(rip-(v*v-.33)*.3*wide); p.x+=(hs(floor(X*16.)+floor(uT*22.))-.5)*uGlitch*.3;
+    float d=(cos(abs(X)*17.-uT*13.)*h.g*.85+cos(abs(X)*7.-uT*8.)*h.r*.6)*uAmp*.5;
+    vN=normalize(cross(normalize(t+n*d),normalize(N-n*v*1.2))); vP=p; vV=v; vU=X*.34+uPh-uT*.10; vE=h.r+h.g*.6;
+    float f=3.4, w=(f-p.z)/f; gl_Position=vec4(p.x/uView.x,p.y,-p.z*.2*w,w); }
+  void main(){ if(uMode>.5){ across(); return; } float u=uS-.42+a.x*uSpan, v=a.y; const float e=.006;
     vec3 c=C(u), t=normalize(C(u+e)-C(u-e)); 
-    float flat0=3.14159*floor((ph(uCopy+.3)+1.69)/3.14159+.5)+.42*sin(u*2.4+uFlow*.10); float tw=mix(ph(u)+1.69,flat0,op(u))+(sin(u*2.3+uFlow*.16)*.34+sin(u*5.1-uFlow*.11+1.)*.20)*(1.-.75*op(u))+uRise*3.*sin(u*4.);
+    float flat0=3.14159*floor((ph(uCopy+.3)+1.69)/3.14159+.5)+.42*sin(u*2.4+uFlow*.10); float tw=mix(ph(u)+1.69,flat0,op(u))+(sin(u*2.3+uFlow*.16)*.34+sin(u*5.1-uFlow*.11+1.)*.20)*(1.-.75*op(u))+.20*sin(u*2.6-uT*.9)+uRise*3.*sin(u*4.);
     vec3 r=normalize(cross(t,vec3(0.,.05,1.))), q=cross(r,t); vec3 N=normalize(cos(tw)*r+sin(tw)*q), n=cross(t,N);
     float age=clamp((a.x*uSpan-.42)/1.3,0.,1.); vec4 h=texture(uH,vec2((uHead-age*(${HIST}.-3.)+.5)/${HIST}.,.5));
     float wide=uWide*(1.+.24*sin(u*3.3+1.)+.34*h.r+.14*uKick);
@@ -61,7 +74,7 @@
     float edge=smoothstep(1.,1.-fwidth(vV)*1.6,abs(vV)); o=vec4(k*edge,edge); }`;
   const make = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
   let P, U = {};
-  const phone = () => innerWidth < 700;
+  const phone = () => innerWidth <= 760;
   const LONG = phone() ? 300 : 460, ACR = 14;
   function setup() {
     P = gl.createProgram(); gl.attachShader(P, make(gl.VERTEX_SHADER, VS)); gl.attachShader(P, make(gl.FRAGMENT_SHADER, FS)); gl.bindAttribLocation(P, 0, 'a'); gl.linkProgram(P);
@@ -82,7 +95,7 @@
   const fit = () => { cw = canvas.clientWidth || innerWidth; ch = canvas.clientHeight || innerHeight; const d = Math.min(devicePixelRatio || 1, phone() ? 1.75 : 1.5) * q; w = Math.max(2, Math.round(cw * d)); h = Math.max(2, Math.round(ch * d)); canvas.width = w; canvas.height = h; if (front) { front.width = w; front.height = h; } };
   fit(); let ft; addEventListener('resize', () => { clearTimeout(ft); ft = setTimeout(() => { if (canvas.clientWidth !== cw || Math.abs(canvas.clientHeight - ch) > 2) fit(); }, 160); });
 
-  const row = new Uint8Array(4), sm = [0, 0, 0]; let head = 0, hacc = 0, t = 0, flow = 0, last = 0, dim = 1, side = 0, sc = 0, shown = false;
+  const row = new Uint8Array(4), sm = [0, 0, 0]; let head = 0, hacc = 0, t = 0, flow = 0, last = 0, dim = 1, side = 0, sc = 0, shown = false, bare = false;
   function listen() {
     const s = SW.sound && SW.sound.spectrum && SW.sound.spectrum(24); let v = [0, 0, 0];
     if (s) { for (let i = 0; i < 24; i++) v[i < 7 ? 0 : i < 15 ? 1 : 2] += s[i]; v = [v[0] / 5, v[1] / 5, v[2] / 4]; }
@@ -103,6 +116,17 @@
     gl.viewport(0, 0, w, h); gl.uniform2f(u.uView, asp, 1); gl.uniform1f(u.uT, t % 6283); gl.uniform1f(u.uFlow, flow); gl.uniform1f(u.uS, sc * .62 - W.my * .008); gl.uniform1f(u.uHero, W.hero * .62); gl.uniform1f(u.uCopy, W.copy); gl.uniform1f(u.uSide, side + W.mx * .02);
     gl.uniform1f(u.uKick, W.kick); gl.uniform1f(u.uRise, W.rise); if (u.uGlitch) gl.uniform1f(u.uGlitch, W.glitch); gl.uniform1f(u.uHead, head); gl.uniform1f(u.uSpan, span); gl.uniform1f(u.uAmp, asp < 1 ? .7 : 1);
     gl.uniform3fv(u.uA, A); gl.uniform3fv(u.uB, B); gl.uniform3fv(u.uC, C); gl.uniform3fv(u.uG, G); gl.uniform1f(u.uDim, dim); gl.uniform1f(u.uFlash, W.flash);
+    // phones: only the waves that are on the screen are drawn, and nothing at all between them
+    if (phone()) {
+      const on = (W.bands || []).map(b => { const y = b.at(scrollY); return { y: 1 - 2 * y / ch, big: b.big, y0: y }; }).filter(b => b.y0 > -b.big * ch * .5 - 90 && b.y0 < ch + b.big * ch * .5 + 90);
+      if (shown && f2) { f2.clearRect(0, 0, w, h); shown = false; }
+      if (!on.length) { if (!bare) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); bare = true; } return; } bare = false;
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.uniform1f(u.uMode, 1); gl.uniform1f(u.uFront, 0); gl.uniform1f(u.uDim, 1); gl.uniform1f(u.uT, flow % 6283);
+      for (const b of on) for (const [ph, wd] of [[2.5, .15], [0, .24]]) { gl.clear(gl.DEPTH_BUFFER_BIT); gl.uniform1f(u.uCy, b.y); gl.uniform1f(u.uBig, b.big); gl.uniform1f(u.uPh, ph); gl.uniform1f(u.uWide, wd * Math.min(1.15, 844 / ch)); gl.drawElements(gl.TRIANGLES, LONG * ACR * 6, gl.UNSIGNED_SHORT, 0); }
+      return;
+    }
+    gl.uniform1f(u.uMode, 0);
     const wide = asp < 1 ? .26 : .40, count = LONG * ACR * 6;
     const go = () => { gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.uniform1f(u.uWide, wide); gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_SHORT, 0); };
     if (f2 && W.heroOn) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.uniform1f(u.uFront, 1); go(); f2.globalCompositeOperation = 'copy'; f2.drawImage(canvas, 0, 0); shown = true; }
@@ -114,6 +138,6 @@
   const off = () => { W.ok = false; document.documentElement.classList.remove('ribbon'); };
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); off(); });
   canvas.addEventListener('webglcontextrestored', () => { try { U = {}; setup(); fit(); W.ok = true; document.documentElement.classList.add('ribbon'); } catch (e) { off(); } });
-  if (reduce) { t = 4; flow = 4; const still = () => W.ok && draw(last + 16); still(); let r = 0; addEventListener('scroll', () => { if (!r) r = requestAnimationFrame(() => { r = 0; still(); }); }, { passive: true }); addEventListener('resize', () => setTimeout(still, 220)); }
+  if (reduce) { W.speed = .4; const loop = now => { requestAnimationFrame(loop); if (!document.hidden && W.ok) { W.kick = W.flash = W.glitch = 0; draw(now); } }; requestAnimationFrame(loop); }
   else { const loop = now => { requestAnimationFrame(loop); if (!document.hidden && W.ok) draw(now); }; requestAnimationFrame(loop); }
 })();

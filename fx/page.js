@@ -34,13 +34,20 @@
     vh = innerHeight; PARTS.forEach(p => { p.top = topOf(p.el); p.end = p.top + p.el.offsetHeight; });
     st = topOf(stage); sl = Math.max(1, stage.offsetHeight - vh); heroEnd = PARTS[0].end; rt = topOf(rack); rl = Math.max(1, rack.offsetHeight - vh);
     links.forEach(l => { l.x = l.el.offsetLeft; l.w = l.el.offsetWidth; const a = PARTS.find(p => p.id === l.ids[0]), b = PARTS.find(p => p.id === l.ids[l.ids.length - 1]); l.top = a.top; l.end = b.end; });
-    W.copy = (topOf($('.hero .copy')) + $('.hero .copy').offsetHeight) / vh; W.hero = Math.max(.6, heroEnd / vh - .75); onScroll();
+    W.copy = (topOf($('.hero .copy')) + $('.hero .copy').offsetHeight) / vh; W.hero = Math.max(.6, heroEnd / vh - .75); setBands(); onScroll();
+  }
+  // phones: where the waves sit. Up top, behind the app, through the play button, under the theme picker, and at the end
+  function setBands() {
+    if (innerWidth > 760) { W.bands = []; return; }
+    const mid = el => topOf(el) + el.offsetHeight / 2, fixed = (y, big) => ({ big, at: s => y - s }), app = $('.stage .hold'), ah = app.offsetHeight, pin = CSS.supports('animation-timeline:view()') && !reduce ? parseFloat(getComputedStyle(app).top) || 0 : null;
+    W.bands = [fixed(topOf($('.hero')) + 152, .12), { big: .34, at: s => (pin === null ? st - s : Math.min(Math.max(st - s, pin), st + stage.offsetHeight - ah - s)) + ah / 2 },
+      fixed(mid($('#play')), .13), fixed(topOf($('#wear')) + $('#wear').offsetHeight + 92, .14), fixed(topOf($('#final')) + $('#final').offsetHeight - 120, .16)];
   }
   let ly = scrollY, vel = 0, up = null, shut = false, at = -1;
   function onScroll() {
     const y = scrollY, mid = y + vh * .5; vel = Math.min(1, Math.abs(y - ly) / 260); ly = y; W.heroOn = y < heroEnd;
     let now = PARTS[0]; for (const p of PARTS) if (p.top <= mid) now = p;
-    if (now !== part) { part = now; S.scene(now.scene, .45); W.dim = now.dim * (now.id === 'hero' && innerWidth < 700 ? .8 : 1); W.side = now.side; const l = links.find(l => l.ids.includes(now.id)); if (l !== link) { link && link.el.classList.remove('on'); (link = l) && l.el.classList.add('on'); } }
+    if (now !== part) { part = now; S.scene(now.scene, .45); W.dim = now.dim; W.side = now.side; const l = links.find(l => l.ids.includes(now.id)); if (l !== link) { link && link.el.classList.remove('on'); (link = l) && l.el.classList.add('on'); } }
     if (link && link.w) ph.style.transform = `translateX(${(link.x + clamp((mid - link.top) / (link.end - link.top)) * link.w).toFixed(1)}px)`;   // the playhead crosses each part as you do
     const u = y > vh * .35; if (u !== up) dock.classList.toggle('up', up = u);
     if (reduce) return;

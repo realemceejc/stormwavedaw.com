@@ -257,6 +257,8 @@ h3{font-size:clamp(21px,1.7vw,25px);font-weight:650;letter-spacing:-.022em;line-
  .founder,.help{gap:44px}
 }
 @media (max-width:760px){
+ .hero{padding-top:252px}.hero .pill{display:none}.hero .copy{gap:22px}.stage{margin-top:120px}
+ .deckrow .play{order:-1;margin:52px 0 58px}.wear{margin-bottom:184px}.final{padding:110px 0 260px}
  .stage{--m:.36}.lay span{display:none}.hold{perspective:1000px}
  .stage.pin{height:210svh!important}
  .deckrow{grid-template-columns:minmax(0,1fr);gap:34px;justify-items:center}.padwrap{width:100%;margin:0;padding:0;-webkit-mask-image:none!important;mask-image:none!important}
