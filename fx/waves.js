@@ -12,3 +12,5 @@
   }
   let t; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(set, 120); }).observe(document.body); addEventListener('load', set); set();
 })();
+/* short silent films play only while they're on the screen */
+(() => { const v = document.querySelectorAll('video[data-loop]'); if (!v.length || matchMedia('(prefers-reduced-motion:reduce)').matches) { v.forEach(x => x.controls = true); return; } const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .2 }); v.forEach(x => io.observe(x)); })();

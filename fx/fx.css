@@ -280,3 +280,17 @@ h3{font-size:clamp(21px,1.7vw,25px);font-weight:650;letter-spacing:-.022em;line-
 
 @media (hover:none){.btn:hover,.mv:hover,.btn.cyan:hover,.btn.gold:hover{transform:none}}
 @media (prefers-reduced-motion:reduce){.w>i{opacity:1;transform:none}.rise{opacity:1;transform:none}.play::before{animation:none}}
+
+/* shorter: the rest of the studio in one tidy set, and less scrolling on phones */
+.bento.few{grid-template-columns:repeat(6,minmax(0,1fr))}
+.bento.few .tile{grid-column:span 2;min-height:250px}
+.bento.few .tile:nth-child(-n+2){grid-column:span 3}
+
+@media (max-width:980px){.bento.few{grid-template-columns:1fr 1fr}.bento.few .tile,.bento.few .tile:nth-child(-n+2){grid-column:span 1}.bento.few .tile:first-child{grid-column:1/-1}}
+@media (max-width:760px){
+ .sec,.try,.rack{padding:58px 0}.head,.head.center{margin-bottom:28px}
+ .steps{gap:26px}.step .shot{display:none}.step{padding-top:22px!important;border-top:1px solid var(--line)!important}
+ .bento.few{grid-template-columns:minmax(0,1fr);gap:0}.bento.few .tile{grid-column:auto!important;min-height:0!important;padding:22px 0;border-radius:0;background:none;box-shadow:none;border-top:1px solid var(--line)}.bento.few .tile img.bg{display:none}.bento.few .tile::after{display:none}
+ .pair{gap:46px}.pair .cap{margin-bottom:18px}.feat,.feat.flip{margin-top:54px}.feat:first-of-type{margin-top:0}
+ .next .sub{margin:58px 0 22px}.tracks{grid-template-columns:1fr 1fr!important;gap:10px!important}.trk{padding:14px!important;gap:12px!important}.trk .wave{display:none!important}.trk b{font-size:16.5px}.trk small{font-size:13px;margin-top:3px;display:block}
+}
