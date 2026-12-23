@@ -60,7 +60,7 @@
   void main(){
     if(uFront>.5&&vP.z<.0) discard;
     
-    vec3 N=normalize(vN); if(!gl_FrontFacing) N=-N;
+    vec3 N=normalize(vN);
     vec2 q=vec2(vU*5.2,vV*1.15); float a1=n2(q+vec2(uFlow*.12,-uFlow*.05)); vec2 qq=q*1.7+vec2(a1*2.6,-a1*1.9); float a2=n2(qq), a3=n2(qq*2.1+4.);
     N=normalize(N+vec3(a1-.5,a2-.5,a3-.5)*vec3(.85,.85,.35));
     vec3 V=normalize(vec3(0.,0.,3.4)-vP); float nv=abs(dot(N,V)); vec3 R=reflect(-V,N);

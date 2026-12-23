@@ -62,7 +62,7 @@ h3{font-size:clamp(21px,1.7vw,25px);font-weight:650;letter-spacing:-.022em;line-
 .glitch .lean{translate:8px 0}
 
 /* the app: always whole, always inside the screen */
-.stage{--sw:min(1240px,100vw - 2*var(--pad),(100svh - 214px)*1.6);margin-top:clamp(44px,7svh,84px);perspective:none}
+.stage{--sw:min(1240px,100vw - 2*var(--pad),(100svh - 214px)*1.6);margin-top:clamp(120px,17svh,190px);perspective:none}
 .hold{perspective:1800px}
 .lean,.screen{transform-style:preserve-3d}
 .screen{width:var(--sw);margin:0 auto;border-radius:clamp(8px,1.3vw,18px);transition:none;will-change:auto;transform:none}
@@ -72,16 +72,17 @@ h3{font-size:clamp(21px,1.7vw,25px);font-weight:650;letter-spacing:-.022em;line-
 .lay span{position:absolute;left:0;top:-40px;font:600 15px/1 var(--body);letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
 @supports (animation-timeline:view()) and (view-timeline:--a){
  @media (prefers-reduced-motion:no-preference){
-  .stage.pin{height:250svh;view-timeline:--st block}
-  .stage.pin .hold{position:sticky;top:calc(50svh - var(--sw)*.3125 + 6px)}
-  .stage.pin .screen{animation:lean linear both;animation-timeline:--st;animation-range:entry 0% contain 100%}
-  .stage.pin .screen>img{animation:gone linear both;animation-timeline:--st;animation-range:contain 6% contain 94%}
-  .stage.pin .lay{display:block;animation:apart linear both;animation-timeline:--st;animation-range:contain 6% contain 94%}
+  .stage.pin{--shut:50%;view-timeline:--st block}
+  .stage.pin .screen{animation:lean linear both;animation-timeline:--st;animation-range:cover 0% cover var(--shut)}
+  .stage.pin .screen>img{animation:gone linear both;animation-timeline:--st;animation-range:cover 0% cover var(--shut)}
+  .stage.pin .lay{display:block;animation:apart linear both;animation-timeline:--st;animation-range:cover 0% cover var(--shut)}
+  .stage.pin .lay span{animation:hush linear both;animation-timeline:--st;animation-range:cover 0% cover var(--shut)}
  }
 }
-@keyframes lean{0%{transform:rotateX(26deg) rotateY(-15deg) rotateZ(2deg) scale(.95)}40%,46%{transform:none}64%,78%{transform:translateY(8%) rotateX(33deg) rotateY(-17deg) rotateZ(3deg) scale(.69)}97%,100%{transform:none}}
-@keyframes gone{0%,3%{opacity:1}3.5%,96.5%{opacity:0}97%,100%{opacity:1}}
-@keyframes apart{0%{opacity:0;transform:none}2.5%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.45,0,.25,1)}40%,60%{opacity:1;transform:translate3d(calc(var(--dx)*var(--m,1)*1px),calc(var(--dy)*var(--m,1)*1px),calc(var(--dz)*var(--m,1)*1px));animation-timing-function:cubic-bezier(.6,0,.4,1)}97.5%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes hush{0%,44%{opacity:1}58%,100%{opacity:0}}
+@keyframes lean{0%,50%{transform:rotateX(33deg) rotateY(-17deg) rotateZ(3deg) scale(.8);animation-timing-function:cubic-bezier(.45,0,.3,1)}96%,100%{transform:none}}
+@keyframes gone{0%,96%{opacity:0}97%,100%{opacity:1}}
+@keyframes apart{0%,50%{opacity:1;transform:translate3d(calc(var(--dx)*var(--m,1)*1px),calc(var(--dy)*var(--m,1)*1px),calc(var(--dz)*var(--m,1)*1px));animation-timing-function:cubic-bezier(.5,0,.25,1)}97%{opacity:1;transform:none}100%{opacity:0;transform:none}}
 
 /* the beat: glass pads, lit from inside */
 .try{padding:clamp(70px,9vw,130px) 0 clamp(40px,6vw,90px)}
@@ -126,31 +127,30 @@ h3{font-size:clamp(21px,1.7vw,25px);font-weight:650;letter-spacing:-.022em;line-
 .film video{aspect-ratio:auto}
 .film .cap{display:none}
 
-/* the FORGE plug-ins, flown past */
-.rack{padding:clamp(84px,12vw,176px) 0}
-.rack .deck{display:grid;gap:44px}
-.rcard{display:block}
-.rcard .pic{--box:2.35;display:grid;place-items:center}
-.rcard .pic img{width:100%;height:auto;border-radius:clamp(9px,1.2vw,18px);background:#07080c;box-shadow:0 0 0 1px rgba(255,255,255,.17),0 50px 90px -40px #000}
+/* the FORGE plug-ins: swipe through them; the page itself never stops */
+.rack{padding:clamp(84px,12vw,176px) 0;overflow-x:clip}
+.rack .top-row{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.rack .head{margin-bottom:10px}
+.arrows{display:flex;gap:10px;padding-bottom:14px}
+.arrows button{width:54px;height:54px;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink);background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);transition:background-color .2s}
+.arrows button:hover{background:rgba(255,255,255,.18)}.arrows svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rack .deck{--cw:min(1000px,100vw - 2*var(--pad) - 8vw);display:flex;gap:clamp(18px,3vw,48px);width:100%;margin:0;padding:34px calc((100% - var(--cw))/2);overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rack .deck::-webkit-scrollbar{display:none}
+.rcard{flex:0 0 var(--cw);display:block;scroll-snap-align:center;scroll-snap-stop:always}
+.rcard .pic{--box:2.1;aspect-ratio:var(--box);display:grid;place-items:center}
+.rcard .pic img{width:min(100%,100%*var(--ar)/var(--box));height:auto;border-radius:clamp(9px,1.2vw,18px);background:#07080c;box-shadow:0 0 0 1px rgba(255,255,255,.17)}
 .rcard .say{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px clamp(18px,3vw,44px);align-items:baseline;padding:22px 4px 0}
 .rcard h3{font-size:clamp(24px,2.6vw,38px);font-weight:700;letter-spacing:-.035em;white-space:nowrap}
 .rcard p{color:var(--ink2);font-size:17px;line-height:1.45}
 .rcard .go{font:600 16px/1 var(--body);color:var(--ink);white-space:nowrap}
-@media (max-width:760px){.rcard .say{grid-template-columns:1fr;gap:8px;padding-top:18px}.rcard .go{margin-top:4px}}
-@supports (animation-timeline:view()) and (view-timeline:--a){
- @media (prefers-reduced-motion:no-preference) and (min-height:560px){
-  .rack{height:calc(var(--n)*56svh + 100svh);padding:0;view-timeline:--rk block}
-  .rack .hold{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(26px,5svh,58px);overflow:clip;padding-top:56px;perspective:none}
-  .rack .head{margin:0}
-  .rack .deck{--cw:min(1040px,100vw - 2*var(--pad),(100svh - 400px)*2.2);display:block;position:relative;height:calc(var(--cw)/2.35 + 96px);perspective:1700px;transform-style:preserve-3d}
-  .rcard{position:absolute;left:50%;top:0;width:var(--cw);margin-left:calc(var(--cw)/-2);animation:fly linear both;animation-timeline:--rk;animation-range:contain calc((var(--i) - 1.6)*100%/(var(--n) - 1)) contain calc((var(--i) + 1.6)*100%/(var(--n) - 1))}
-  .rcard .pic{aspect-ratio:var(--box)}.rcard .pic img{width:min(100%,100%*var(--ar)/var(--box))}
-  .rcard .say{animation:tell linear both;animation-timeline:--rk;animation-range:contain calc((var(--i) - 1.6)*100%/(var(--n) - 1)) contain calc((var(--i) + 1.6)*100%/(var(--n) - 1))}
- }
- @media (prefers-reduced-motion:no-preference) and (min-height:560px) and (max-width:760px){.rack .deck{--cw:min(100vw - 2*var(--pad),(100svh - 430px)*1.75);height:calc(var(--cw)/1.75 + 180px);perspective:1100px}.rcard .pic{--box:1.75}.rack .hold{gap:30px}}
-}
-@keyframes tell{0%,34%{opacity:0}43%,57%{opacity:1}66%,100%{opacity:0}}
-@keyframes fly{0%{transform:translate3d(118%,0,-640px) rotateY(-42deg);opacity:0}8%{opacity:0}19%{transform:translate3d(96%,0,-460px) rotateY(-44deg);opacity:.45}30%{transform:translate3d(66%,0,-480px) rotateY(-62deg);opacity:1;animation-timing-function:cubic-bezier(.3,.2,.2,1)}42%,58%{transform:none;opacity:1;animation-timing-function:cubic-bezier(.8,0,.7,.8)}70%{transform:translate3d(-66%,0,-480px) rotateY(62deg);opacity:1}81%{transform:translate3d(-96%,0,-460px) rotateY(44deg);opacity:.45}92%{opacity:0}100%{transform:translate3d(-118%,0,-640px) rotateY(42deg);opacity:0}}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:14px}.dots i{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.24);transition:width .3s,background-color .3s}.dots i.on{width:24px;background:var(--ink)}
+@media (max-width:760px){.rack .deck{--cw:calc(100vw - 2*var(--pad) - 13vw);gap:12px;padding-top:26px;padding-bottom:20px}.rcard .pic{--box:1.75;animation-name:swing-s!important}.rcard .say{grid-template-columns:1fr;gap:8px;padding-top:18px}.rcard .go{margin-top:4px}.arrows{display:none}}
+@supports (animation-timeline:view(inline)){@media (prefers-reduced-motion:no-preference){
+ .rcard .pic{animation:swing linear both;animation-timeline:view(inline)}.rcard .say{animation:tell linear both;animation-timeline:view(inline)}
+}}
+@keyframes swing{0%{transform:perspective(1300px) translateX(-12%) rotateY(-46deg) scale(.82);opacity:.35}44%,56%{transform:perspective(1300px);opacity:1}100%{transform:perspective(1300px) translateX(12%) rotateY(46deg) scale(.82);opacity:.35}}
+@keyframes swing-s{0%{transform:perspective(900px) translateX(-3%) rotateY(-24deg) scale(.9);opacity:.45}42%,58%{transform:perspective(900px);opacity:1}100%{transform:perspective(900px) translateX(3%) rotateY(24deg) scale(.9);opacity:.45}}
+@keyframes tell{0%,22%{opacity:0}42%,58%{opacity:1}78%,100%{opacity:0}}
 
 /* three steps, and everything in it */
 .steps{gap:clamp(28px,3.6vw,56px)}
@@ -260,7 +260,7 @@ h3{font-size:clamp(21px,1.7vw,25px);font-weight:650;letter-spacing:-.022em;line-
  .hero{padding-top:252px}.hero .pill{display:none}.hero .copy{gap:22px}.stage{margin-top:120px}
  .deckrow .play{order:-1;margin:52px 0 58px}.wear{margin-bottom:184px}.final{padding:110px 0 260px}
  .stage{--m:.36}.lay span{display:none}.hold{perspective:1000px}
- .stage.pin{height:210svh!important}
+ .stage.pin{--shut:66%}
  .deckrow{grid-template-columns:minmax(0,1fr);gap:34px;justify-items:center}.padwrap{width:100%;margin:0;padding:0;-webkit-mask-image:none!important;mask-image:none!important}
  .grid16{min-width:0;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}.grid16 .lab{grid-column:1/-1;position:static;background:none;padding:12px 0 1px}.grid16 .lab:first-child{padding-top:0}
  .rig .bar{gap:12px}.genres{width:100%;flex-wrap:nowrap;gap:7px}.genres button{flex:1 1 auto;padding:0 6px;font-size:14.5px;white-space:nowrap}.bpm{margin:0 auto 0 0}
@@ -275,8 +275,8 @@ h3{font-size:clamp(21px,1.7vw,25px);font-weight:650;letter-spacing:-.022em;line-
  .sw-top::before{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(5,5,7,.95)!important}
  .sw-foot{padding-bottom:96px}
 }
-@media (max-height:560px) and (min-width:560px){.hero h1{font-size:clamp(44px,15svh,80px)}.stage{--sw:min(100vw - 2*var(--pad),(100svh - 126px)*1.6);--m:.34}.stage.pin .hold{top:80px!important}.lay span{display:none}.dock .song,.dock .t,.dock .bars{display:none}.dock{left:auto;right:16px;padding:4px;transform:translateY(200%)}.dock.up{transform:none}.dock .tog{width:48px;height:48px;padding:0;justify-content:center}.spk{display:block}}
+@media (max-height:560px) and (min-width:560px){.hero h1{font-size:clamp(44px,15svh,80px)}.stage{--sw:min(100vw - 2*var(--pad),(100svh - 126px)*1.6);--m:.34}.lay span{display:none}.dock .song,.dock .t,.dock .bars{display:none}.dock{left:auto;right:16px;padding:4px;transform:translateY(200%)}.dock.up{transform:none}.dock .tog{width:48px;height:48px;padding:0;justify-content:center}.spk{display:block}}
 @media (max-width:1080px) and (min-width:761px){.stage{--m:.72}}@media (max-height:760px) and (min-width:1081px){.stage{--m:.8}}
-@media (max-height:640px) and (max-width:760px){.rack .eyebrow{display:none}.rack .hold{gap:20px!important}.rack h2{font-size:32px}}
+
 @media (hover:none){.btn:hover,.mv:hover,.btn.cyan:hover,.btn.gold:hover{transform:none}}
 @media (prefers-reduced-motion:reduce){.w>i{opacity:1;transform:none}.rise{opacity:1;transform:none}.play::before{animation:none}}

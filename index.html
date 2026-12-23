@@ -302,7 +302,7 @@ footer a{color:var(--ink2)}
 }
 </style>
 <link rel="stylesheet" href="/nav.css">
-<link rel="stylesheet" href="/fx/fx.css?v=4">
+<link rel="stylesheet" href="/fx/fx.css?v=5">
 <script src="/nav.js" defer></script>
 </head>
 <body>
@@ -381,8 +381,8 @@ footer a{color:var(--ink2)}
 </section>
 
 <section class="rack" id="rack" style="--n:8">
-  <div class="hold"><div class="wrap"><div class="head center"><span class="eyebrow">Included with STORMWAVE</span><h2>The FORGE plug-ins. All yours.</h2></div></div>
-    <div class="wrap deck"><a class="rcard" href="/plugins/forge-flip/" style="--i:0;--c:var(--pink)"><div class="pic" style="--ar:1.841"><img src="/assets/1910227229199055b9745a0f78461589.jpg" width="1445" height="785" alt="FORGE FLIP in STORMWAVE" loading="lazy" decoding="async"></div><div class="say"><h3>FORGE FLIP</h3><p>Drop in any sound you love. It lands on 16 pads, chopped, in your key, with new rhythms on tap.</p><span class="go">Take a look →</span></div></a>
+  <div class="wrap top-row"><div class="head"><span class="eyebrow">Included with STORMWAVE</span><h2>The FORGE plug-ins. All yours.</h2></div><div class="arrows"><button type="button" data-go="-1" aria-label="Previous plug-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" data-go="1" aria-label="Next plug-in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+    <div class="deck" id="deck" tabindex="0" aria-label="FORGE plug-ins"><a class="rcard" href="/plugins/forge-flip/" style="--i:0;--c:var(--pink)"><div class="pic" style="--ar:1.841"><img src="/assets/1910227229199055b9745a0f78461589.jpg" width="1445" height="785" alt="FORGE FLIP in STORMWAVE" loading="lazy" decoding="async"></div><div class="say"><h3>FORGE FLIP</h3><p>Drop in any sound you love. It lands on 16 pads, chopped, in your key, with new rhythms on tap.</p><span class="go">Take a look →</span></div></a>
 <a class="rcard" href="/plugins/forge-pitch/" style="--i:1;--c:var(--cyan)"><div class="pic" style="--ar:2.397"><img src="/assets/96988d4af601d65ca37794a26179be66.jpg" width="1184" height="494" alt="FORGE PITCH in STORMWAVE" loading="lazy" decoding="async"></div><div class="say"><h3>FORGE PITCH</h3><p>Tunes your voice to the song's key as you sing. From barely there to full robot.</p><span class="go">Take a look →</span></div></a>
 <a class="rcard" href="/plugins/forge-vox/" style="--i:2;--c:var(--violet)"><div class="pic" style="--ar:2.397"><img src="/assets/e749ed0d419272b1fd8979f772d970ed.jpg" width="1184" height="494" alt="FORGE VOX in STORMWAVE" loading="lazy" decoding="async"></div><div class="say"><h3>FORGE VOX</h3><p>Press Listen & set it up. It hears your voice and dials in the whole vocal chain.</p><span class="go">Take a look →</span></div></a>
 <a class="rcard" href="/plugins/forge-bass/" style="--i:3;--c:var(--gold)"><div class="pic" style="--ar:3.051"><img src="/assets/abcf880d48c1c7a9e6f63d15a517e741.jpg" width="1440" height="472" alt="FORGE BASS in STORMWAVE" loading="lazy" decoding="async"></div><div class="say"><h3>FORGE BASS</h3><p>Draw the dive of your 808 by hand. It lines up with your kick and follows your chords.</p><span class="go">Take a look →</span></div></a>
@@ -390,7 +390,7 @@ footer a{color:var(--ink2)}
 <a class="rcard" href="/plugins/forge-master/" style="--i:5;--c:var(--gold)"><div class="pic" style="--ar:2.397"><img src="/assets/c67b280799c5297fd6951bf22346ac24.jpg" width="1184" height="494" alt="FORGE MASTER in STORMWAVE" loading="lazy" decoding="async"></div><div class="say"><h3>FORGE MASTER</h3><p>One big dial to finish your song: louder, tighter, fuller, brighter.</p><span class="go">Take a look →</span></div></a>
 <a class="rcard" href="/plugins/forge-choir/" style="--i:6;--c:var(--violet)"><div class="pic" style="--ar:1.557"><img src="/assets/826fb741de78c1aeae940b1bfae2f96c.jpg" width="1510" height="970" alt="FORGE CHOIR in STORMWAVE" loading="lazy" decoding="async"></div><div class="say"><h3>FORGE CHOIR</h3><p>One voice in, a whole choir out. Drag the singers around the hall.</p><span class="go">Take a look →</span></div></a>
 <a class="rcard" href="/plugins/nova/" style="--i:7;--c:var(--cyan)"><div class="pic" style="--ar:2.549"><img src="/assets/4983e106e1aafd6367e60e48dda7aa13.jpg" width="1440" height="565" alt="NOVA in STORMWAVE" loading="lazy" decoding="async"></div><div class="say"><h3>NOVA</h3><p>Our flagship synth. Three wavetable oscillators, and macros you drag onto any knob.</p><span class="go">Take a look →</span></div></a></div>
-  </div>
+    <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 </section>
 
 <section class="sec" id="how">
@@ -538,8 +538,8 @@ footer a{color:var(--ink2)}
   </div>
 </footer>
 
-<script src="/fx/ribbon.js?v=4"></script>
-<script src="/fx/sound.js?v=4"></script>
+<script src="/fx/ribbon.js?v=5"></script>
+<script src="/fx/sound.js?v=5"></script>
 <script>
 (() => {
   const S = SW.sound, W = SW.world;
@@ -650,6 +650,6 @@ footer a{color:var(--ink2)}
   S.onKick = () => { W.kick = 1; if (!reduce && Math.random() < .16) W.bolt(.8); };
 })();
 </script>
-<script src="/fx/page.js?v=4"></script>
+<script src="/fx/page.js?v=5"></script>
 </body>
 </html>

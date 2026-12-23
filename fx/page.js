@@ -23,27 +23,27 @@
     ['next', { cut: 16000, drums: 1, pad: .45, arp: .6 }, .42, 1], ['themes', { cut: 9000, drums: .7, pad: .55, arp: .7 }, .85, 1], ['story', { cut: 3000, drums: 0, pad: .6, arp: .08 }, .3, -1],
     ['help', { cut: 1200, drums: .4, pad: .4, arp: .2 }, .3, 1], ['pricing', { cut: 19000, drums: 1, pad: .5, arp: .55 }, .5, 1], ['final', { cut: 19000, drums: 1, pad: .7, arp: .8 }, 1, 1],
   ].map(([id, scene, dim, side]) => ({ el: document.getElementById(id), id, scene, dim, side, top: 0, end: 0 })).filter(p => p.el);
-  const song = $('#song'), ph = $('.ph', song), dock = $('#dock'), stage = $('.stage'), rack = $('#rack'), cards = $$('.rcard').length;
+  const song = $('#song'), ph = $('.ph', song), dock = $('#dock'), stage = $('.stage');
   const links = $$('a', song).map(el => ({ el, ids: el.dataset.for.split(' '), x: 0, w: 0, top: 0, end: 0 })); let part = null, link = null;
   links.forEach(l => l.el.addEventListener('click', () => S.blip()));
 
   // Everything is measured once, here, and again only if the page changes shape. Scrolling never measures anything.
-  let vh = innerHeight, st = 0, sl = 1, rt = 0, rl = 1, heroEnd = 0;
+  let vh = innerHeight, st = 0, sl = 1, heroEnd = 0;
   const topOf = el => { let y = 0; for (; el; el = el.offsetParent) y += el.offsetTop; return y; };
   function measure() {
     vh = innerHeight; PARTS.forEach(p => { p.top = topOf(p.el); p.end = p.top + p.el.offsetHeight; });
-    st = topOf(stage); sl = Math.max(1, stage.offsetHeight - vh); heroEnd = PARTS[0].end; rt = topOf(rack); rl = Math.max(1, rack.offsetHeight - vh);
+    st = topOf(stage); sl = st - vh + (innerWidth > 760 ? .5 : .66) * (vh + stage.offsetHeight); heroEnd = PARTS[0].end;
     links.forEach(l => { l.x = l.el.offsetLeft; l.w = l.el.offsetWidth; const a = PARTS.find(p => p.id === l.ids[0]), b = PARTS.find(p => p.id === l.ids[l.ids.length - 1]); l.top = a.top; l.end = b.end; });
     W.copy = (topOf($('.hero .copy')) + $('.hero .copy').offsetHeight) / vh; W.hero = Math.max(.6, heroEnd / vh - .75); setBands(); onScroll();
   }
   // phones: where the waves sit. Up top, behind the app, through the play button, under the theme picker, and at the end
   function setBands() {
     if (innerWidth > 760) { W.bands = []; return; }
-    const mid = el => topOf(el) + el.offsetHeight / 2, fixed = (y, big) => ({ big, at: s => y - s }), app = $('.stage .hold'), ah = app.offsetHeight, pin = CSS.supports('animation-timeline:view()') && !reduce ? parseFloat(getComputedStyle(app).top) || 0 : null;
-    W.bands = [fixed(topOf($('.hero')) + 152, .12), { big: .34, at: s => (pin === null ? st - s : Math.min(Math.max(st - s, pin), st + stage.offsetHeight - ah - s)) + ah / 2 },
+    const mid = el => topOf(el) + el.offsetHeight / 2, fixed = (y, big) => ({ big, at: s => y - s });
+    W.bands = [fixed(topOf($('.hero')) + 152, .12), fixed(mid(stage), .34),
       fixed(mid($('#play')), .13), fixed(topOf($('#wear')) + $('#wear').offsetHeight + 92, .14), fixed(topOf($('#final')) + $('#final').offsetHeight - 120, .16)];
   }
-  let ly = scrollY, vel = 0, up = null, shut = false, at = -1;
+  let ly = scrollY, vel = 0, up = null, shut = false;
   function onScroll() {
     const y = scrollY, mid = y + vh * .5; vel = Math.min(1, Math.abs(y - ly) / 260); ly = y; W.heroOn = y < heroEnd;
     let now = PARTS[0]; for (const p of PARTS) if (p.top <= mid) now = p;
@@ -51,12 +51,18 @@
     if (link && link.w) ph.style.transform = `translateX(${(link.x + clamp((mid - link.top) / (link.end - link.top)) * link.w).toFixed(1)}px)`;   // the playhead crosses each part as you do
     const u = y > vh * .35; if (u !== up) dock.classList.toggle('up', up = u);
     if (reduce) return;
-    const p = (y - st) / sl; if (p > .93 && !shut) { shut = true; if (p < 1.05) { W.bolt(1); W.kick = 1; S.zap(); } } else if (p < .7) shut = false;   // the app snaps shut
-    const c = Math.round(clamp((y - rt) / rl, -.2, 1.2) * (cards - 1)); if (c !== at) { if (at >= 0 && c >= 0 && c < cards) { S.blip(c + 2); W.kick = Math.max(W.kick, .45); } at = c; }
+    const p = y - sl; if (p > -8 && !shut) { shut = true; if (p < vh * .3) { W.bolt(1); W.kick = 1; S.zap(); } } else if (p < -vh * .2) shut = false;   // the app snaps shut
   }
   addEventListener('scroll', onScroll, { passive: true }); let mt; new ResizeObserver(() => { clearTimeout(mt); mt = setTimeout(measure, 120); }).observe(document.body); addEventListener('resize', () => { clearTimeout(mt); mt = setTimeout(measure, 120); }); addEventListener('load', measure); measure();
   if (fine && !reduce) { const lean = $('#lean'); let on = 0; addEventListener('pointermove', e => { W.mx = e.clientX / innerWidth * 2 - 1; W.my = e.clientY / vh * 2 - 1; if (W.heroOn && !on) on = requestAnimationFrame(() => { on = 0; lean.style.transform = `rotateX(${(-W.my * 2.4).toFixed(2)}deg) rotateY(${(W.mx * 3.4).toFixed(2)}deg)`; }); }, { passive: true }); }
   if (!reduce) setInterval(() => { vel *= .8; if (!W.rise && W.speed >= 1) W.speed = 1 + vel * 1.6; }, 60);
+
+  // ---- the plug-ins: swipe, trackpad, arrows or keys ----
+  const deck = $('#deck'), dots = $$('#dots i'); let at = -1, step = 1;
+  const card = () => { step = $$('.rcard', deck)[1].offsetLeft - $$('.rcard', deck)[0].offsetLeft; onDeck(); };
+  function onDeck() { const c = Math.round(clamp(deck.scrollLeft / step, 0, dots.length - 1)); if (c === at) return; if (at >= 0) { dots[at].classList.remove('on'); S.blip(c + 2); W.kick = Math.max(W.kick, .45); } dots[at = c].classList.add('on'); }
+  deck.addEventListener('scroll', onDeck, { passive: true }); addEventListener('resize', card); card();
+  $$('.arrows button').forEach(b => b.addEventListener('click', () => deck.scrollBy({ left: b.dataset.go * step, behavior: reduce ? 'auto' : 'smooth' })));
 
   // ---- sound on, sound off ----
   const togs = $$('[data-sound]'), bars = $$('.bars').map(b => $$('i', b));
