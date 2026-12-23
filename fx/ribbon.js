@@ -24,7 +24,7 @@
   vec3 C(float u){ float p=ph(u), late=smoothstep(uHero-.25,uHero+.35,u), asp=uView.x;
     float k=cos(p+.12); k=k*1.9/sqrt(1.+2.61*k*k); float open=op(u); float x=mix(mix(k*(asp<1.?.80:.86),(asp<1.?.90:.70)+(asp<1.?.13:.25)*cos(u*3.7+.2+.12*sin(uT*.23)),open), uSide*.66+cos(p)*.34, late)*asp*(1.+.05*sin(u*7.+uT*.4));
     float s=sin(p+.12); float z=mix(.34-1.30*s*s,-.55-.40*s,late)*min(1.,.45+asp*.45); z=mix(z,-.62,open);
-    x+=(.045*sin(u*3.1-uT*.85)+.022*sin(u*6.3+uT*1.2))*min(asp,1.4); float y=1.-2.*(u-uS); return vec3(x,y,z); }
+    x+=(.085*sin(u*3.1-uT*1.05)+.036*sin(u*6.3+uT*1.4))*min(asp,1.4); float y=1.-2.*(u-uS); return vec3(x,y,z); }
   // phones: the ribbon lies on its side and travels across the screen like a sound wave
   vec3 H(float s){ float X=s*2.5, g=.62+.38*cos(s*1.9);
     float y=uCy+uBig*g*(.66*sin(X*1.30-uT*1.45+uPh)+.34*sin(X*2.45+uT*1.05+uPh*1.7));
@@ -40,7 +40,7 @@
     float f=3.4, w=(f-p.z)/f; gl_Position=vec4(p.x/uView.x,p.y,-p.z*.2*w,w); }
   void main(){ if(uMode>.5){ across(); return; } float u=uS-.42+a.x*uSpan, v=a.y; const float e=.006;
     vec3 c=C(u), t=normalize(C(u+e)-C(u-e)); 
-    float flat0=3.14159*floor((ph(uCopy+.3)+1.69)/3.14159+.5)+.42*sin(u*2.4+uFlow*.10); float tw=mix(ph(u)+1.69,flat0,op(u))+(sin(u*2.3+uFlow*.16)*.34+sin(u*5.1-uFlow*.11+1.)*.20)*(1.-.75*op(u))+.20*sin(u*2.6-uT*.9)+uRise*3.*sin(u*4.);
+    float flat0=3.14159*floor((ph(uCopy+.3)+1.69)/3.14159+.5)+.42*sin(u*2.4+uFlow*.10); float tw=mix(ph(u)+1.69,flat0,op(u))+(sin(u*2.3+uFlow*.16)*.34+sin(u*5.1-uFlow*.11+1.)*.20)*(1.-.75*op(u))+.36*sin(u*2.6-uT*1.05)+uRise*3.*sin(u*4.);
     vec3 r=normalize(cross(t,vec3(0.,.05,1.))), q=cross(r,t); vec3 N=normalize(cos(tw)*r+sin(tw)*q), n=cross(t,N);
     float age=clamp((a.x*uSpan-.42)/1.3,0.,1.); vec4 h=texture(uH,vec2((uHead-age*(${HIST}.-3.)+.5)/${HIST}.,.5));
     float wide=uWide*(1.+.24*sin(u*3.3+1.)+.34*h.r+.14*uKick);
@@ -113,7 +113,7 @@
     const e = Math.min(1, dt * 3.2); dim += (W.dim - dim) * e; side += (W.side - side) * Math.min(1, dt * 1.9); for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) W.colours[i][j] += (target[i][j] - W.colours[i][j]) * e;
     sc = scrollY / ch;
     const asp = w / h, span = 1.95, [A, B, C, G] = W.colours, u = U;
-    gl.viewport(0, 0, w, h); gl.uniform2f(u.uView, asp, 1); gl.uniform1f(u.uT, t % 6283); gl.uniform1f(u.uFlow, flow); gl.uniform1f(u.uS, sc * .62 - W.my * .008); gl.uniform1f(u.uHero, W.hero * .62); gl.uniform1f(u.uCopy, W.copy); gl.uniform1f(u.uSide, side + W.mx * .02);
+    gl.viewport(0, 0, w, h); gl.uniform2f(u.uView, asp, 1); gl.uniform1f(u.uT, (reduce ? flow : t) % 6283); gl.uniform1f(u.uFlow, flow); gl.uniform1f(u.uS, sc * .62 - W.my * .008); gl.uniform1f(u.uHero, W.hero * .62); gl.uniform1f(u.uCopy, W.copy); gl.uniform1f(u.uSide, side + W.mx * .02);
     gl.uniform1f(u.uKick, W.kick); gl.uniform1f(u.uRise, W.rise); if (u.uGlitch) gl.uniform1f(u.uGlitch, W.glitch); gl.uniform1f(u.uHead, head); gl.uniform1f(u.uSpan, span); gl.uniform1f(u.uAmp, asp < 1 ? .7 : 1);
     gl.uniform3fv(u.uA, A); gl.uniform3fv(u.uB, B); gl.uniform3fv(u.uC, C); gl.uniform3fv(u.uG, G); gl.uniform1f(u.uDim, dim); gl.uniform1f(u.uFlash, W.flash);
     // phones: only the waves that are on the screen are drawn, and nothing at all between them
