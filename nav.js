@@ -31,9 +31,17 @@
     });
     box.addEventListener('close',function(){ if(last) last.focus({preventScroll:true}); });
   }
-  document.querySelectorAll('.hero .ctas,.page-hero .ctas,.final .ctas,.price.alt').forEach(function(c){
+  document.querySelectorAll('.hero .ctas,.page-hero .ctas,.final .ctas,.price.trial').forEach(function(c){
     var b=document.createElement('button'); b.type='button'; b.className='btn ghost sw-tomac'; b.textContent='Send it to my Mac';
     b.addEventListener('click',function(){ last=b; if(!box) build(); box.showModal(); });
     var first=c.querySelector('.btn'); first?first.parentNode.insertBefore(b,first.nextSibling):c.appendChild(b);
   });
+})();
+/* The Christmas Special ends at midnight on Sunday 3 January 2027 in Perth (16:00 that day, UTC). From then every page
+   shows the full price by itself: data-after is the new wording, data-after-href the new link, data-sale goes. */
+(function(){
+  if(Date.now()<Date.UTC(2027,0,3,16)) return;
+  document.querySelectorAll('[data-after]').forEach(function(e){e.textContent=e.dataset.after});
+  document.querySelectorAll('[data-after-href]').forEach(function(e){e.href=e.dataset.afterHref});
+  document.querySelectorAll('[data-sale]').forEach(function(e){e.remove()});
 })();

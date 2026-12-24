@@ -226,6 +226,8 @@ h3{font-size:clamp(21px,1.7vw,25px);font-weight:650;letter-spacing:-.022em;line-
 .tier p,.tier ul{font-size:16.5px}.tier.found p,.tier.found ul{color:#44454d}.tier.found small{color:#6b6c74}
 .tier:not(.found) ul{margin-top:6px}.tier li::before,.tier.found li::before{color:currentColor}
 .tier.found .btn{background:#08080B!important;color:#fff!important}
+.tier ul,.tier:not(.found) ul{margin-top:6px}.tier .btn{margin-top:auto}
+.tier:not(.found) .seats i{background:rgba(255,255,255,.34);box-shadow:none}.tier:not(.found) .seats i.taken{background:rgba(255,255,255,.1)}.tier:not(.found) .seatline{color:var(--ink)}
 .badge{background:#08080B;color:#fff;font:600 13px/1 var(--body);letter-spacing:0;text-transform:none}
 .seats i{background:rgba(8,8,11,.12);border:0;border-radius:50%}.seats i.taken{background:#08080B;box-shadow:none}.seatline{font:600 15px/1.3 var(--body);color:#08080B}
 .card,.card.trial{border:0;background:#0B0C11;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);border-radius:26px;padding:28px 34px}.card.trial h3{color:inherit}.card p{font-size:16.5px}
