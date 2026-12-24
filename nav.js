@@ -1,6 +1,7 @@
 (function(){
   var top=document.getElementById('top'); if(!top) return;
-  var solid=function(){top.classList.toggle('solid',scrollY>10)}; solid(); addEventListener('scroll',solid,{passive:true});
+  var sale=document.querySelector('.sw-sale'), tall=sale&&Date.now()<Date.UTC(2027,0,10,16)?sale.offsetHeight:0;   // (the sale line above: the bar sits under it, then follows it up)
+  var solid=function(){top.classList.toggle('solid',scrollY>10); if(sale) top.style.top=Math.max(0,tall-scrollY)+'px'}; solid(); addEventListener('scroll',solid,{passive:true});
   var burger=top.querySelector('.sw-burger');
   function shut(){top.classList.remove('open');document.documentElement.classList.remove('sw-lock');burger.setAttribute('aria-expanded','false')}
   burger.addEventListener('click',function(){var o=top.classList.toggle('open');document.documentElement.classList.toggle('sw-lock',o);burger.setAttribute('aria-expanded',o)});
@@ -37,10 +38,10 @@
     var first=c.querySelector('.btn'); first?first.parentNode.insertBefore(b,first.nextSibling):c.appendChild(b);
   });
 })();
-/* The Christmas Special ends at midnight on Sunday 3 January 2027 in Perth (16:00 that day, UTC). From then every page
+/* The Christmas Special ends at midnight on Sunday 10 January 2027 in Perth (16:00 that day, UTC). From then every page
    shows the full price by itself: data-after is the new wording, data-after-href the new link, data-sale goes. */
 (function(){
-  if(Date.now()<Date.UTC(2027,0,3,16)) return;
+  if(Date.now()<Date.UTC(2027,0,10,16)) return;
   document.querySelectorAll('[data-after]').forEach(function(e){e.textContent=e.dataset.after});
   document.querySelectorAll('[data-after-href]').forEach(function(e){e.href=e.dataset.afterHref});
   document.querySelectorAll('[data-sale]').forEach(function(e){e.remove()});
