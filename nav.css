@@ -73,7 +73,8 @@
 .sw-send :focus-visible{outline:3px solid #22E3FF;outline-offset:2px}
 .price.alt .sw-tomac{margin:14px 0 0 0}
 /* the sale, a line at the very top of every page: it scrolls away, and the bar follows it up */
-.sw-sale{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;gap:.55em;height:42px;padding:0 12px;background:#F7F6F3;color:#08080B;font:500 15px/1 'Inter Tight',system-ui,sans-serif;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+/* (a hair see-through on purpose: under a solid strip, browsers without a graphics card cut the ribbon short by as much at the bottom) */
+.sw-sale{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;gap:.55em;height:42px;padding:0 12px;background:rgba(247,246,243,.996);color:#08080B;font:500 15px/1 'Inter Tight',system-ui,sans-serif;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
 .sw-sale b{font-weight:700}.sw-sale .off{margin-left:.35em;padding:6px 10px;border-radius:99px;background:#08080B;color:#fff;font-size:13px}
 .sw-sale~.sw-top{top:42px}.sw-sale~.sw-top.open{top:0!important}.sw-sale~.sw-top.open::before{background:#050507!important}
 .sw-sale:focus-visible{outline:3px solid #22E3FF;outline-offset:-3px}
