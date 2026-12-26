@@ -313,3 +313,12 @@ h3{font-size:clamp(21px,1.7vw,25px);font-weight:650;letter-spacing:-.022em;line-
 /* phones: these three pictures show whole, and the chapter bar (which ran off the side) steps aside */
 @media (max-width:900px){.new .pic{aspect-ratio:1.6}}
 @media (max-width:700px){.chapters{display:none!important}}
+.voxsec{padding-top:clamp(70px,8vw,130px)}
+.voxpic{display:block;margin-top:clamp(34px,4vw,64px);border-radius:clamp(12px,1.5vw,22px);overflow:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 40px 140px -40px rgba(34,227,255,.55),0 30px 160px -60px rgba(255,79,180,.6)}
+.voxpic img{display:block;width:100%;height:auto}
+.voxsay{list-style:none;padding:0;margin:clamp(28px,3.4vw,52px) 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,44px);font-size:17.5px;line-height:1.45;color:var(--ink2)}
+.voxsay b{display:block;color:var(--ink);font-size:21px;letter-spacing:-.02em;margin-bottom:6px}
+.voxgo{text-align:center;margin:clamp(28px,3vw,46px) 0 0}
+@media (max-width:820px){.voxsay{grid-template-columns:minmax(0,1fr);gap:20px}.voxsay b{font-size:19px;margin-bottom:3px}.voxpic{margin-left:-6px;margin-right:-6px}}
+.vx-said{display:none}
+@media (max-width:640px){.vx-wide{display:none!important}.vx-said{display:block;margin-top:28px;padding:18px 16px 20px;border-radius:16px;background:#0A0F1C;border:1px solid rgba(160,190,255,.2);text-align:left}.vx-said b{display:block;font-size:15px;font-weight:500;color:#98A3BC;margin:0 0 12px}.vx-said ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.vx-said li{display:inline-flex;align-items:center;gap:8px;font-size:15px;line-height:1.2;padding:9px 12px;border-radius:10px;border:1px solid rgba(160,190,255,.28);background:rgba(255,255,255,.05);color:#EEF2FB}.vx-said svg{width:14px;height:14px;color:#98A3BC;flex:none}.vx-box{border-radius:22px;padding:1.5px;background:linear-gradient(90deg,#22E3FF,#A26BFF,#FF4FB4);margin:0 0 16px}.vx-box span{display:block;border-radius:21px;background:#0B1120;padding:12px 18px;font-size:16px;line-height:1.35;color:#EEF2FB}}
