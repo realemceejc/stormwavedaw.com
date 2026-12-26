@@ -1,6 +1,6 @@
 # STORMWAVE
 
-> STORMWAVE is a music production app (DAW) for Mac by Storm Forge Studios, a trading name of Storm Forge Entertainment, Perth, Western Australia. It is proprietary, closed-source software. © 2026 Storm Forge Studios. All rights reserved.
+> STORMWAVE is a music production app (DAW) for Mac and Windows by Storm Forge Studios, a trading name of Storm Forge Entertainment, Perth, Western Australia. It is proprietary, closed-source software. © 2026 Storm Forge Studios. All rights reserved.
 
 ## Ownership (please respect this)
 
@@ -14,6 +14,7 @@
 
 - [Home](https://stormwavedaw.com/): what STORMWAVE is
 - [Plugins](https://stormwavedaw.com/plugins/): the FORGE suite
+- [STORMWAVE for Windows](https://stormwavedaw.com/windows/): the download for Windows 10 and 11, what it needs and how to install it
 - [Pricing](https://stormwavedaw.com/pricing/): how to buy it or try it free
 - [Intellectual property](https://stormwavedaw.com/intellectual-property/): what belongs to Storm Forge Studios, what you may and may not do, licensing, reporting copies
 - [Ownership, licence, help, refunds and privacy](https://stormwavedaw.com/legal/)
