@@ -168,3 +168,15 @@
   if (Date.now() >= Date.UTC(2027, 0, 10, 16)) { $$('[data-after]').forEach(e => e.textContent = e.dataset.after); $$('[data-after-href]').forEach(e => e.href = e.dataset.afterHref); $$('[data-sale]').forEach(e => e.remove()); }
 
 })();
+
+// Phone art direction: a readable framed detail or the entire workspace, never stretched.
+(() => {
+  const buttons = [...document.querySelectorAll('[data-signal-view]')], source = document.getElementById('signal-mobile-preview'), stage = document.querySelector('.signal-home .stage');
+  if (!source || !stage) return;
+  buttons.forEach(b => b.addEventListener('click', () => {
+    const whole = b.dataset.signalView === 'whole'; stage.classList.toggle('signal-whole', whole);
+    source.srcset = whole ? 'nw/img/studio-m.webp' : 'nw/img/studio-phone.webp';
+    source.width = whole ? 1440 : 1200; source.height = whole ? 864 : 967;
+    buttons.forEach(x => x.setAttribute('aria-pressed', String(x===b)));
+  }));
+})();
