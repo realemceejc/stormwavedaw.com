@@ -128,3 +128,132 @@
 }
 html[data-signal-motion-off] .cinematic-home .signal-field{animation:none!important;transform:none!important;opacity:.85}
 @media(prefers-reduced-motion:reduce){.cinematic-home .signal-field{animation:none!important;transform:none!important;opacity:.85}}
+
+/* Full cinematic system: product pages, editorial features and practical utility pages
+   share the audio-shaped motif, yet retain their own structure and purpose. */
+body.cinematic-inner{--cine-black:#060a13;--cine-ice:#c3f3ff;--cine-edge:#6e9bc47d;--cine-accent:color-mix(in srgb,var(--c,#55e6ff) 70%,#d4f8ff);--ink:#f8fbff;--ink2:#d5e5fb;--ink3:#b2c7e1;background:linear-gradient(180deg,#11192e,#070c17 45rem,#0d1524)!important}
+.cinematic-inner .sw-top::before{background:#080b17f5!important;box-shadow:none}
+.cinematic-inner .sw-sale{background:#162841;color:#e4f5ff}
+.cinematic-inner .sw-foot{background:linear-gradient(135deg,#101a2b,#080c16)!important;border-top:1px solid #5e9eba7d}
+.cinematic-inner .sw-nav>a,.cinematic-inner .sw-dd>button{color:#d1e5ff;font-weight:650}
+.cinematic-inner .sw-menu{background:#111d31!important;border-color:#789bbd96}
+.cinematic-inner .sw-menu a span{color:#bdcee9}
+.cinematic-inner .page-hero,.cinematic-inner.cinematic-release .hero{background:radial-gradient(ellipse at 8% 0,#264c7460,transparent 53%),radial-gradient(ellipse at 97% 17%,#723a9270,transparent 55%),#0b1122!important;isolation:isolate}
+.cinematic-inner .page-hero .waves{inset:0 auto auto 0;height:100%;width:100%;background:url('/nw/img/cinematic-ribbon.svg') center top/100% auto no-repeat;mask-image:linear-gradient(#000 0%,#000 65%,transparent);opacity:.68;animation:none;z-index:-2}
+.cinematic-inner .page-hero .signal-aurora{opacity:.15}
+.cinematic-inner .page-hero>.wrap::before{background:radial-gradient(ellipse at 63% 65%,#2d56872b,transparent 60%);inset:0 -5%;z-index:-1}
+.cinematic-inner .page-hero:not(.big) h1{font-stretch:100%;font-weight:880!important;letter-spacing:-.055em!important;line-height:1.01!important}
+.cinematic-inner:not(.cinematic-forge) .page-hero h1 em{color:var(--cine-accent)!important;-webkit-text-fill-color:var(--cine-accent)!important;background:none!important;text-shadow:0 0 20px #79d4ff33!important}
+.cinematic-inner .eyebrow,.cinematic-inner .feature .eyebrow{color:var(--cine-ice)!important;letter-spacing:.14em!important;font-weight:750!important}
+.cinematic-inner .page-hero .lede{color:#e0ecff!important;line-height:1.5}
+.cinematic-inner .page-hero .ctas{gap:12px!important}
+.cinematic-inner .page-hero .ctas .btn{font-size:clamp(.86rem,1.13vw,1rem);min-height:50px}
+.cinematic-inner .page-hero .shot,.cinematic-inner .hero .shot{background:#07111e!important;overflow:hidden;border:1px solid #8ec5ff91!important;box-shadow:0 22px 60px #0009,0 0 48px -8px color-mix(in srgb,var(--c,#54d9ff) 46%,#4575bd),0 0 0 5px #3a5b7c45!important;border-radius:12px!important;isolation:isolate}
+.cinematic-inner .page-hero .stage,.cinematic-inner .page-hero>.wrap>.shot,.cinematic-inner.cinematic-release .hero .stage{position:relative;isolation:isolate}
+.cinematic-inner .page-hero .stage::before,.cinematic-inner .page-hero>.wrap>.shot::before,.cinematic-inner.cinematic-release .hero .stage::before{content:"";position:absolute;pointer-events:none;inset:-9px -9px 6px;border:1px solid #9dc8ef50;border-radius:18px;background:linear-gradient(145deg,#78a3ff14,#05091b44);z-index:-1}
+.cinematic-inner .page-hero .stage .shot img,.cinematic-inner .page-hero>.wrap>.shot img{display:block;width:100%;height:auto;object-fit:contain}
+.cinematic-inner .page-hero .waveslot{height:8px}
+.cinematic-inner .feature,.cinematic-inner .plug{position:relative;isolation:isolate}
+.cinematic-inner .feature::before,.cinematic-inner .plug::before{content:"";position:absolute;inset:0 0 auto;height:2px;pointer-events:none;background:linear-gradient(90deg,transparent,#6fd9f9ae 18%,#9076e49c 72%,transparent)}
+.cinematic-inner .feature:nth-of-type(even)::after,.cinematic-inner .plug:nth-of-type(even)::after{background:radial-gradient(ellipse at 94% 45%,#5c399330,transparent 64%)}
+.cinematic-inner .feature .head h2,.cinematic-inner .plug h3,.cinematic-inner .sum h2,.cinematic-inner .final h2{font-weight:850!important;line-height:1.04!important;letter-spacing:-.045em!important}
+.cinematic-inner .feature .head h2 em,.cinematic-inner .plug h3 em,.cinematic-inner .final h2 em{color:var(--cine-accent)!important;text-shadow:0 0 20px #79d4ff26!important}
+.cinematic-inner .feature .shot,.cinematic-inner .plug .shot,.cinematic-inner .gallery figure{border-radius:10px!important;border-color:#719fc68a!important;background:#080f1b!important;box-shadow:0 15px 42px -20px #0009,0 0 30px -18px #539bdf9e!important}
+.cinematic-inner .feature .shot img,.cinematic-inner .plug .shot img,.cinematic-inner .gallery img{display:block;width:100%;object-fit:contain}
+.cinematic-inner .card,.cinematic-inner .fact,.cinematic-inner .stat,.cinematic-inner .tbf,.cinematic-inner .rec{background:linear-gradient(145deg,#1b2b43,#0f1829 80%)!important;border-color:#7096c05e!important;border-radius:10px!important;box-shadow:inset 0 1px 0 #b9d9ff1f,0 7px 15px #0005!important}
+.cinematic-inner .final{background:radial-gradient(ellipse at 85% 70%,#7945964d,transparent 65%),radial-gradient(ellipse at 5% 0,#27577775,transparent 60%),#101d33!important;border-top:1px solid #85b1db7d}
+.cinematic-inner .final .wrap{position:relative}
+.cinematic-inner .final .ctas{gap:12px}
+.cinematic-inner .chapters{background:#142239!important;border-color:#7294c14f}
+.cinematic-inner .chapters a{font-weight:650}
+.cinematic-inner .chapters a.on{background:#aff3ff!important;color:#081a2c!important}
+.cinematic-inner .tabsrow .btn.ghost{font-weight:700}
+/* Named plug-in pages use their original image as the centerpiece, not a second wordmark. */
+.cinematic-product .page-hero>.wrap{text-align:center;max-width:1320px}
+.cinematic-product .page-hero h1{font-size:clamp(2.5rem,6.5vw,6.7rem)!important}
+.cinematic-product .page-hero h1 em{font-size:.62em;line-height:1.08;display:inline-block;margin-top:.13em}
+.cinematic-product .page-hero .lede{margin:15px auto 0;max-width:57em;text-align:center}
+.cinematic-product .page-hero .ctas{justify-content:center;margin-top:15px}
+.cinematic-product .page-hero>.wrap>.shot{max-width:min(1120px,100%);margin:25px auto 0!important}
+/* Feature pages are editorial: differentiated title/content; visual stage spans both. */
+.cinematic-feature .page-hero h1,.cinematic-download .page-hero h1{font-size:clamp(2.55rem,5.4vw,5.8rem)!important}
+.cinematic-feature .page-hero h1 em,.cinematic-download .page-hero h1 em{font-size:.92em}
+.cinematic-feature .page-hero>.wrap>.stage,.cinematic-download .page-hero>.wrap>.stage{width:min(1220px,100%);margin:26px auto 0!important}
+/* Pricing should communicate value straight away rather than become a huge theatre piece. */
+.cinematic-commerce .page-hero{padding-bottom:12px!important}
+.cinematic-commerce .page-hero .wrap{max-width:1200px}
+.cinematic-commerce .page-hero h1{font-size:clamp(2.75rem,5.2vw,5.5rem)!important}
+.cinematic-commerce .page-hero .lede{margin:12px 0!important}
+.cinematic-commerce .price-grid{margin-top:0!important}
+.cinematic-commerce .price:not(.alt){background:linear-gradient(150deg,#dbf9ff,#b2e5ff 55%,#c8b5f8)!important;border:1px solid #e3faff!important;box-shadow:0 0 38px #71b4f850!important}
+.cinematic-commerce .price.alt{background:linear-gradient(145deg,#213756,#141e37 80%)!important;border-color:#739acc88!important}
+.cinematic-commerce .price .amt{line-height:.95}
+.cinematic-commerce .price .ctas .btn{min-height:49px}
+.cinematic-commerce .signal-price-image .shot{border-radius:12px!important;box-shadow:0 0 35px -10px #6faeff66!important}
+/* Release journal: retain version hierarchy and actual release footage. */
+.cinematic-release .hero{position:relative}
+.cinematic-release .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('/nw/img/cinematic-ribbon.svg') center top/100% auto no-repeat;opacity:.52}
+.cinematic-release .hero h1 .v{color:#a7f3ff!important;background:none!important;-webkit-text-fill-color:#a7f3ff!important;text-shadow:0 0 26px #4ceaff38!important}
+.cinematic-release .hero h1 small{color:#d7e7fa}
+.cinematic-release .hero .lede{color:#dceaff!important}
+.cinematic-release .hero .stage{max-width:1160px;margin-inline:auto}
+.cinematic-release .hero .pill{background:#16354c;color:#c1f8ff;border:1px solid #78c1de7d}
+.cinematic-release .release,.cinematic-release .entry{border-color:#6289b75e}
+/* Utility views: clarity over spectacle. Headline compact, text intact and comfortably readable. */
+.cinematic-utility .page-hero{padding-bottom:16px!important}
+.cinematic-utility .page-hero .waves{opacity:.28;background-size:100% auto}
+.cinematic-utility .page-hero h1{font-size:clamp(2.3rem,4.2vw,4.65rem)!important}
+.cinematic-utility .page-hero .lede{max-width:56em}
+.cinematic-utility .page-hero .tabsrow{display:flex;flex-wrap:wrap;gap:9px}
+.cinematic-utility .legal{max-width:min(960px,calc(100% - 2*var(--signal-gutter)))!important;line-height:1.65}
+.cinematic-utility .legal h2{color:#eaf7ff;letter-spacing:-.03em;border-top:1px solid #698fbb65;padding-top:24px}
+.cinematic-utility .legal p,.cinematic-utility .legal li{color:#d6e3f8}
+.cinematic-utility .legal a{color:#9aeeff;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:1061px){
+ .cinematic-feature .page-hero>.wrap,.cinematic-download .page-hero>.wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:9px 34px}
+ .cinematic-feature .page-hero>.wrap>.eyebrow,.cinematic-download .page-hero>.wrap>.eyebrow{grid-column:1/-1}
+ .cinematic-feature .page-hero h1,.cinematic-download .page-hero h1{grid-column:1;grid-row:2/span 2;margin:0!important}
+ .cinematic-feature .page-hero .lede,.cinematic-download .page-hero .lede{grid-column:2;grid-row:2;margin:0!important;align-self:end}
+ .cinematic-feature .page-hero .ctas,.cinematic-download .page-hero .ctas{grid-column:2;grid-row:3;align-self:start}
+ .cinematic-feature .page-hero .stage,.cinematic-download .page-hero .stage,.cinematic-feature .page-hero .waveslot,.cinematic-download .page-hero .under{grid-column:1/-1}
+ .cinematic-download .page-hero .under{grid-column:2;text-align:left;margin:0}
+ .cinematic-product .page-hero{padding-top:clamp(112px,10.2vw,145px)!important}
+}
+@media(max-width:1060px){
+ .cinematic-inner .sw-nav{background:linear-gradient(140deg,#1b3048,#0d1325)!important}
+ .cinematic-inner .sw-nav>a,.cinematic-inner .sw-dd>button{border-bottom:1px solid #91add42c}
+}
+@media(max-width:700px){
+ .cinematic-inner .page-hero,.cinematic-inner.cinematic-release .hero{padding-top:100px!important}
+ .cinematic-inner .page-hero .waves{background-size:auto 100%;background-position:48% center;opacity:.52}
+ .cinematic-inner .page-hero .signal-aurora{opacity:.1}
+ .cinematic-inner .page-hero .ctas{gap:9px!important}
+ .cinematic-inner .page-hero .ctas .btn{min-height:46px;padding:8px 13px}
+ .cinematic-inner .page-hero .lede{margin:12px 0 16px;line-height:1.48;font-size:.95rem!important}
+ .cinematic-product .page-hero h1{font-size:clamp(2.2rem,10vw,3.8rem)!important;line-height:1.04!important}
+ .cinematic-product .page-hero h1 em{font-size:.68em}
+ .cinematic-product .page-hero .lede{text-align:center;margin:12px auto 14px}
+ .cinematic-product .page-hero .ctas{justify-content:center;margin:0}
+ .cinematic-inner .page-hero .stage,.cinematic-product .page-hero>.wrap>.shot{margin-top:19px!important}
+ .cinematic-inner .page-hero .stage::before{inset:-5px -5px 3px;border-radius:13px}
+ .cinematic-inner .page-hero .shot,.cinematic-inner .hero .shot{border-radius:8px!important;box-shadow:0 12px 36px #0008,0 0 24px -8px #5d9beb7a,0 0 0 2px #3e5d834a!important}
+ .cinematic-inner .feature,.cinematic-inner .plug{padding-top:35px!important}
+ .cinematic-inner .feature .head h2,.cinematic-inner .plug h3{line-height:1.04!important}
+ .cinematic-inner .final .wrap{padding-inline:0}
+ .cinematic-commerce .page-hero .lede{margin:9px 0!important}
+ .cinematic-utility .page-hero{padding-bottom:15px!important}
+ .cinematic-utility .legal{width:calc(100% - 2*var(--signal-gutter))!important}
+ .cinematic-utility .legal h2{padding-top:19px}
+ .cinematic-release .hero::before{background-size:auto 100%;background-position:50% center;opacity:.4}
+}
+html[data-signal-motion-off] .cinematic-inner .page-hero .waves{animation:none!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){.cinematic-inner .page-hero .waves{animation:none!important;transform:none!important}}
+@media(forced-colors:active){.cinematic-inner .page-hero h1 em,.cinematic-release .hero h1 .v{color:CanvasText!important;-webkit-text-fill-color:CanvasText!important;text-shadow:none!important}}
+/* Restore only the new original waveform, rather than the legacy hidden wave artwork. */
+.cinematic-inner .page-hero .waves{display:block!important;filter:none!important;pointer-events:none}
+.cinematic-inner.cinematic-release .hero::before{display:block!important}
+.cinematic-inner .page-hero h1 em{letter-spacing:-.025em!important}
+.cinematic-product .page-hero h1 em{word-spacing:.025em}
+.cinematic-inner .page-hero .waves{opacity:.66}
+.cinematic-utility .page-hero .waves,.cinematic-commerce .page-hero .waves{opacity:.22}
+@media(max-width:700px){.cinematic-inner .page-hero .waves{background-size:auto 100%;background-position:48% center;opacity:.50}.cinematic-utility .page-hero .waves,.cinematic-commerce .page-hero .waves{opacity:.18}}
