@@ -19,7 +19,7 @@
   let stopped=false;
   try {stopped=sessionStorage.getItem('signal-motion')==='off'}catch{}
   const toggles=[];
-  const motion = () => {const pause=preference.matches||stopped;html.toggleAttribute('data-signal-motion-off',pause);toggles.forEach(t=>{t.setAttribute('aria-pressed',String(pause));t.textContent=pause?'Motion paused · Enable effects':'Motion on · Pause effects'});};
+  const motion = () => {const pause=preference.matches||stopped;html.toggleAttribute('data-signal-motion-off',pause);document.dispatchEvent(new CustomEvent('signal-motion-change',{detail:{paused:pause}}));toggles.forEach(t=>{t.setAttribute('aria-pressed',String(pause));t.disabled=preference.matches;t.textContent=preference.matches?'Motion paused by device settings':pause?'Motion paused · Enable effects':'Motion on · Pause effects'});};
   const footer=document.querySelector('footer:not(.tour)');
   if(footer){
     const btn=document.createElement('button');btn.type='button';btn.className='signal-motion-toggle';btn.setAttribute('aria-label','Toggle decorative website motion');toggles.push(btn);

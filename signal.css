@@ -248,3 +248,12 @@ html[data-signal-motion-off] .signal-card::after,html[data-signal-motion-off] .s
  .signal-motion-control{padding-inline:0}
 }
 @media(prefers-reduced-motion:reduce){.signal-aurora i,.signal-home .signal-field,.signal-home .studio::after,.signal-workflow::before,.signal-rise-in,.signal-home .copy h1,.signal-home .stage,.signal-inner .page-hero h1{animation:none!important;translate:0 0!important;transform:none!important;opacity:1!important;filter:none!important}.signal-aurora{opacity:.25}.signal-card:where(:hover,:focus-visible),.signal-plugin:where(:hover,:focus-visible){transform:none}}
+
+/* Quality pass: hidden dropdowns are removed from the keyboard traversal; pause is effective for all decorative motion. */
+.signal-inner .sw-dd:not(.open) .sw-menu {visibility:hidden}
+.signal-inner .sw-dd.open .sw-menu {visibility:visible}
+html[data-signal-motion-off] .signal-home .signal-kicker,html[data-signal-motion-off] .signal-inner .page-hero .eyebrow,html[data-signal-motion-off] .signal-inner .page-hero .stage,html[data-signal-motion-off] .signal-rise-in h2::after,html[data-signal-motion-off] .signal-home .btn.go::before,html[data-signal-motion-off] .signal-inner .btn.gold::before,html[data-signal-motion-off] .signal-inner .sw-btn.gold::before {animation:none!important;opacity:1;filter:none;transform:none}
+html[data-signal-motion-off] .signal-card,html[data-signal-motion-off] .signal-plugin {transition:none!important;transform:none!important}
+@media(prefers-reduced-motion:reduce){.signal-home .signal-kicker,.signal-inner .page-hero .eyebrow,.signal-inner .page-hero .stage,.signal-rise-in h2::after,.signal-home .btn.go::before,.signal-inner .btn.gold::before,.signal-inner .sw-btn.gold::before,.signal-card::after,.signal-plugin::after{animation:none!important;filter:none;opacity:1;transform:none}}
+
+html[data-signal-motion-off] .signal-home .btn.go::before,html[data-signal-motion-off] .signal-inner .btn.gold::before,html[data-signal-motion-off] .signal-inner .sw-btn.gold::before{opacity:0!important}

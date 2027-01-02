@@ -203,10 +203,10 @@ footer a { color: var(--ink2); text-decoration: none; }
 
 </style>
 <link rel="stylesheet" href="/nav.css?v=10">
-<script src="/nav.js?v=13" defer></script>
+<script src="/nav.js?v=14" defer></script>
 <link rel="stylesheet" href="/fx/skin.css?v=3">
 <style>.older>summary{display:flex;align-items:center;justify-content:center;min-height:64px;margin:40px 0;border-radius:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font:650 18px/1.2 var(--body);cursor:pointer;list-style:none;text-align:center;padding:12px 20px}.older>summary::-webkit-details-marker{display:none}.older>summary::after{content:"↓";margin-left:.6em}.older[open]>summary::after{content:"↑"}.older>summary:hover{background:rgba(255,255,255,.05)}.older .wrap{width:auto!important}@media(min-width:1000px){#next .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}#compare{margin:clamp(56px,7vw,100px) 0 26px}</style>
-<link rel="stylesheet" href="/signal.css?v=5">
+<link rel="stylesheet" href="/signal.css?v=6">
 </head>
 <body class="signal-inner">
 <canvas id="world" aria-hidden="true"></canvas>
@@ -543,6 +543,6 @@ parts.forEach(p => p && spy.observe(p));
 <script src="/fx/waves.js?v=2"></script>
 <script>/* a link into an older update opens the fold it sits in */
 (function(){function go(){var t=location.hash.length>1&&document.getElementById(location.hash.slice(1)),d=t&&t.closest("details.older");if(d&&!d.open){d.open=true;t.scrollIntoView()}}addEventListener("hashchange",go);go()})();</script>
-<script src="/signal-motion.js?v=1" defer></script>
+<script src="/signal-motion.js?v=2" defer></script>
 </body>
 </html>

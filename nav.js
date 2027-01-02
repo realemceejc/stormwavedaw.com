@@ -7,7 +7,7 @@
   burger.addEventListener('click',function(){var o=top.classList.toggle('open');document.documentElement.classList.toggle('sw-lock',o);burger.setAttribute('aria-expanded',o)});
   top.querySelectorAll('.sw-dd>button').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var d=b.parentNode,o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)})});
   document.addEventListener('click',function(e){if(!e.target.closest('.sw-dd'))top.querySelectorAll('.sw-dd.open').forEach(function(d){d.classList.remove('open');d.querySelector('button').setAttribute('aria-expanded','false')})});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){shut();top.querySelectorAll('.sw-dd.open').forEach(function(d){d.classList.remove('open');d.querySelector('button').setAttribute('aria-expanded','false')})}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){var open=top.classList.contains('open'), dropdown=top.querySelector('.sw-dd.open');shut();top.querySelectorAll('.sw-dd.open').forEach(function(d){d.classList.remove('open');d.querySelector('button').setAttribute('aria-expanded','false')});if(open)burger.focus();else if(dropdown)dropdown.querySelector('button').focus()}});
   top.querySelectorAll('.sw-nav a').forEach(function(a){a.addEventListener('click',shut)}); matchMedia('(min-width:1061px)').addEventListener('change',shut);
 })();
 /* STORMWAVE runs on a Mac or a Windows PC. On a PC, the Windows download sits beside the trial. On a phone, a tablet or anything

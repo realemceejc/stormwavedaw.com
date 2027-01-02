@@ -17,7 +17,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/nav.css?v=10">
-<script src="/nav.js?v=13" defer></script>
+<script src="/nav.js?v=14" defer></script>
 <link rel="stylesheet" href="/fx/skin.css?v=3">
 <style>
 .page-hero .under{margin:20px 0 0;color:var(--ink2);font-size:16.5px;line-height:1.5}.page-hero .ctas,.final .ctas{display:flex;gap:14px;flex-wrap:wrap}
@@ -26,7 +26,7 @@
 .qs code{font:500 15px/1.5 ui-monospace,Consolas,monospace;color:var(--ink);overflow-wrap:anywhere}#fix .qs+p{margin-top:22px;color:var(--ink2);font-size:17px}
 @media (max-width:760px){.page-hero .ctas .btn,.final .ctas .btn{flex:1 1 100%;justify-content:center}.qs p{padding-right:0}.qs summary{font-size:18px}}
 </style>
-<link rel="stylesheet" href="/signal.css?v=5">
+<link rel="stylesheet" href="/signal.css?v=6">
 </head>
 <body class="signal-inner" style="--c: #22E3FF">
 <canvas id="world" aria-hidden="true"></canvas>
@@ -55,7 +55,7 @@
 
 <section class="feature wrap" id="install">
   <div class="head rise"><div><span class="eyebrow">Putting it in</span><h2>Three steps,<br><em>then you're in.</em></h2></div><p>It takes a couple of minutes, and nothing asks for an administrator.</p></div>
-  <div class="split"><ol class="steps"><li><b>Download it</b><span>Press Download for Windows and open the file when it lands. If your browser isn't sure about it, choose Keep.</span></li><li><b>Run the setup</b><span>Double-click STORMWAVE. If Windows says it protected your PC, press <strong>More info</strong>, then <strong>Run anyway</strong>. Then press Install.</span></li><li><b>Paste your key</b><span>STORMWAVE opens and asks for it. No key yet? <a href="https://buy.polar.sh/polar_cl_vZXXvBLwttBZL1YrP8EaHr42IYGBYm6ShB1QB1S1QCU" target="_blank" rel="noopener">Get one free for 30 days</a>. It comes by email from Polar, our store. The download is in that email too, but you've already got it. Bought STORMWAVE for a Mac? The same key works here.</span></li></ol>
+  <div class="split"><ol class="steps"><li><b>Download it</b><span>Press Download for Windows. Before opening the ZIP, verify its SHA-256 below. If your browser blocks the file, stop and contact support.</span></li><li><b>Run the setup</b><span>Extract the verified ZIP and open the installer. Check the publisher shown by Windows. If Windows warns you or the publisher is unknown, stop and contact support rather than bypassing the warning.</span></li><li><b>Paste your key</b><span>STORMWAVE opens and asks for it. No key yet? <a href="https://buy.polar.sh/polar_cl_vZXXvBLwttBZL1YrP8EaHr42IYGBYm6ShB1QB1S1QCU" target="_blank" rel="noopener">Get one free for 30 days</a>. It comes by email from Polar, our store. The download is in that email too, but you've already got it. Bought STORMWAVE for a Mac? The same key works here.</span></li></ol>
   <div class="shot rise"><img src="/windows/img/key.webp" srcset="/windows/img/key-s.webp 760w, /windows/img/key.webp 1240w" sizes="(max-width: 980px) 92vw, 620px" width="1240" height="930" alt="The first thing STORMWAVE shows: a box to paste your key into, and a button to unlock" loading="lazy"></div></div>
 </section>
 
@@ -66,7 +66,7 @@
 
 <section class="feature wrap" id="fix">
   <div class="head rise"><div><span class="eyebrow">Help</span><h2>If something's<br><em>not right.</em></h2></div><p>Try these first. Still stuck? <a href="mailto:info@stormforgeentertainment.com?subject=STORMWAVE%20on%20Windows">Email us</a> and a real person answers, usually within a day.</p></div>
-  <div class="qs"><details><summary>My browser won't keep the download</summary><p>Browsers are careful with files they haven't seen many times. In Chrome, click the download, then Keep. In Edge, point at it, press the three dots, then Keep. If Edge asks again, press Show more, then Keep anyway.</p></details><details><summary>Windows says it protected my PC</summary><p>That's Windows saying it hasn't met STORMWAVE many times yet. Press More info, then Run anyway. Only ever do that with the file you got from this page.</p></details><details><summary>How do I know it's really your file?</summary><p>Only get it here, at stormwavedaw.com. To check it, open PowerShell in your Downloads folder, type <code>Get-FileHash STORMWAVE-1.0.48-for-Windows.zip</code> and press Enter. It should say <code>01A631F92A04DD35F337A29ACE0E1A4502BAABAD188B553F9549D7431138451B</code></p></details><details><summary>There's no sound</summary><p>In STORMWAVE, open Settings, then Audio, and check the output is what you're listening on.</p></details><details><summary>It can't hear my microphone</summary><p>In Windows Settings, open Privacy &amp; security, then Microphone. Switch on Microphone access, and Let desktop apps access your microphone.</p></details><details><summary>It clicks or crackles</summary><p>The buffer is too small for this PC. In STORMWAVE's Settings, under Audio, go up one size at a time.</p></details><details><summary>My plug-in isn't in the list</summary><p>In STORMWAVE's Settings, under Plug-ins, press Look for new plug-ins. It has to be a VST3 or a CLAP made for 64-bit Windows.</p></details><details><summary>The window flickers or looks wrong</summary><p>In STORMWAVE's Settings, under Performance, pick your other graphics card, or have the processor draw it.</p></details></div>
+  <div class="qs"><details><summary>My browser won't keep the download</summary><p>Do not bypass a browser security warning. Confirm the address is stormwavedaw.com and contact support if the download is blocked.</p></details><details><summary>Windows says it protected my PC</summary><p>A warning can mean the publisher or file could not be verified. Do not bypass it; contact support for help confirming the installer.</p></details><details><summary>How do I know it's really your file?</summary><p>Only get it here, at stormwavedaw.com. To check it, open PowerShell in your Downloads folder, type <code>Get-FileHash STORMWAVE-1.0.48-for-Windows.zip</code> and press Enter. It should say <code>01A631F92A04DD35F337A29ACE0E1A4502BAABAD188B553F9549D7431138451B</code></p></details><details><summary>There's no sound</summary><p>In STORMWAVE, open Settings, then Audio, and check the output is what you're listening on.</p></details><details><summary>It can't hear my microphone</summary><p>In Windows Settings, open Privacy &amp; security, then Microphone. Switch on Microphone access, and Let desktop apps access your microphone.</p></details><details><summary>It clicks or crackles</summary><p>The buffer is too small for this PC. In STORMWAVE's Settings, under Audio, go up one size at a time.</p></details><details><summary>My plug-in isn't in the list</summary><p>In STORMWAVE's Settings, under Plug-ins, press Look for new plug-ins. It has to be a VST3 or a CLAP made for 64-bit Windows.</p></details><details><summary>The window flickers or looks wrong</summary><p>In STORMWAVE's Settings, under Performance, pick your other graphics card, or have the processor draw it.</p></details></div>
 </section>
 
 <section class="final"><div class="wrap"><h2>Make your first<br>beat tonight.</h2><p>Every feature, every FORGE plug-in, for 30 days. Your songs stay when you buy.</p>
@@ -101,6 +101,6 @@ if (links.length) {
 <script>document.documentElement.dataset.waves=1</script>
 <script src="/fx/ribbon.js?v=6"></script>
 <script src="/fx/waves.js?v=2"></script>
-<script src="/signal-motion.js?v=1" defer></script>
+<script src="/signal-motion.js?v=2" defer></script>
 </body>
 </html>
