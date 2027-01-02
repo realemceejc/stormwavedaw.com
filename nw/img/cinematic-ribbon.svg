@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" fill="none">
+ <defs>
+  <linearGradient id="beam" x1="0" y1="0" x2="1440" y2="700" gradientUnits="userSpaceOnUse"><stop stop-color="#39E8FF"/><stop offset=".3" stop-color="#2995FF"/><stop offset=".58" stop-color="#8F6DFF"/><stop offset=".82" stop-color="#EC54D8"/><stop offset="1" stop-color="#FF79DA"/></linearGradient>
+  <linearGradient id="fine" x1="0" y1="0" x2="1440" y2="700" gradientUnits="userSpaceOnUse"><stop stop-color="#A8FBFF"/><stop offset=".48" stop-color="#9D8DFF"/><stop offset="1" stop-color="#FF9FF2"/></linearGradient>
+  <filter id="halo" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+  <filter id="haze" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="35"/></filter>
+  <path id="wave" d="M-120 370C-50 370 28 336 87 278C135 230 145 148 190 148C225 148 253 302 290 302C323 302 339 224 364 224C391 224 407 282 440 282C482 282 485 192 525 192C565 192 571 267 609 267C688 267 714 112 800 112C924 112 930 334 1034 334C1118 334 1120 160 1194 160C1246 160 1268 255 1308 326C1387 467 1510 460 1470 590C1438 694 1344 703 1230 746C1074 805 1064 881 948 926"/>
+ </defs>
+ <use href="#wave" stroke="url(#beam)" stroke-width="50" opacity=".20" filter="url(#haze)"/>
+ <use href="#wave" stroke="url(#beam)" stroke-width="14" opacity=".54" filter="url(#halo)"/>
+ <use href="#wave" stroke="url(#beam)" stroke-width="3.5" opacity=".88"/>
+ <use href="#wave" transform="translate(0 14)" stroke="url(#fine)" stroke-width="1.3" opacity=".52"/>
+ <use href="#wave" transform="translate(0 -14)" stroke="url(#beam)" stroke-width="1.1" opacity=".39"/>
+ <use href="#wave" transform="translate(0 29)" stroke="url(#beam)" stroke-width=".75" opacity=".30"/>
+ <use href="#wave" transform="translate(0 -30)" stroke="url(#beam)" stroke-width=".75" opacity=".23"/>
+ <path d="M-20 595C199 580 265 672 458 682C658 694 755 594 978 620C1174 641 1320 833 1470 794" stroke="url(#beam)" stroke-width="1" opacity=".34"/>
+ <path d="M-20 612C199 597 265 689 458 699C658 711 755 611 978 637C1174 658 1320 850 1470 811" stroke="url(#fine)" opacity=".19"/>
+</svg>
