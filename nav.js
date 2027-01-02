@@ -6,9 +6,9 @@
   function shut(){top.classList.remove('open');document.documentElement.classList.remove('sw-lock');burger.setAttribute('aria-expanded','false')}
   burger.addEventListener('click',function(){var o=top.classList.toggle('open');document.documentElement.classList.toggle('sw-lock',o);burger.setAttribute('aria-expanded',o)});
   top.querySelectorAll('.sw-dd>button').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var d=b.parentNode,o=d.classList.toggle('open');b.setAttribute('aria-expanded',o)})});
-  document.addEventListener('click',function(e){if(!e.target.closest('.sw-dd'))top.querySelectorAll('.sw-dd.open').forEach(function(d){d.classList.remove('open')})});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){shut();top.querySelectorAll('.sw-dd.open').forEach(function(d){d.classList.remove('open')})}});
-  top.querySelectorAll('.sw-nav a').forEach(function(a){a.addEventListener('click',shut)});
+  document.addEventListener('click',function(e){if(!e.target.closest('.sw-dd'))top.querySelectorAll('.sw-dd.open').forEach(function(d){d.classList.remove('open');d.querySelector('button').setAttribute('aria-expanded','false')})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){shut();top.querySelectorAll('.sw-dd.open').forEach(function(d){d.classList.remove('open');d.querySelector('button').setAttribute('aria-expanded','false')})}});
+  top.querySelectorAll('.sw-nav a').forEach(function(a){a.addEventListener('click',shut)}); matchMedia('(min-width:1061px)').addEventListener('change',shut);
 })();
 /* STORMWAVE runs on a Mac or a Windows PC. On a PC, the Windows download sits beside the trial. On a phone, a tablet or anything
    else, offer to send the link to a computer: it opens the visitor's own email, messages or share menu, and nothing is sent to us or kept. */
