@@ -257,3 +257,13 @@ html[data-signal-motion-off] .cinematic-inner .page-hero .waves{animation:none!i
 .cinematic-inner .page-hero .waves{opacity:.66}
 .cinematic-utility .page-hero .waves,.cinematic-commerce .page-hero .waves{opacity:.22}
 @media(max-width:700px){.cinematic-inner .page-hero .waves{background-size:auto 100%;background-position:48% center;opacity:.50}.cinematic-utility .page-hero .waves,.cinematic-commerce .page-hero .waves{opacity:.18}}
+/* The ribbon sits in the actual hero background, above the ambient field but below text. */
+.cinematic-inner .page-hero,.cinematic-inner.cinematic-release .hero{
+ background-image:linear-gradient(180deg,#07111b38 0%,#0a12232e 62%,#0a1223e0 100%),url('/nw/img/cinematic-ribbon.svg'),radial-gradient(ellipse at 8% 0,#264c7460,transparent 53%),radial-gradient(ellipse at 97% 17%,#723a9270,transparent 55%)!important;
+ background-repeat:no-repeat!important;background-size:100% 100%,100% 100%,100% 100%,100% 100%!important;background-position:center!important
+}
+.cinematic-inner .page-hero .waves,.cinematic-release .hero::before{display:none!important}
+.cinematic-utility .page-hero,.cinematic-commerce .page-hero{
+ background-image:linear-gradient(180deg,#0d1627b0,#0a1223d9),url('/nw/img/cinematic-ribbon.svg'),radial-gradient(ellipse at 8% 0,#264c7460,transparent 53%),radial-gradient(ellipse at 97% 17%,#723a9270,transparent 55%)!important
+}
+@media(max-width:700px){.cinematic-inner .page-hero,.cinematic-inner.cinematic-release .hero{background-size:100% 100%,auto 100%,100% 100%,100% 100%!important}}
