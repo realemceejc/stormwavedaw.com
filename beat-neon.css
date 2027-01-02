@@ -1,0 +1,79 @@
+/* Live Beat Machine — scoped exclusively to the browser instrument. */
+#beat .desk {
+ color-scheme: dark; background-color:#091123;
+ background-image:radial-gradient(ellipse at 0 0,#203b6570,transparent 45%),radial-gradient(ellipse at 100% 0,#58298055,transparent 45%),linear-gradient(145deg,#151f36,#080c1b 65%);
+ border:1px solid #516d9c; box-shadow:inset 0 1px 0 #b5d9ff50,0 18px 50px #0008,0 0 48px -18px #436dff;
+ border-radius:22px;padding:clamp(12px,2vw,30px);isolation:isolate;
+}
+#beat .desk::before{content:"LIVE BEAT MACHINE  /  16 STEPS";display:block;color:#9eb4d4;font-size:.66rem;font-weight:800;letter-spacing:.15em;margin:0 0 12px;padding-bottom:9px;border-bottom:1px solid #52678a55}
+#beat .deck{gap:12px}
+#beat .now{padding:10px 12px;background:linear-gradient(130deg,#091329,#102342);border:1px solid #4b759f88;border-radius:9px;box-shadow:inset 0 1px 6px #0008;min-width:0}
+#beat .now b{font-weight:800;color:#f2f9ff;letter-spacing:.01em}
+#beat .now span{color:#9fd9ee;font-size:.85rem;font-weight:650}
+#beat .bars i{height:4px;background:#344968}
+#beat .bars i.at{background:#48efff;box-shadow:0 0 8px #23ddff}
+#beat .play,#beat .again-play{border-radius:10px;border:1px solid #a7faff;background:linear-gradient(155deg,#b0fcff,#2ddafd 54%,#12afda);color:#042039;font-weight:850;box-shadow:inset 0 1px 0 #fff,inset 0 -4px 0 #087dac80,0 4px 0 #075475,0 0 22px #19d9ff45}
+#beat .play:not(:disabled):hover,#beat .again-play:hover{background:linear-gradient(155deg,#d9ffff,#43e6ff 54%,#2dbce8)}
+#beat .play.on,#beat .again-play.on{background:linear-gradient(155deg,#f4bfff,#df73ff 60%,#a64bdf);border-color:#ffccff;box-shadow:inset 0 -4px 0 #6b299e80,0 4px 0 #592471,0 0 22px #df73ff55}
+#beat .play:disabled{background:#36546a;color:#d8e9f4;border-color:#526d86;box-shadow:none}
+#beat .key:not(.again-play){border-radius:9px;background:linear-gradient(155deg,#304361,#16243d);border:1px solid #5b7395;color:#e4f4ff;box-shadow:inset 0 1px 0 #a5c7e833,0 3px 0 #070f22;font-weight:750}
+#beat .key:disabled{background:#172238;border-color:#374861;color:#9baec7;box-shadow:none}
+#beat .key:not(:disabled):active,#beat .play:not(:disabled):active{transform:translateY(2px);box-shadow:inset 0 1px 4px #05132455}
+#beat .genres{gap:4px;border-radius:11px;background:#080f20;padding:5px;box-shadow:inset 0 0 0 1px #415476}
+#beat .genres::before{border-radius:7px;background:linear-gradient(150deg,#685cff,#8f51c9);box-shadow:inset 0 0 0 1px #c0b7ff,0 0 14px #8d61ff50}
+#beat .genres button{border-radius:7px;color:#bad0e8;font-size:.9rem;font-weight:750}
+#beat .genres [aria-pressed=true]{color:#fff}
+#beat .genres:not(.slid) [aria-pressed=true]{background:linear-gradient(150deg,#685cff,#8f51c9);box-shadow:inset 0 0 0 1px #c0b7ff}
+#beat .how{color:#c5e1ef;font-size:.92rem;font-weight:650;margin:17px 0 10px}
+#beat .grid{background:#070e1c;padding:8px;border-radius:12px;border:1px solid #3b526f;box-shadow:inset 0 3px 12px #020611;gap:6px}
+#beat .beats b{color:#a9bddd;border-top:2px solid #415576;font-variant-numeric:tabular-nums;font-size:.77rem;padding-top:3px;letter-spacing:.06em}
+#beat .beats b.lit{color:#fff;border-color:#4cf0ff;box-shadow:0 -3px 9px -2px #24e5ff}
+#beat .name,#beat .again{color:color-mix(in srgb,var(--c) 78%,white);font-weight:800;font-size:.89rem;text-shadow:0 0 8px color-mix(in srgb,var(--c) 35%,transparent)}
+#beat .name span{color:inherit}
+#beat .name i{box-shadow:0 0 8px var(--c)}
+#beat .name[aria-pressed=true]{color:#8795ac;text-shadow:none}
+#beat .cell{border-radius:6px;background:linear-gradient(165deg,#27384c,#131f30);box-shadow:inset 0 1px 0 #87a6c13b,inset 0 -3px 0 #070e1b,0 1px 2px #0009;outline:1px solid #3e536b;outline-offset:-1px;touch-action:manipulation}
+#beat .cell.alt{background:linear-gradient(165deg,#202c43,#10192a)}
+#beat .cell.q{outline-color:#5d7291}
+#beat .cell[aria-pressed=true]{background:color-mix(in srgb,var(--c) 20%,#142031);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 60%,#20344b),0 0 8px -2px color-mix(in srgb,var(--c) 85%,transparent);outline-color:color-mix(in srgb,var(--c) 80%,white)}
+#beat .cell i{inset:auto 2px 3px;height:calc(var(--v,0)* (100% - 6px));border-radius:3px;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 35%,#fff),var(--c) 32%,color-mix(in srgb,var(--c) 87%,#14223d));box-shadow:inset 0 1px 0 #ffffffcc,inset 0 -2px 0 #05172b50,0 0 10px var(--c)}
+#beat .cell.roll i{height:calc(100% - 6px)}
+#beat .cell.at{outline:2px solid #fff;outline-offset:-2px;box-shadow:inset 0 0 10px #b6f4ff70,0 0 9px #5aeaffaa;z-index:2}
+#beat .cell.at[aria-pressed=true] i{filter:brightness(1.18)}
+#beat .cell:focus-visible,#beat button:focus-visible{outline:3px solid #fff;outline-offset:2px;z-index:3}
+#beat .loop{color:#c7dfef;font-size:.92rem}
+#beat .loop input:checked+i{background:#19c7d7}
+#beat .tools .share{background:linear-gradient(145deg,#493772,#292047);border-color:#8f70c8}
+#beat .moves{border-color:#52688b88}
+#beat .moves p{color:#d1e3f7}
+#beat .moves button{background:linear-gradient(155deg,#34335c,#181c38);border:1px solid #6d6199;color:#eaeaff;border-radius:9px}
+#beat .moves svg{stroke:#ef9dff}
+#beat .moves .run{background:#704394}
+@media(max-width:700px){
+ #beat .desk{margin-inline:-8px;border-radius:15px;padding:10px}
+ #beat .desk::before{font-size:.6rem;margin-bottom:9px}
+ #beat .deck{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.34fr) minmax(0,.68fr);gap:7px}
+ #beat .now{padding:7px;min-width:0;order:0;margin:0}
+ #beat .now b{font-size:.93rem}
+ #beat .now span{font-size:.72rem}
+ #beat .play{min-width:0;min-height:50px;padding:0 6px;gap:4px;font-size:1rem}
+ #beat .play svg{width:25px;height:25px}
+ #beat #next{min-width:0;min-height:48px;padding:3px 7px;margin:0;font-size:.82rem}
+ #beat .genres{grid-column:1/-1;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ #beat .genres button{padding:0 3px;min-width:0;font-size:.8rem}
+ #beat .grid{padding:5px;gap:5px 4px;grid-template-columns:minmax(42px,max-content) repeat(8,minmax(0,1fr))}
+ #beat .cell{min-height:44px}
+ #beat .name,#beat .again{font-size:.78rem}
+ #beat .beats .late{margin-top:7px}
+ #beat .tools{gap:9px;margin-top:14px}
+ #beat .tools .key{min-height:44px}
+ #beat .moves{gap:8px}
+}
+@media(max-width:360px){#beat .grid{gap:4px 3px;padding:4px}#beat .desk{padding:8px}#beat .genres button{font-size:.74rem}#beat .now b{font-size:.86rem}}
+html[data-signal-motion-off] #beat .desk *,html[data-signal-motion-off] #beat .desk *::before,html[data-signal-motion-off] #beat .desk *::after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){#beat .desk *,#beat .desk *::before,#beat .desk *::after{animation:none!important;transition:none!important}}
+@media(forced-colors:active){#beat .cell[aria-pressed=true]{background:Highlight;border:2px solid HighlightText}#beat .cell.at{outline:2px solid Highlight}#beat .genres [aria-pressed=true]{outline:2px solid Highlight}}
+/* The transport remains meaningful with motion off; only decorative effects stop. */
+html[data-signal-motion-off] #beat .pulse{opacity:0!important}
+@media(prefers-reduced-motion:reduce){#beat .pulse{opacity:0!important}}
+@media(max-width:360px){#beat .tools .key{font-size:.82rem;white-space:nowrap}}
